@@ -17,7 +17,7 @@
 <main>
 <div class="glass">🍷</div>
 <h1>Personvernerklæring</h1>
-<p class="moden">VinGPT · Sist oppdatert 1. desember 2026</p>
+<p class="moden">VinGPT · Sist oppdatert 6. desember 2026</p>
 
 <h2>Kort versjon</h2>
 <p>VinGPT samler ikke inn personopplysninger. Ingen konto, ingen
@@ -37,8 +37,8 @@ sommelieren, sendes samtalen via vår tjeneste til Anthropic, som lager
 svaret med språkmodellen Claude. Samtalen er det du skriver og
 opplysninger om vinene appen finner til deg i katalogen: navn, pris,
 vurdering, om de står på lager i butikken du har valgt, og om de er blant
-favorittene dine. Ingen bruker-ID, posisjon eller enhetsinformasjon sendes
-med. Vår tjeneste lagrer ingenting av samtalen. Anthropic behandler den
+favorittene dine. Ingen bruker-ID, posisjon eller annen enhetsinformasjon
+sendes med (bare språkkodene nevnt under). Vår tjeneste lagrer ingenting av samtalen. Anthropic behandler den
 for å lage svaret, lagrer den bare i en begrenset periode etter sine
 vilkår for API-tjenesten, og bruker den ikke til å trene modellene sine
 (<a href="https://www.anthropic.com/legal/privacy">Anthropics
@@ -47,7 +47,10 @@ kan bare velge blant dem. Fra versjon 1.4.0 sender appen også med om
 svaret skal være det frie svaret (én vin) eller det fulle svaret i VinGPT+.
 Det er ett ja/nei-felt som ikke sier noe om hvem du er, og det lagres ikke
 sammen med noe annet. Tjenesten teller bare hvor mange slike forespørsler
-den får per dag. Får appen ikke kontakt, svarer sommelieren med
+den får per dag. Fra versjon 1.4.3 sender appen også med to språkkoder:
+språket appen vises på og telefonens språk (for eksempel «en» og «da»), så
+sommelieren svarer på riktig språk. De sier ikke noe om hvem du er, og de
+lagres ikke. Får appen ikke kontakt, svarer sommelieren med
 appens egne regler på telefonen, og da forlater ingenting enheten.</p>
 <p><strong>Tale til sommelieren</strong>: trykker du på mikrofonen, gjøres det du
 sier om til tekst på telefonen med Apples talegjenkjenning (iOS 26 eller nyere).

@@ -17,7 +17,7 @@
 <main>
 <div class="glass">🍷</div>
 <h1>Integritetspolicy</h1>
-<p class="moden">VinGPT i Sverige · Senast uppdaterad 1 december 2026</p>
+<p class="moden">VinGPT i Sverige · Senast uppdaterad 6 december 2026</p>
 
 <h2>Kort version</h2>
 <p>VinGPT samlar inte in personuppgifter. Inget konto, ingen inloggning,
@@ -36,7 +36,7 @@ sommeliern skickas samtalet via vår tjänst till Anthropic, som skapar svaret
 med språkmodellen Claude. Samtalet är det du skriver och uppgifter om vinerna
 appen hittar åt dig i katalogen: namn, pris, betyg, om de finns i lager i den
 butik du valt och om de finns bland dina favoriter. Inget användar-ID, ingen
-position och ingen enhetsinformation skickas med. Vår tjänst sparar inget av
+position och ingen annan enhetsinformation skickas med (bara språkkoderna nedan). Vår tjänst sparar inget av
 samtalet. Anthropic behandlar det för att skapa svaret, sparar det bara under
 en begränsad tid enligt sina villkor för API-tjänsten och använder det inte för
 att träna sina modeller (<a href="https://www.anthropic.com/legal/privacy">Anthropics
@@ -45,7 +45,10 @@ bara välja bland dem. Från version 1.4.0 skickar appen också med om svaret
 ska vara det fria svaret (ett vin) eller det fullständiga svaret i VinGPT+.
 Det är ett ja/nej-fält som inte säger något om vem du är, och det sparas inte
 tillsammans med något annat. Tjänsten räknar bara hur många sådana
-förfrågningar den får per dag. Får appen ingen kontakt svarar sommeliern med appens egna
+förfrågningar den får per dag. Från version 1.4.3 skickar appen också med två
+språkkoder: språket appen visas på och telefonens språk (till exempel ”en” och
+”da”), så att sommeliern svarar på rätt språk. De säger inget om vem du är och
+sparas inte. Får appen ingen kontakt svarar sommeliern med appens egna
 regler på telefonen, och då lämnar ingenting enheten.</p>
 <p><strong>Vinlistor du skannar</strong> läses av med kameran eller från
 en bild du väljer, och texten tolkas på telefonen. Bilden skickas aldrig
