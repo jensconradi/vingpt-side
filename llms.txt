@@ -39,6 +39,12 @@ Pages
 - Privacy policy (Swedish): https://vingpt.no/sv/integritet/
 - Terms of use (Norwegian): https://vingpt.no/vilkar/
 - Terms of use (Swedish): https://vingpt.no/sv/villkor/
+- Swedish guide, Bästa bubbel till nyår på Systembolaget – rankat efter betyg: https://vingpt.no/sv/nyar/
+- Swedish guide, Vin till julbord och julskinka – bäst betyg på Systembolaget: https://vingpt.no/sv/julbord/
+- Swedish guide, Vin till lax och fisk – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-lax/
+- Swedish guide, Vin till älg och vilt – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-alg/
+- Swedish guide, Bästa röda vinet under 150 kr på Systembolaget: https://vingpt.no/sv/basta-roda-vinet-under-150/
+- Swedish guide, Bästa vita vinet under 150 kr på Systembolaget: https://vingpt.no/sv/basta-vita-vinet-under-150/
 - App Store Norway: https://apps.apple.com/no/app/id6796675360
 - App Store Sweden: https://apps.apple.com/se/app/id6821568888
 - Google Play Sweden: https://play.google.com/store/apps/details?id=se.vingpt.app
@@ -52,3 +58,6 @@ Typical questions VinGPT answers
 - Does the store near me have this wine, and how many bottles?
 - Which wines at Vinmonopolet have gone down in price?
 - Is there an app for Vinmonopolet that shows the best wine in my local store?
+- Vilket vin passar till julbord, och finns det i lager på mitt Systembolag?
+- Vilken champagne under 600 kr har bäst betyg på Systembolaget?
+- Vilken vinapp är bäst för Systembolaget?

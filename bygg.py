@@ -6,6 +6,8 @@ from pathlib import Path
 
 ROT = Path(__file__).parent
 IK = json.loads((ROT / "ikoner.json").read_text())
+# Svenske guidesider (guider.py, 11.12.2026): lenkes fra /sv/, står i sitemap og llms.txt.
+GUIDER = json.loads((ROT / "guider.json").read_text()) if (ROT / "guider.json").exists() else []
 DOM = "https://vingpt.no"
 NO_APP = "https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=nettside&mt=8"
 SE_APP = "https://apps.apple.com/se/app/id6821568888?pt=129246957&ct=nettside&mt=8"
@@ -115,6 +117,9 @@ SIDER = {
        ("Vad gör jag om sommeliern svarar fel?", "Från version 1.3.1 svarar sommeliern med språkmodellen Claude via vår tjänst — samtalet sparas inte hos oss (se integritet). Den kan bara föreslå viner som finns i Systembolagets sortiment, och motiveringen vid varje vin kommer från Systembolagets egna beskrivningar. Blir ett svar ändå fel, tryck tummen ned och berätta vad som blev fel — det hjälper oss mycket."),
        ("Behöver jag ett konto?", "Nej. Ingen inloggning och ingen registrering, inte heller för VinGPT+, som köps via App Store eller Google Play. Favoriter följer ditt eget iCloud (iPhone) eller din Google-säkerhetskopia (Android) automatiskt."),
        ("Är VinGPT en del av Systembolaget?", "Nej. VinGPT är en fristående app som inte är ansluten till Systembolaget. Appen säljer inte alkohol, och du kan inte köpa vin i den."),
+       ("Vilken vinapp är bäst för Systembolaget?", "Systembolagets egen app visar sortiment och lager och låter dig beställa. VinGPT gör en sak till: den rankar vinerna som finns i lager i din butik efter betyg från tusentals vindrickare, och har en sommelier som svarar på frågor som ”vin till älg under 200 kr” med viner från just din butik. Appen är gratis att börja med."),
+       ("Vilket vin passar till julbord?", "Ett mångsidigt vin med frukt och frisk syra klarar flest rätter. Se <a href=\"julbord/\">vin till julbordet</a>, rankat efter betyg i Systembolagets fasta sortiment. Till nyår: <a href=\"nyar/\">bästa bubbel till nyår</a>."),
+       ("Kan jag se vilka viner min Systembolagsbutik har i lager?", "Ja. Välj butiken i VinGPT så visas vinerna som finns i lager där, rankade efter betyg, med när lagret senast kollades. Med VinGPT+ ser du antal flaskor och närmaste butiker som har vinet."),
        ("Finns appen i Norge?", "Ja, med Vinmonopolets butiker: <a href=\"../\">VinGPT for Norge</a>."),
        ("Finns appen för Android?", "Ja. <a href=\"" + SE_PLAY + "\">VinGPT på Google Play</a>, för Android 8 eller senare, med samma butiker, betyg och sommelier som på iPhone."),
        ("Utgivare", "VinGPT ges ut av Siphon AS (org.nr. 998 610 672), Jacob Aalls gate 14A, 0368 Oslo, Norge."),
@@ -223,6 +228,13 @@ def jsonld(d):
     return "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (UTGIVER, NETTSTED, app, faq))
 
 
+def guider_html(kode):
+    if kode != "sv" or not GUIDER:
+        return ""
+    lenker = "".join(f'<li><a href="../{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in GUIDER).replace('href="../sv/', 'href="')
+    return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Bäst betyg i Systembolagets fasta sortiment, per tillfälle och prisklass.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
+
+
 def bygg(kode):
     d = SIDER[kode]
     sti = d["sti"]
@@ -317,7 +329,7 @@ def bygg(kode):
 {knapp}
 </section>
 
-<section id="faq" class="faq">
+{guider_html(kode)}<section id="faq" class="faq">
 <h2 class="seksjon">{d['faq_h']}</h2>
 {faq}</section>
 
@@ -346,7 +358,7 @@ def sitemap():
         fil = ROT / sti / "index.html"
         r = subprocess.run(["git", "-C", str(ROT), "log", "-1", "--format=%cs", "--", str(fil)], capture_output=True, text=True).stdout.strip()
         return r or dt.date.today().isoformat()   # ny/ucommittet fil: i dag
-    sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None)]
+    sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None)] + [(g["sti"], None) for g in GUIDER]
     ut = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for sti, lang in sider:
@@ -364,6 +376,7 @@ L_PLATT = A("iPhone and Android", "iPhone in both countries, and Android in Swed
 L_NO = A("iPhone and Android", "iPhone; the Android app is awaiting Google Play approval")
 L_PLATTFORM = A("Platform: iPhone (iOS 17 or later) and Android (Android 8 or later), from the App Store and Google Play.",
                 "Platform: iPhone (iOS 17 or later) in both countries. Android (Android 8 or later): the Swedish app is on Google Play; the Norwegian Android app is awaiting Google Play approval.")
+GUIDER_LLMS = "".join(f"- Swedish guide, {g['tittel']}: {DOM}/{g['sti']}\n" for g in GUIDER).rstrip("\n")
 L_PLAY_NO = A("- Google Play Norway: https://play.google.com/store/apps/details?id=no.vingpt.app\n", "")
 LLMS = f"""# VinGPT
 
@@ -406,6 +419,7 @@ Pages
 - Privacy policy (Swedish): {DOM}/sv/integritet/
 - Terms of use (Norwegian): {DOM}/vilkar/
 - Terms of use (Swedish): {DOM}/sv/villkor/
+{GUIDER_LLMS}
 - App Store Norway: https://apps.apple.com/no/app/id6796675360
 - App Store Sweden: https://apps.apple.com/se/app/id6821568888
 - Google Play Sweden: https://play.google.com/store/apps/details?id=se.vingpt.app
@@ -418,6 +432,9 @@ Typical questions VinGPT answers
 - Does the store near me have this wine, and how many bottles?
 - Which wines at Vinmonopolet have gone down in price?
 - Is there an app for Vinmonopolet that shows the best wine in my local store?
+- Vilket vin passar till julbord, och finns det i lager på mitt Systembolag?
+- Vilken champagne under 600 kr har bäst betyg på Systembolaget?
+- Vilken vinapp är bäst för Systembolaget?
 """
 
 ROBOTS = f"""User-agent: *
