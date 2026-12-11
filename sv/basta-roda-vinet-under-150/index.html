@@ -22,13 +22,15 @@
 .guide h1 { font-size:clamp(1.9rem,4vw,2.7rem); color:#fff; margin:.2em 0 .3em; }
 .guide .ingress { text-align:left; margin:0 0 1em; }
 .vinlista { list-style:none; padding:0; margin:0 0 2em; }
-.vinlista li { display:grid; grid-template-columns:2em 1fr auto auto; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+.vinlista li { display:grid; grid-template-columns:1.6em 1fr auto; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); }
 .vinlista .nr { color:var(--dempet); font-weight:600; }
 .vinlista a { color:#fff; text-decoration:none; font-weight:600; }
 .vinlista a:hover { color:var(--gull); }
-.vinlista small { display:block; color:var(--dempet); font-size:.8rem; font-weight:400; }
-.vinlista .pris { white-space:nowrap; }
-.vinlista .betyg { color:var(--gull); font-weight:700; text-align:right; min-width:5.5em; }
+.vinlista small { display:block; color:var(--dempet); font-size:.82rem; font-weight:400; }
+.vinlista .tall { text-align:right; white-space:nowrap; }
+.vinlista .tall b { display:block; color:var(--gull); font-size:1.15rem; }
+.vinlista .tall span { color:var(--tekst); font-size:.95rem; }
+.guide .tilapp { margin:0 0 1.6em; }
 .guide .ruta { background:var(--flate, rgba(255,255,255,.04)); border-radius:14px; padding:20px 22px; margin:2em 0; }
 .guide .andre { color:var(--dempet); font-size:.95rem; }
 </style>
@@ -41,31 +43,32 @@
 <body>
 <main class="guide">
 <div class="topp">
-<a class="merke" href="../">VinGPT</a>
-<nav><a class="anker" href="../">Appen</a></nav>
+<a class="merke" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="#e2bd6d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 20h8"/><path d="M12 1.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2L9.1 3.6l2-.3z" fill="#e2bd6d" stroke="none"/></svg><span class="merkenavn">VinGPT</span></a>
+<nav><a href="../">Om appen</a></nav>
 </div>
 
 <h1>Bästa röda vinet under 150 kr</h1>
 <p class="ingress">De röda vinerna under 150 kr i Systembolagets fasta sortiment, rankade efter betyg från tusentals vanliga vindrickare.</p>
-<p class="krav">Priser och betyg uppdaterade 8 december 2026. Minst 300 betyg per vin (alkoholfritt: 100). Alla viner i 75 cl.</p>
+<p class="krav">Priser och betyg uppdaterade 8 december 2026. Minst 300 betyg per vin. Alla viner i 75 cl.</p>
+<p class="tilapp"><a href="#app">Se vilka av vinerna din egen butik har i lager →</a></p>
 
 <h2>Rött under 150 kr</h2>
 <ol class="vinlista">
-<li><span class="nr">1</span><div><a href="https://www.systembolaget.se/7342201/" rel="nofollow">Gérard Bertrand Corbières</a> 2023<small>Frankrike, Languedoc-Roussillon</small></div><span class="pris">139 kr</span><span class="betyg">4,3<small>930 betyg</small></span></li>
-<li><span class="nr">2</span><div><a href="https://www.systembolaget.se/7475601/" rel="nofollow">Amicale</a> 2021<small>Italien, Venetien</small></div><span class="pris">99 kr</span><span class="betyg">4,1<small>905 betyg</small></span></li>
-<li><span class="nr">3</span><div><a href="https://www.systembolaget.se/7989201/" rel="nofollow">Pasqua Desire Lush &amp; Zin Primitivo Puglia</a> 2024<small>Italien, Apulien</small></div><span class="pris">119 kr</span><span class="betyg">4,1<small>448 betyg</small></span></li>
-<li><span class="nr">4</span><div><a href="https://www.systembolaget.se/7396801/" rel="nofollow">19 Crimes Red Wine</a> 2025<small>Australien, South Eastern Australia</small></div><span class="pris">99 kr</span><span class="betyg">4,0<small>110 902 betyg</small></span></li>
-<li><span class="nr">5</span><div><a href="https://www.systembolaget.se/7668601/" rel="nofollow">Casa Marzoni Gran Marzoni Appassimento</a> 2025<small>Italien, Apulien</small></div><span class="pris">139 kr</span><span class="betyg">4,0<small>11 449 betyg</small></span></li>
-<li><span class="nr">6</span><div><a href="https://www.systembolaget.se/393001/" rel="nofollow">Gran Passione Appassimento Organic</a> 2025<small>Italien, Apulien</small></div><span class="pris">119 kr</span><span class="betyg">4,0<small>7 078 betyg</small></span></li>
-<li><span class="nr">7</span><div><a href="https://www.systembolaget.se/679201/" rel="nofollow">Campolieti Ripasso</a> 2024<small>Italien, Venetien</small></div><span class="pris">129 kr</span><span class="betyg">4,0<small>5 572 betyg</small></span></li>
-<li><span class="nr">8</span><div><a href="https://www.systembolaget.se/5329001/" rel="nofollow">Luna di Mezzanotte Barbera d&#x27;Alba Superiore</a> 2021<small>Italien, Piemonte</small></div><span class="pris">139 kr</span><span class="betyg">4,0<small>949 betyg</small></span></li>
-<li><span class="nr">9</span><div><a href="https://www.systembolaget.se/320401/" rel="nofollow">Doppio Passo Organic Primitivo</a> 2025<small>Italien, Apulien</small></div><span class="pris">99 kr</span><span class="betyg">4,0<small>828 betyg</small></span></li>
-<li><span class="nr">10</span><div><a href="https://www.systembolaget.se/7650901/" rel="nofollow">Coste di Moro Montepulciano d&#x27; Abruzzo</a> 2025<small>Italien, Abruzzerna</small></div><span class="pris">129 kr</span><span class="betyg">3,9<small>22 789 betyg</small></span></li>
-<li><span class="nr">11</span><div><a href="https://www.systembolaget.se/7357001/" rel="nofollow">Casa Marzoni Appassimento</a> 2025<small>Italien, Apulien</small></div><span class="pris">115 kr</span><span class="betyg">3,9<small>22 429 betyg</small></span></li>
-<li><span class="nr">12</span><div><a href="https://www.systembolaget.se/7653501/" rel="nofollow">Piemonte Barbera Appassimento</a> 2024<small>Italien, Piemonte</small></div><span class="pris">119 kr</span><span class="betyg">3,9<small>16 290 betyg</small></span></li>
+<li><span class="nr">1</span><div><a href="https://www.systembolaget.se/7342201/" rel="nofollow">Gérard Bertrand Corbières</a> 2023<small>Frankrike, Languedoc-Roussillon · 930 betyg</small></div><span class="tall"><b>4,3</b><span>139 kr</span></span></li>
+<li><span class="nr">2</span><div><a href="https://www.systembolaget.se/7475601/" rel="nofollow">Amicale</a> 2021<small>Italien, Venetien · 905 betyg</small></div><span class="tall"><b>4,1</b><span>99 kr</span></span></li>
+<li><span class="nr">3</span><div><a href="https://www.systembolaget.se/7989201/" rel="nofollow">Pasqua Desire Lush &amp; Zin Primitivo Puglia</a> 2024<small>Italien, Apulien · 448 betyg</small></div><span class="tall"><b>4,1</b><span>119 kr</span></span></li>
+<li><span class="nr">4</span><div><a href="https://www.systembolaget.se/7396801/" rel="nofollow">19 Crimes Red Wine</a> 2025<small>Australien, South Eastern Australia · 110 902 betyg</small></div><span class="tall"><b>4,0</b><span>99 kr</span></span></li>
+<li><span class="nr">5</span><div><a href="https://www.systembolaget.se/7668601/" rel="nofollow">Casa Marzoni Gran Marzoni Appassimento</a> 2025<small>Italien, Apulien · 11 449 betyg</small></div><span class="tall"><b>4,0</b><span>139 kr</span></span></li>
+<li><span class="nr">6</span><div><a href="https://www.systembolaget.se/393001/" rel="nofollow">Gran Passione Appassimento Organic</a> 2025<small>Italien, Apulien · 7 078 betyg</small></div><span class="tall"><b>4,0</b><span>119 kr</span></span></li>
+<li><span class="nr">7</span><div><a href="https://www.systembolaget.se/679201/" rel="nofollow">Campolieti Ripasso</a> 2024<small>Italien, Venetien · 5 572 betyg</small></div><span class="tall"><b>4,0</b><span>129 kr</span></span></li>
+<li><span class="nr">8</span><div><a href="https://www.systembolaget.se/5329001/" rel="nofollow">Luna di Mezzanotte Barbera d&#x27;Alba Superiore</a> 2021<small>Italien, Piemonte · 949 betyg</small></div><span class="tall"><b>4,0</b><span>139 kr</span></span></li>
+<li><span class="nr">9</span><div><a href="https://www.systembolaget.se/320401/" rel="nofollow">Doppio Passo Organic Primitivo</a> 2025<small>Italien, Apulien · 828 betyg</small></div><span class="tall"><b>4,0</b><span>99 kr</span></span></li>
+<li><span class="nr">10</span><div><a href="https://www.systembolaget.se/7650901/" rel="nofollow">Coste di Moro Montepulciano d&#x27; Abruzzo</a> 2025<small>Italien, Abruzzerna · 22 789 betyg</small></div><span class="tall"><b>3,9</b><span>129 kr</span></span></li>
+<li><span class="nr">11</span><div><a href="https://www.systembolaget.se/7357001/" rel="nofollow">Casa Marzoni Appassimento</a> 2025<small>Italien, Apulien · 22 429 betyg</small></div><span class="tall"><b>3,9</b><span>115 kr</span></span></li>
+<li><span class="nr">12</span><div><a href="https://www.systembolaget.se/7653501/" rel="nofollow">Piemonte Barbera Appassimento</a> 2024<small>Italien, Piemonte · 16 290 betyg</small></div><span class="tall"><b>3,9</b><span>119 kr</span></span></li>
 </ol>
 
-<div class="ruta">
+<div class="ruta" id="app">
 <h2>Finns det i lager i din butik?</h2>
 <p>Listorna gäller hela Sveriges sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vinerna som finns i lager just där, rankade på samma sätt. Du kan också fråga sommeliern, till exempel ”bubbel till nyår under 200 kr”.</p>
 <div class="knapper"><a class="appstore" href="https://apps.apple.com/se/app/id6821568888?pt=129246957&amp;ct=guide-basta-roda-vinet-under-150&amp;mt=8">Hämta i App Store</a><a class="appstore play" href="https://play.google.com/store/apps/details?id=se.vingpt.app&amp;referrer=utm_source%3Dguide-basta-roda-vinet-under-150">Hämta på Google Play</a></div>

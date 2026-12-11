@@ -22,13 +22,15 @@
 .guide h1 { font-size:clamp(1.9rem,4vw,2.7rem); color:#fff; margin:.2em 0 .3em; }
 .guide .ingress { text-align:left; margin:0 0 1em; }
 .vinlista { list-style:none; padding:0; margin:0 0 2em; }
-.vinlista li { display:grid; grid-template-columns:2em 1fr auto auto; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+.vinlista li { display:grid; grid-template-columns:1.6em 1fr auto; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); }
 .vinlista .nr { color:var(--dempet); font-weight:600; }
 .vinlista a { color:#fff; text-decoration:none; font-weight:600; }
 .vinlista a:hover { color:var(--gull); }
-.vinlista small { display:block; color:var(--dempet); font-size:.8rem; font-weight:400; }
-.vinlista .pris { white-space:nowrap; }
-.vinlista .betyg { color:var(--gull); font-weight:700; text-align:right; min-width:5.5em; }
+.vinlista small { display:block; color:var(--dempet); font-size:.82rem; font-weight:400; }
+.vinlista .tall { text-align:right; white-space:nowrap; }
+.vinlista .tall b { display:block; color:var(--gull); font-size:1.15rem; }
+.vinlista .tall span { color:var(--tekst); font-size:.95rem; }
+.guide .tilapp { margin:0 0 1.6em; }
 .guide .ruta { background:var(--flate, rgba(255,255,255,.04)); border-radius:14px; padding:20px 22px; margin:2em 0; }
 .guide .andre { color:var(--dempet); font-size:.95rem; }
 </style>
@@ -41,37 +43,38 @@
 <body>
 <main class="guide">
 <div class="topp">
-<a class="merke" href="../">VinGPT</a>
-<nav><a class="anker" href="../">Appen</a></nav>
+<a class="merke" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="#e2bd6d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 20h8"/><path d="M12 1.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2L9.1 3.6l2-.3z" fill="#e2bd6d" stroke="none"/></svg><span class="merkenavn">VinGPT</span></a>
+<nav><a href="../">Om appen</a></nav>
 </div>
 
 <h1>Vin till lax och fisk</h1>
-<p class="ingress">Fisk har en delikat smak – frisk syra och lite tanniner passar bäst. Här är vinerna Systembolaget föreslår till fisk, rankade efter betyg.</p>
-<p class="krav">Priser och betyg uppdaterade 8 december 2026. Minst 300 betyg per vin (alkoholfritt: 100). Alla viner i 75 cl.</p>
+<p class="ingress">Fisk har en delikat smak – frisk syra och lite tanniner passar bäst. Här är vinerna Systembolaget anger passar till fisk, rankade efter betyg.</p>
+<p class="krav">Priser och betyg uppdaterade 8 december 2026. Minst 300 betyg per vin. Alla viner i 75 cl.</p>
+<p class="tilapp"><a href="#app">Se vilka av vinerna din egen butik har i lager →</a></p>
 
 <h2>Vitt till lax och fisk</h2>
 <ol class="vinlista">
-<li><span class="nr">1</span><div><a href="https://www.systembolaget.se/7493501/" rel="nofollow">Soalheiro Alvarinho</a> 2025<small>Portugal, Vinho Verde</small></div><span class="pris">149 kr</span><span class="betyg">4,1<small>1 071 betyg</small></span></li>
-<li><span class="nr">2</span><div><a href="https://www.systembolaget.se/2031801/" rel="nofollow">JUWEL Grauburgunder</a> 2025<small>Tyskland, Rheinhessen</small></div><span class="pris">99 kr</span><span class="betyg">4,0<small>1 348 betyg</small></span></li>
-<li><span class="nr">3</span><div><a href="https://www.systembolaget.se/5694501/" rel="nofollow">Tissot &amp; Potel La Sixième Côte Chardonnay</a> 2025<small>Frankrike, Jura</small></div><span class="pris">145 kr</span><span class="betyg">4,0<small>625 betyg</small></span></li>
-<li><span class="nr">4</span><div><a href="https://www.systembolaget.se/670701/" rel="nofollow">Contacto Alvarinho</a> 2025<small>Portugal, Vinho Verde</small></div><span class="pris">149 kr</span><span class="betyg">4,0<small>438 betyg</small></span></li>
-<li><span class="nr">5</span><div><a href="https://www.systembolaget.se/620201/" rel="nofollow">Hunter&#x27;s Sauvignon Blanc</a> 2025<small>Nya Zeeland, Marlborough</small></div><span class="pris">129 kr</span><span class="betyg">4,0<small>323 betyg</small></span></li>
-<li><span class="nr">6</span><div><a href="https://www.systembolaget.se/721801/" rel="nofollow">Dr L Riesling</a> 2025<small>Tyskland, Mosel</small></div><span class="pris">115 kr</span><span class="betyg">4,0<small>311 betyg</small></span></li>
-<li><span class="nr">7</span><div><a href="https://www.systembolaget.se/2017501/" rel="nofollow">Adega de Monção Alvarinho</a> 2025<small>Portugal, Vinho Verde</small></div><span class="pris">99 kr</span><span class="betyg">3,9<small>17 254 betyg</small></span></li>
-<li><span class="nr">8</span><div><a href="https://www.systembolaget.se/1200001/" rel="nofollow">Saint Clair Vicar&#x27;s Choice Sauvignon Blanc</a> 2025<small>Nya Zeeland, Marlborough</small></div><span class="pris">109 kr</span><span class="betyg">3,9<small>16 177 betyg</small></span></li>
-<li><span class="nr">9</span><div><a href="https://www.systembolaget.se/556501/" rel="nofollow">Chablis Sainte Claire J M Brocard</a> 2025<small>Frankrike, Bourgogne</small></div><span class="pris">195 kr</span><span class="betyg">3,9<small>15 926 betyg</small></span></li>
-<li><span class="nr">10</span><div><a href="https://www.systembolaget.se/7939301/" rel="nofollow">Von Winning Riesling</a> 2025<small>Tyskland, Pfalz</small></div><span class="pris">139 kr</span><span class="betyg">3,9<small>9 713 betyg</small></span></li>
+<li><span class="nr">1</span><div><a href="https://www.systembolaget.se/7493501/" rel="nofollow">Soalheiro Alvarinho</a> 2025<small>Portugal, Vinho Verde · 1 071 betyg</small></div><span class="tall"><b>4,1</b><span>149 kr</span></span></li>
+<li><span class="nr">2</span><div><a href="https://www.systembolaget.se/2031801/" rel="nofollow">JUWEL Grauburgunder</a> 2025<small>Tyskland, Rheinhessen · 1 348 betyg</small></div><span class="tall"><b>4,0</b><span>99 kr</span></span></li>
+<li><span class="nr">3</span><div><a href="https://www.systembolaget.se/5694501/" rel="nofollow">Tissot &amp; Potel La Sixième Côte Chardonnay</a> 2025<small>Frankrike, Jura · 625 betyg</small></div><span class="tall"><b>4,0</b><span>145 kr</span></span></li>
+<li><span class="nr">4</span><div><a href="https://www.systembolaget.se/670701/" rel="nofollow">Contacto Alvarinho</a> 2025<small>Portugal, Vinho Verde · 438 betyg</small></div><span class="tall"><b>4,0</b><span>149 kr</span></span></li>
+<li><span class="nr">5</span><div><a href="https://www.systembolaget.se/620201/" rel="nofollow">Hunter&#x27;s Sauvignon Blanc</a> 2025<small>Nya Zeeland, Marlborough · 323 betyg</small></div><span class="tall"><b>4,0</b><span>129 kr</span></span></li>
+<li><span class="nr">6</span><div><a href="https://www.systembolaget.se/721801/" rel="nofollow">Dr L Riesling</a> 2025<small>Tyskland, Mosel · 311 betyg</small></div><span class="tall"><b>4,0</b><span>115 kr</span></span></li>
+<li><span class="nr">7</span><div><a href="https://www.systembolaget.se/2017501/" rel="nofollow">Adega de Monção Alvarinho</a> 2025<small>Portugal, Vinho Verde · 17 254 betyg</small></div><span class="tall"><b>3,9</b><span>99 kr</span></span></li>
+<li><span class="nr">8</span><div><a href="https://www.systembolaget.se/1200001/" rel="nofollow">Saint Clair Vicar&#x27;s Choice Sauvignon Blanc</a> 2025<small>Nya Zeeland, Marlborough · 16 177 betyg</small></div><span class="tall"><b>3,9</b><span>109 kr</span></span></li>
+<li><span class="nr">9</span><div><a href="https://www.systembolaget.se/556501/" rel="nofollow">Chablis Sainte Claire J M Brocard</a> 2025<small>Frankrike, Bourgogne · 15 926 betyg</small></div><span class="tall"><b>3,9</b><span>195 kr</span></span></li>
+<li><span class="nr">10</span><div><a href="https://www.systembolaget.se/7939301/" rel="nofollow">Von Winning Riesling</a> 2025<small>Tyskland, Pfalz · 9 713 betyg</small></div><span class="tall"><b>3,9</b><span>139 kr</span></span></li>
 </ol>
 <h2>Rosé till lax</h2>
 <ol class="vinlista">
-<li><span class="nr">1</span><div><a href="https://www.systembolaget.se/7935301/" rel="nofollow">Minuty Prestige Rosé</a> 2025<small>Frankrike, Provence</small></div><span class="pris">199 kr</span><span class="betyg">4,0<small>3 481 betyg</small></span></li>
-<li><span class="nr">2</span><div><a href="https://www.systembolaget.se/259001/" rel="nofollow">M de Minuty Rosé</a> 2025<small>Frankrike, Provence</small></div><span class="pris">179 kr</span><span class="betyg">4,0<small>1 120 betyg</small></span></li>
-<li><span class="nr">3</span><div><a href="https://www.systembolaget.se/602601/" rel="nofollow">Marlborough Estate Reserve Sauvignon Blanc Rosé</a> 2025<small>Nya Zeeland, Marlborough</small></div><span class="pris">110 kr</span><span class="betyg">3,9<small>2 474 betyg</small></span></li>
-<li><span class="nr">4</span><div><a href="https://www.systembolaget.se/635701/" rel="nofollow">Adobe Reserva Rosé</a> 2025<small>Chile, Valle Central</small></div><span class="pris">79 kr</span><span class="betyg">3,8<small>9 536 betyg</small></span></li>
-<li><span class="nr">5</span><div><a href="https://www.systembolaget.se/7794001/" rel="nofollow">Enzo Bartoli Rosato</a> 2025<small>Italien, Piemonte</small></div><span class="pris">139 kr</span><span class="betyg">3,8<small>3 821 betyg</small></span></li>
+<li><span class="nr">1</span><div><a href="https://www.systembolaget.se/7935301/" rel="nofollow">Minuty Prestige Rosé</a> 2025<small>Frankrike, Provence · 3 481 betyg</small></div><span class="tall"><b>4,0</b><span>199 kr</span></span></li>
+<li><span class="nr">2</span><div><a href="https://www.systembolaget.se/259001/" rel="nofollow">M de Minuty Rosé</a> 2025<small>Frankrike, Provence · 1 120 betyg</small></div><span class="tall"><b>4,0</b><span>179 kr</span></span></li>
+<li><span class="nr">3</span><div><a href="https://www.systembolaget.se/602601/" rel="nofollow">Marlborough Estate Reserve Sauvignon Blanc Rosé</a> 2025<small>Nya Zeeland, Marlborough · 2 474 betyg</small></div><span class="tall"><b>3,9</b><span>110 kr</span></span></li>
+<li><span class="nr">4</span><div><a href="https://www.systembolaget.se/635701/" rel="nofollow">Adobe Reserva Rosé</a> 2025<small>Chile, Valle Central · 9 536 betyg</small></div><span class="tall"><b>3,8</b><span>79 kr</span></span></li>
+<li><span class="nr">5</span><div><a href="https://www.systembolaget.se/7794001/" rel="nofollow">Enzo Bartoli Rosato</a> 2025<small>Italien, Piemonte · 3 821 betyg</small></div><span class="tall"><b>3,8</b><span>139 kr</span></span></li>
 </ol>
 
-<div class="ruta">
+<div class="ruta" id="app">
 <h2>Finns det i lager i din butik?</h2>
 <p>Listorna gäller hela Sveriges sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vinerna som finns i lager just där, rankade på samma sätt. Du kan också fråga sommeliern, till exempel ”bubbel till nyår under 200 kr”.</p>
 <div class="knapper"><a class="appstore" href="https://apps.apple.com/se/app/id6821568888?pt=129246957&amp;ct=guide-vin-till-lax&amp;mt=8">Hämta i App Store</a><a class="appstore play" href="https://play.google.com/store/apps/details?id=se.vingpt.app&amp;referrer=utm_source%3Dguide-vin-till-lax">Hämta på Google Play</a></div>
