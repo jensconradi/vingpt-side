@@ -26,7 +26,7 @@ anonyme: hylleobservasjoner — hvilke varer en butikk fører — så alle
 brukere får ferskere lagerdata, og anonym bruksstatistikk i form av
 tellere, så vi kan se hvilke deler av appen som brukes og hvor
 vinkatalogen har hull (se under). Ingen av delene inneholder bruker-ID,
-enhetsinformasjon eller posisjon, og ingen av dem kan knyttes til deg.</p>
+enhetsinformasjon eller posisjon, og ingen av dem kan knyttes til deg. Slår du på et varsel, sender appen i tillegg en registrering for varsler med telefonens push-adresse; den er ikke anonym på samme måte og står forklart under «Varsler».</p>
 
 <h2>Hva appen gjør med data</h2>
 <p><strong>Det meste skjer på din enhet.</strong> Vinkatalogen ligger
@@ -146,7 +146,9 @@ telefonen er stilt inn på (regionen i telefonens innstillinger — bare «Norge
 «Sverige», «Danmark» eller «annet», aldri posisjon), én gang per dag; at
 varselet ved prisfall ble slått på eller av, at et varsel ble vist (bare om det
 gjaldt favoritter, butikken din eller prisrunden — aldri hvilken vin eller
-butikk) og at det ble trykket på; at en
+butikk) og at det ble trykket på; at du ba om beskjed om en vin du venter
+på eller fjernet den igjen, og at en slik beskjed ble vist (aldri hvilken vin
+eller hvilket søk — lista over vinene du venter på sendes bare med registreringen for varsler, se «Varsler»); fra versjon 1.4.4: at varselet om favoritter tilbake i hylla og om «Nytt i butikken» ble slått på eller av, at lista over nye viner i butikken ble åpnet, at en slik beskjed ble vist, og at en linje om VinGPT+ ble vist der (aldri hvilken vin eller butikk); at en
 vin ble delt fra appen (aldri hvilken vin eller til hvem); at
 appen ba om en vurdering i App Store; hvilken appversjon som er i bruk;
 hvor i appen en stille feil oppsto (for eksempel ved katalogoppdatering),
@@ -208,12 +210,27 @@ tjeneste får bare svaret og lagrer det ikke.</li>
 installert fra Google Play, med de samme tellerne og reglene som over.</li>
 </ul>
 
+<h2>Varsler</h2>
+<p>Slår du på et varsel i VinGPT (prisfall, «Varsle meg» om en vin, favoritter tilbake i hylla eller «Nytt i butikken»), sender appen en registrering til vår server (en Cloudflare Worker) slik at varselet kan komme med en gang noe skjer, også når appen ikke er i bruk. Registreringen inneholder:</p>
+<ul>
+<li>push-adressen telefonen din har fått fra Apple (APNs) eller Google (Firebase Cloud Messaging) for VinGPT, og om det er en iPhone eller Android</li>
+<li>landet (Norge eller Sverige), appens språk og om du har VinGPT+</li>
+<li>butikken du har valgt (nummer og navn)</li>
+<li>hvilke varsler som er slått på</li>
+<li>vinene og søkene du venter på (varenumre og søkeord, høyst 20)</li>
+<li>favorittene dine (varenumre, høyst 200) — bare når varselet ved prisfall eller «varsle når en favoritt står i hylla igjen» er på</li>
+<li>når du sist fikk et varsel om prisfall og «Nytt i butikken», og hvilke vaktene som allerede er varslet, så du ikke får det samme to ganger</li>
+</ul>
+<p>Vi lagrer ikke navn, e-post, IP-adresse, posisjon eller noen annen identifikator, og registreringen kobles ikke til den anonyme bruksstatistikken. Den brukes kun til å sende deg varslene du har slått på. Varslene sendes via Apple (iPhone) og Google Firebase (Android), som leverer dem til telefonen din; teksten i varselet (for eksempel «Barolo 2019 står nå i hylla hos Østerås») passerer dem. På Android henter appen push-adressen fra Google Firebase først når du slår på et varsel; da får Google en installasjons-id for VinGPT på telefonen din. Appen bruker ingen annen del av Firebase (ingen analyse eller krasjrapporter), og Firebase startes ikke i det hele tatt før et varsel er slått på.</p>
+<p>Appen fornyer registreringen når du endrer noe og minst en gang i uka. <strong>En registrering som ikke er fornyet på 60 dager, slettes automatisk.</strong> Den slettes også straks når Apple eller Google sier at push-adressen ikke lenger gjelder (for eksempel når du sletter appen). Slår du av alle varslene og fjerner vaktene dine, sletter appen registreringen med en gang. Vi teller anonymt hvor mange varsler som sendes og hvor mange som feiler, per slag og dag — aldri til hvem.</p>
+<p>Serveren husker også, for hver butikk, hvilke viner som sto i hylla sist og hvilke som er nye der (de siste 14 dagene). Det handler om butikken, ikke om deg.</p>
+
 <h2>Hva vi ikke gjør</h2>
 <ul>
 <li>Ingen brukerkontoer eller innlogging</li>
-<li>Ingen sporing og ingen annonser, og ingen tredjeparts analyse-, sporings- eller annonseverktøy (på iPhone ingen tredjeparts-SDK-er; på Android bare Googles ML Kit, se «Android»)</li>
+<li>Ingen sporing og ingen annonser, og ingen tredjeparts analyse-, sporings- eller annonseverktøy (på iPhone ingen tredjeparts-SDK-er; på Android bare Googles ML Kit, se «Android», og Firebase Cloud Messaging for varsler når du har slått på et varsel, se «Varsler»)</li>
 <li>Ingen deling eller salg av data til andre</li>
-<li>Ingen push-varsler fra en server. Varselet ved prisfall lages på telefonen din, bare hvis du slår det på, og vi lagrer ingen adresse å sende til</li>
+<li>Ingen varsler du ikke har slått på selv. Push-adressen og det som hører til varslene lagres bare så lenge du har varsler på (se «Varsler»)</li>
 </ul>
 
 <h2>Vurderinger</h2>

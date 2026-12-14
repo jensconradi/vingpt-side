@@ -25,7 +25,7 @@ ingen spårning och inga annonser. Det enda appen skickar till oss är anonym
 användningsstatistik i form av räknare, så att vi kan se vilka delar av
 appen som används och var vinkatalogen har luckor (se nedan). Statistiken
 innehåller inget användar-ID, ingen enhetsinformation och ingen position,
-och kan inte kopplas till dig.</p>
+och kan inte kopplas till dig. Slår du på en notis skickar appen dessutom en registrering för notiser med telefonens push-adress; den är inte anonym på samma sätt och förklaras under ”Notiser”.</p>
 
 <h2>Vad appen gör med data</h2>
 <p><strong>Det mesta sker på din enhet.</strong> Vinkatalogen ligger lokalt i
@@ -143,7 +143,9 @@ inställd på (regionen i telefonens inställningar — bara ”Sverige”, ”N
 ”Danmark” eller ”annat”, aldrig position), en gång per dag; att
 aviseringen vid prissänkning slogs på eller av, att en avisering visades (bara
 om den gällde favoriter, din butik eller prisändringen — aldrig vilket vin
-eller vilken butik) och att någon tryckte på den; att ett vin
+eller vilken butik) och att någon tryckte på den; att du bad om besked om ett
+vin du väntar på eller tog bort det igen, och att ett sådant besked visades
+(aldrig vilket vin eller vilken sökning — listan över vinerna du väntar på skickas bara med registreringen för notiser, se ”Notiser”); från version 1.4.4: att notisen om favoriter tillbaka i hyllan och om ”Nytt i butiken” slogs på eller av, att listan över nya viner i butiken öppnades, att en sådan notis visades, och att en rad om VinGPT+ visades där (aldrig vilket vin eller vilken butik); att ett vin
 delades från appen (aldrig vilket vin eller till vem); att appen bad
 om ett betyg i App Store; vilken appversion som används; var i appen ett
 tyst fel uppstod (till exempel vid katalogsuppdatering), och om en butik
@@ -202,12 +204,27 @@ installerad från Google Play; vår tjänst får bara svaret och sparar det inte
 den är installerad från Google Play, med samma räkningar och regler som ovan.</li>
 </ul>
 
+<h2>Notiser</h2>
+<p>Slår du på en notis i VinGPT (sänkt pris, «Meddela mig» om ett vin, favoriter tillbaka i hyllan eller «Nytt i butiken») skickar appen en registrering till vår server (en Cloudflare Worker) så att notisen kan komma direkt när något händer, även när appen inte används. Registreringen innehåller:</p>
+<ul>
+<li>push-adressen din telefon har fått av Apple (APNs) eller Google (Firebase Cloud Messaging) för VinGPT, och om det är en iPhone eller Android</li>
+<li>landet (Sverige eller Norge), appens språk och om du har VinGPT+</li>
+<li>butiken du har valt (nummer och namn)</li>
+<li>vilka notiser som är påslagna</li>
+<li>vinerna och sökningarna du väntar på (artikelnummer och sökord, högst 20)</li>
+<li>dina favoriter (artikelnummer, högst 200) — bara när notisen om sänkt pris eller «meddela när en favorit finns i hyllan igen» är på</li>
+<li>när du senast fick en notis om sänkt pris och «Nytt i butiken», och vilka bevakningar som redan har meddelats, så att du inte får samma sak två gånger</li>
+</ul>
+<p>Vi sparar inte namn, e-post, IP-adress, position eller någon annan identifierare, och registreringen kopplas inte till den anonyma användningsstatistiken. Den används bara för att skicka de notiser du har slagit på. Notiserna skickas via Apple (iPhone) och Google Firebase (Android), som levererar dem till din telefon; texten i notisen (till exempel «Barolo 2019 finns nu i hyllan hos Hansa») passerar dem. På Android hämtar appen push-adressen från Google Firebase först när du slår på en notis; då får Google ett installations-id för VinGPT på din telefon. Appen använder ingen annan del av Firebase (ingen analys eller kraschrapporter), och Firebase startas inte alls innan en notis är påslagen.</p>
+<p>Appen förnyar registreringen när du ändrar något och minst en gång i veckan. <strong>En registrering som inte har förnyats på 60 dagar raderas automatiskt.</strong> Den raderas också direkt när Apple eller Google meddelar att push-adressen inte längre gäller (till exempel när du tar bort appen). Stänger du av alla notiser och tar bort dina bevakningar raderar appen registreringen direkt. Vi räknar anonymt hur många notiser som skickas och hur många som misslyckas, per slag och dag — aldrig till vem.</p>
+<p>Servern minns också, för varje butik, vilka viner som fanns i hyllan senast och vilka som är nya där (de senaste 14 dagarna). Det handlar om butiken, inte om dig.</p>
+
 <h2>Vad vi inte gör</h2>
 <ul>
 <li>Inga användarkonton eller inloggning</li>
-<li>Ingen spårning och inga annonser, och inga analys-, spårnings- eller annonsverktyg från tredje part (på iPhone inga SDK:er från tredje part; på Android bara Googles ML Kit, se ”Android”)</li>
+<li>Ingen spårning och inga annonser, och inga analys-, spårnings- eller annonsverktyg från tredje part (på iPhone inga SDK:er från tredje part; på Android bara Googles ML Kit, se ”Android”, och Firebase Cloud Messaging för notiser när du har slagit på en notis, se ”Notiser”)</li>
 <li>Ingen delning eller försäljning av data till andra</li>
-<li>Inga pushnotiser från en server. Aviseringen vid prissänkning skapas på din telefon, bara om du slår på den, och vi sparar ingen adress att skicka till</li>
+<li>Inga notiser som du inte själv har slagit på. Push-adressen och det som hör till notiserna sparas bara så länge du har notiser på (se ”Notiser”)</li>
 </ul>
 
 <h2>Betyg</h2>
