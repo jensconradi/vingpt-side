@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROT = Path(__file__).parent
 IK = json.loads((ROT / "ikoner.json").read_text())
-# Svenske guidesider (guider.py, 11.12.2026): lenkes fra /sv/, står i sitemap og llms.txt.
+# Guidesider (guider.py; svenske 11.12.2026, norske 16.12.2026): lenkes fra /sv/ og forsiden, står i sitemap og llms.txt.
 GUIDER = json.loads((ROT / "guider.json").read_text()) if (ROT / "guider.json").exists() else []
 DOM = "https://vingpt.no"
 NO_APP = "https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=nettside&mt=8"
@@ -290,10 +290,15 @@ def jsonld(d):
 
 
 def guider_html(kode):
-    if kode != "sv" or not GUIDER:
+    marked = {"sv": "sv", "no": "no"}.get(kode)
+    gl = [g for g in GUIDER if g.get("marked", "sv") == marked]
+    if not gl:
         return ""
-    lenker = "".join(f'<li><a href="../{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in GUIDER).replace('href="../sv/', 'href="')
-    return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Bäst betyg i Systembolagets fasta sortiment, per tillfälle och prisklass.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
+    if kode == "sv":
+        lenker = "".join(f'<li><a href="../{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in gl).replace('href="../sv/', 'href="')
+        return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Bäst betyg i Systembolagets fasta sortiment, per tillfälle och prisklass.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
+    lenker = "".join(f'<li><a href="{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in gl)
+    return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Best vurderte viner i Vinmonopolets basisutvalg, per anledning og prisklasse.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
 
 
 def bygg(kode):
@@ -454,7 +459,7 @@ L_PLATT = A("iPhone and Android", "iPhone in both countries, and Android in Swed
 L_NO = A("iPhone and Android", "iPhone; the Android app is awaiting Google Play approval")
 L_PLATTFORM = A("Platform: iPhone (iOS 17 or later) and Android (Android 8 or later), from the App Store and Google Play.",
                 "Platform: iPhone (iOS 17 or later) in both countries. Android (Android 8 or later): the Swedish app is on Google Play; the Norwegian Android app is awaiting Google Play approval.")
-GUIDER_LLMS = "".join(f"- Swedish guide, {g['tittel']}: {DOM}/{g['sti']}\n" for g in GUIDER).rstrip("\n")
+GUIDER_LLMS = "".join(f"- {'Norwegian' if g.get('marked') == 'no' else 'Swedish'} guide, {g['tittel']}: {DOM}/{g['sti']}\n" for g in sorted(GUIDER, key=lambda g: g.get("marked") == "no")).rstrip("\n")
 L_PLAY_NO = A("- Google Play Norway: https://play.google.com/store/apps/details?id=no.vingpt.app\n", "")
 LLMS = f"""# VinGPT
 

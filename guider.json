@@ -1,32 +1,98 @@
 [
  {
+  "marked": "sv",
   "sti": "sv/nyar/",
   "kort": "Bubbel till nyår",
   "tittel": "Bästa bubbel till nyår på Systembolaget – rankat efter betyg"
  },
  {
+  "marked": "sv",
   "sti": "sv/julbord/",
   "kort": "Vin till julbordet",
   "tittel": "Vin till julbord och julskinka – bäst betyg på Systembolaget"
  },
  {
+  "marked": "sv",
   "sti": "sv/vin-till-lax/",
   "kort": "Vin till lax",
   "tittel": "Vin till lax och fisk – bäst betyg på Systembolaget"
  },
  {
+  "marked": "sv",
   "sti": "sv/vin-till-alg/",
   "kort": "Vin till älg och vilt",
   "tittel": "Vin till älg och vilt – bäst betyg på Systembolaget"
  },
  {
+  "marked": "sv",
   "sti": "sv/basta-roda-vinet-under-150/",
   "kort": "Bästa röda under 150 kr",
   "tittel": "Bästa röda vinet under 150 kr på Systembolaget"
  },
  {
+  "marked": "sv",
   "sti": "sv/basta-vita-vinet-under-150/",
   "kort": "Bästa vita under 150 kr",
   "tittel": "Bästa vita vinet under 150 kr på Systembolaget"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-julemat/",
+  "kort": "Vin til julemat",
+  "tittel": "Vin til julemat – ribbe, pinnekjøtt, fisk og kalkun, best vurderte i basisutvalget"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-ribbe/",
+  "kort": "Vin til ribbe",
+  "tittel": "Vin til ribbe – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-pinnekjott/",
+  "kort": "Vin til pinnekjøtt",
+  "tittel": "Vin til pinnekjøtt – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-lam/",
+  "kort": "Vin til lam",
+  "tittel": "Vin til lam – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-torsk-og-fisk/",
+  "kort": "Vin til torsk og fisk",
+  "tittel": "Vin til torsk og fisk – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "bobler-til-nyttarsaften/",
+  "kort": "Bobler til nyttårsaften",
+  "tittel": "Bobler til nyttårsaften – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "best-vurderte-rodvin-under-200/",
+  "kort": "Rødvin under 200 kr",
+  "tittel": "Best vurderte rødvin under 200 kr i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "best-vurderte-hvitvin-under-200/",
+  "kort": "Hvitvin under 200 kr",
+  "tittel": "Best vurderte hvitvin under 200 kr i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-laks/",
+  "kort": "Vin til laks",
+  "tittel": "Vin til laks – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-elg-og-vilt/",
+  "kort": "Vin til elg og vilt",
+  "tittel": "Vin til elg og vilt – best vurderte i Vinmonopolets basisutvalg"
  }
 ]
