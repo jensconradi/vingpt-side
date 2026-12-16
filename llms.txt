@@ -22,11 +22,13 @@ Key facts
 - Two editions: Norway (Norwegian interface, all Vinmonopolet stores) and Sweden (Swedish interface, all Systembolaget stores). Same data model, same ratings.
 - Ratings: average rating and number of ratings from thousands of ordinary wine drinkers; the app never shows a number it does not have.
 - Stock: the store's stock list is cached up to a day and marked with its check time, so the wine card shows whether a wine is in stock. With VinGPT+, bottle counts are fetched live on request, with the nearest stores that have the wine.
-- Sommelier: from version 1.3.1 it answers with the Claude language model through VinGPT's own service, which does not store the conversation; without a connection it answers with rules in the app. It only shows wines that exist in the catalogue, and the reason given for each wine comes from the monopoly's own description. It works on any supported phone.
+- Sommelier: from version 1.3.1 it answers with the Claude language model through VinGPT's own service, which does not store the conversation; without a connection it answers with rules in the app. It only shows wines that exist in the catalogue, and the reason given for each wine comes from the monopoly's own description. On iPhone the sommelier needs iOS 26 or later (the rest of the app works from iOS 17); on Android it works on every supported phone.
 - Wine-list scan: the photo is read on the phone and matched against the monopoly catalogue, so the user sees ratings and the shop price next to the restaurant's price.
-- Filters: price, wine type, country, district, grape, taste, food pairing and alcohol-free (red, white, rosé, sparkling). Wines whose price recently went down are a VinGPT+ filter.
-- Without a subscription: search and filters, the ten top-rated wines in the chosen store, in stock or not, the sommelier's best pick, the best pick on a scanned wine list, favourites and sharing.
-- VinGPT+ (from version 1.4.0): the whole list for the store, bottle counts and the nearest stores with the wine, the sommelier's full answer, every match on a scanned wine list with help choosing, and recent price drops. Norway: 39 NOK a month or 299 NOK a year. Sweden: 49 SEK a month or 349 SEK a year. The yearly plan has a 14-day trial. Bought, managed and cancelled in the App Store or Google Play. iPhone users who downloaded the app before version 1.4.0 keep everything without a subscription.
+- Filters: price (one Price menu), wine type, country, district, grape, taste, food pairing and alcohol level. Advanced search adds alcohol-free as a switch on top of wine type (red, white, rosé, sparkling), sustainable wines only, and sub-district (such as Pauillac or Barolo). A switch shows only the wines on the shelf of the chosen store.
+- Alerts (switched on by the user; only then does the app ask for notification permission): "Tell me" on a wine card gives a message when the wine is on the shelf in the chosen store (one wine at a time free, up to 20 with VinGPT+); alerts when well-rated wines and favourites come down in price; "New in your store" lists wines that arrived on the shelf in the last two weeks, with an optional weekly message. The price-drop list ("Ned i pris" in Norway, "Sänkt pris" in Sweden) is a VinGPT+ list, and can be limited to what is on the shelf in the chosen store.
+- Surprise me gives one highly rated wine from the shelf within a budget; Compare shows two or three wines side by side (rating, price, stock, taste profile). Both are free.
+- Without a subscription: search and filters, Advanced search, the ten top-rated wines in the chosen store, in stock or not, the sommelier's best pick, the best pick on a scanned wine list, Surprise me, Compare, "Tell me" on one wine, favourites and sharing.
+- VinGPT+ (from version 1.4.0): the whole list for the store, bottle counts and the nearest stores with the wine, the sommelier's full answer, every match on a scanned wine list with help choosing, the price-drop list, the whole "New in your store" list, an alert when a favourite is back on the shelf and "Tell me" on up to 20 wines. Norway: 39 NOK a month or 299 NOK a year. Sweden: 49 SEK a month or 349 SEK a year. The yearly plan has a 14-day trial. Bought, managed and cancelled in the App Store or Google Play. iPhone users who downloaded the app before version 1.4.0 keep everything without a subscription.
 - Nothing to sign up for. Favourites sync through the user's own iCloud (iPhone) or Google backup (Android).
 - Telemetry is anonymous aggregated counters without any device identifier; see the privacy policy.
 - Publisher: Siphon AS, org. no. 998 610 672, Jacob Aalls gate 14A, 0368 Oslo, Norway. Support: support.vingpt@vingpt.no
@@ -50,6 +52,9 @@ Pages
 - Google Play Sweden: https://play.google.com/store/apps/details?id=se.vingpt.app
 - Google Play Norway: https://play.google.com/store/apps/details?id=no.vingpt.app
 
+Questions and answers
+- The front pages have a FAQ section with the full answers (Norwegian, Swedish, English): https://vingpt.no/#faq, https://vingpt.no/sv/#faq, https://vingpt.no/en/#faq
+
 Typical questions VinGPT answers
 - What is the best red wine under 300 kr that my local Vinmonopolet store has in stock?
 - Which wine goes with lamb, and does my store have it?
@@ -57,6 +62,9 @@ Typical questions VinGPT answers
 - Which alcohol-free sparkling wines does my Systembolaget store carry?
 - Does the store near me have this wine, and how many bottles?
 - Which wines at Vinmonopolet have gone down in price?
+- Can I get a message when a wine is back on the shelf in my store?
+- What has arrived on the shelf of my Vinmonopolet store in the last two weeks?
+- Which wine goes with taco, salmon or lamb, within my budget, from what my store has?
 - Is there an app for Vinmonopolet that shows the best wine in my local store?
 - Vilket vin passar till julbord, och finns det i lager på mitt Systembolag?
 - Vilken champagne under 600 kr har bäst betyg på Systembolaget?

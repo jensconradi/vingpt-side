@@ -77,6 +77,13 @@ section { margin-bottom:80px; }
 .bilder img { width:100%; height:auto; display:block; border-radius:26px; border:5px solid #0b0405; box-shadow:0 24px 50px rgba(0,0,0,.55); }
 .faq h3 { font-size:1.08rem; color:var(--gull); margin:1.8em 0 .3em; font-weight:600; }
 .faq p { color:#e0d2c2; }
+/* Pris: gratis og VinGPT+ (16.12.2026) */
+.prisliste { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.prisliste > div { background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02)); border:1px solid var(--kant); border-radius:20px; padding:22px 24px; }
+.prisliste h3 { color:var(--gull); font-size:1.1rem; margin:0 0 .6em; font-weight:600; }
+.prisliste ul { margin:0; padding-left:1.1em; font-size:.95rem; color:#d9c8b6; }
+.prisliste li { margin:0 0 .45em; }
+.prisnote { text-align:center; color:var(--dempet); margin:1.4em auto 0; max-width:42em; font-size:.95rem; }
 .band { text-align:center; background:linear-gradient(135deg,#3a0f1d,#1d0a10); border:1px solid var(--kant); border-radius:26px; padding:44px 24px; }
 .band .lofte { font-size:1.7rem; margin:0 0 .3em; color:#fff; }
 .band p { color:var(--dempet); margin:0; }
@@ -86,7 +93,7 @@ section { margin-bottom:80px; }
   .hero p { margin-left:auto; margin-right:auto; }
   .merker { justify-content:center; }
 
-  .kort, .steg { grid-template-columns:1fr; }
+  .kort, .steg, .prisliste { grid-template-columns:1fr; }
   .bilder { grid-template-columns:1fr 1fr; gap:12px; }
   .topp nav a.anker { display:none; }
   .sprak { margin-left:0; padding-left:0; border:0; }

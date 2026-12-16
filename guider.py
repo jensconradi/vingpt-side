@@ -167,6 +167,7 @@ def side(g, data, dato):
 <meta property="og:description" content="{e(g['beskr'])}">
 <meta property="og:image" content="{DOM}/bilder/sv/kort.jpg">
 <meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="VinGPT">

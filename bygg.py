@@ -40,22 +40,32 @@ SIDER = {
 "no": dict(
   sti="", lang="nb", locale="nb_NO", app=NO_APP, play=A(NO_PLAY, None), knapp_play="Hent på Google Play", appid="6796675360", bilder="bilder/no", skjermer=NO_SKJERM, hjem="./",
   tittel="VinGPT – vinapp som rangerer vinene på Vinmonopolet",
-  beskrivelse="Søk i alle Vinmonopolets viner og se hva din butikk har på lager, rangert etter vurdering. Spør sommelieren. " + A("iPhone og Android.", "iPhone-app."),
+  beskrivelse="Se hvilke viner din Vinmonopol-butikk har på lager, rangert etter vurderinger fra vinelskere. Spør sommelieren og få varsel når en vin går ned i pris. " + A("iPhone og Android.", "iPhone-app."),
   og_tittel="VinGPT — hva er den beste vinen din polbutikk har inne?",
   og_beskrivelse="Det som står på hylla i din butikk, sortert etter hva tusenvis av folk faktisk synes. Spør: «rødvin til lam under 250 kr».",
   og_bilde="/godvin/kort.jpg",
-  nav=[("#funksjoner", "Funksjoner"), ("#faq", "Spørsmål")],
+  nav=[("#funksjoner", "Funksjoner"), ("#pris", "Pris"), ("#faq", "Spørsmål")],
   lofte="Hva er den beste vinen <em>din polbutikk</em> har inne?",
-  ingress="VinGPT er vinappen for deg som handler på Vinmonopolet. Velg butikken din og se de best vurderte vinene på hylla, rangert etter vurderinger fra tusenvis av andre vinelskere. Spør på vanlig norsk: «rødvin til lam under 250 kr». På restauranten: ta bilde av vinkartet.",
-  knapp="Hent i App Store", krav=A("iPhone med iOS 17 eller nyere · Android 8 eller nyere · sommelieren svarer via nett", "iPhone med iOS 17 eller nyere · sommelieren svarer via nett · <a href=\"mailto:support.vingpt@vingpt.no?subject=VinGPT%20p%C3%A5%20Android&amp;body=Si%20ifra%20n%C3%A5r%20VinGPT%20kommer%20p%C3%A5%20Android.\">Android er på vei – si ifra</a>"),
+  ingress="VinGPT er en uavhengig vinapp for " + A("iPhone og Android", "iPhone") + " som rangerer vinene i din Vinmonopol-butikk etter vurderinger fra tusenvis av vinelskere. Velg butikken, se hva som står på hylla, spør sommelieren på vanlig norsk («rødvin til lam under 250 kr») og få beskjed når en vin går ned i pris eller er tilbake i hylla. På restauranten: ta bilde av vinkartet.",
+  knapp="Hent i App Store", krav=A("iPhone med iOS 17 eller nyere (sommelieren fra iOS 26) · Android 8 eller nyere · sommelieren svarer via nett", "iPhone med iOS 17 eller nyere (sommelieren fra iOS 26) · sommelieren svarer via nett · <a href=\"mailto:support.vingpt@vingpt.no?subject=VinGPT%20p%C3%A5%20Android&amp;body=Si%20ifra%20n%C3%A5r%20VinGPT%20kommer%20p%C3%A5%20Android.\">Android er på vei – si ifra</a>"),
   merker=["Din butikk, rangert", "Lager i din butikk", "Sommelier på norsk", "Uavhengig av Vinmonopolet", "Også i Sverige"],
   funk_h="Hva kan VinGPT hjelpe med?", funk_i="Alle Vinmonopolets butikker i hele Norge – du ser akkurat den du går til, og hva som står der nå.",
-  kort=[("Hylla i din butikk, rangert", "Det som står i butikken du går til, sortert etter vurdering: de ti beste først, hele lista med VinGPT+. Søk på navn, eller filtrer på pris, vintype, land og mat."),
+  kort=[("Hylla i din butikk, rangert", "Det som står i butikken du går til, sortert etter vurdering: de ti beste først, hele lista med VinGPT+. Søk på navn, eller filtrer på pris, vintype, land, drue, mat og alkohol. Én bryter viser bare det som står i hylla."),
         ("Lager i din butikk", "Vinkortet viser om vinen står på lager og hvor gammel opplysningen er. Med VinGPT+ ser du hvor mange flasker butikken har akkurat nå, og nærmeste butikk som har vinen."),
-        ("Spør sommelieren", "«Noe godt til taco under 200?» Svaret er det beste valget i din butikk, med begrunnelse, og med VinGPT+ flere å velge mellom. Svarer via nett; samtalen lagres ikke hos oss."),
+        ("Spør sommelieren", "«Noe godt til taco under 200?» Svaret er det beste valget i din butikk, med begrunnelse, og med VinGPT+ flere å velge mellom. Nevn en annen butikk, så svarer den for den. Svarer via nett; samtalen lagres ikke hos oss."),
         ("Skann vinkartet", "Ta bilde av vinkartet på restauranten og finn det best vurderte valget innenfor det du vil betale; alle treffene med VinGPT+. Bildet leses på telefonen."),
-        ("Alkoholfritt, sortert på farge", "Rødt, hvitt, rosé og bobler uten alkohol, rangert som alt annet. Slå på bryteren i avansert søk."),
-        ("Favoritter uten konto", A("Merk viner du vil huske. De følger med til neste telefon via din iCloud eller Google-sikkerhetskopi, uten innlogging.", "Merk viner du vil huske. De følger din egen iCloud til neste telefon, uten innlogging."))],
+        ("Avansert søk", "Alkoholfritt som bryter oppå vintypen, alkoholprosent, bare bærekraftige viner, og underområde som Pauillac eller Barolo. Alt rangeres som resten."),
+        ("Favoritter uten konto", A("Merk viner du vil huske. De følger med til neste telefon via din iCloud eller Google-sikkerhetskopi, uten innlogging.", "Merk viner du vil huske. De følger din egen iCloud til neste telefon, uten innlogging.")),
+        ("Varsle meg og Nytt i butikken", "Trykk «Varsle meg» på en vin, så får du beskjed når den står i hylla i butikken din. «Nytt i butikken» viser hva som har kommet de siste to ukene. Varslene slår du på selv."),
+        ("Ned i pris", "Viner som er satt ned i pris, og beskjed når godt vurderte viner og favorittene dine går ned. Lista kan begrenses til det som står i hylla i din butikk."),
+        ("Overrask meg og Sammenlign", "Ett trykk gir en høyt vurdert vin fra hylla innenfor budsjettet. Hold inne to eller tre viner og se vurdering, pris, lager og smaksprofil side om side.")],
+  pris_h="Gratis og VinGPT+", pris_i="Mye av appen er gratis. VinGPT+ gir hele lista og dybden. Har du brukt VinGPT på iPhone før versjon 1.4.0, beholder du alt uten abonnement.",
+  gratis_h="Uten abonnement",
+  gratis=["Søk og filtre, og Avansert søk", "De ti best vurderte vinene i din butikk", "På lager eller ikke, med alderen på opplysningen", "Sommelierens beste valg og det beste valget på et skannet vinkart", "Overrask meg og Sammenlign", "«Varsle meg» på én vin om gangen og varsel ved prisfall", "Favoritter og deling"],
+  plus_h="Med VinGPT+",
+  plus=["Hele den rangerte lista for butikken din", "Flasketall med ett trykk, og nærmeste butikker som har vinen", "Sommelierens hele svar, med flere viner å velge mellom", "Alle treff på vinkartet, med «Hjelp meg å velge»", "Lista «Ned i pris»", "Hele «Nytt i butikken»", "Beskjed når en favoritt står i hylla igjen, og «Varsle meg» på opptil 20 viner"],
+  pris_note="VinGPT+ koster 39 kr i måneden eller 299 kr i året, med 14 dagers prøveperiode på årsabonnementet. Du kjøper og sier opp i " + A("App Store eller Google Play", "App Store") + ". Se <a href=\"vilkar/\">vilkårene</a>.",
+  feat=["Vinene i din Vinmonopol-butikk rangert etter vurderinger", "Lager i din butikk", "Sommelier som svarer på vanlig norsk", "Skann vinkartet på restauranten", "Ned i pris og varsel", "Varsle meg når en vin står i hylla", "Nytt i butikken", "Overrask meg og Sammenlign", "Avansert søk: alkoholfritt, bærekraft, underområde"],
   slik_h="Slik fungerer det",
   steg=[("Velg butikk", "Den du handler i, eller den nærmeste nå."), ("Se hylla rangert", "Topp ti først, hele lista med VinGPT+. Filtrer på pris og type."), ("Spør eller skann", "Still et spørsmål til sommelieren, eller ta bilde av vinkartet.")],
   se_h="Se appen",
@@ -64,11 +74,20 @@ SIDER = {
   faq_h="Vanlige spørsmål",
   faq=[("Finnes det en app som viser hvilke viner mitt Vinmonopol har på lager, rangert etter vurdering?", "Ja. I VinGPT velger du Vinmonopol-butikken din og ser vinene den har på hylla, rangert etter vurderinger fra tusenvis av andre vinelskere. Du kan filtrere på pris, type, land, drue og mat. Vinmonopolets egen app viser lager og lar deg bestille; VinGPT selger ingenting, men viser hva som er best av det butikken har."),
        ("Kan jeg søke i Vinmonopolets varer i appen?", "Ja, i alle vinene: rødvin, hvitvin, rosé, musserende, sterkvin og alkoholfri vin. Søk på navn, eller filtrer på pris, land, drue og mat, og se om butikken din har vinen på lager. Øl og brennevin er ikke med."),
-       ("Hva er VinGPT?", "VinGPT er en uavhengig vinapp for " + A("iPhone og Android", "iPhone") + ", for Norge og Sverige. Du velger din Vinmonopol-butikk og ser vinene den har på hylla, rangert etter vurderinger fra tusenvis av vindrikkere. Du kan spørre sommelieren med vanlige ord, for eksempel «rødvin til lam under 250 kr», og skanne vinkartet på en restaurant. Mye av appen brukes uten abonnement; abonnementet VinGPT+ gir hele lista, flasketall og sommelierens hele svar. Appen selger ikke alkohol. VinGPT fra vingpt.no er ikke det samme som den vietnamesiske chatboten ViGPT eller den franske vinassistenten med samme navn."),
-       ("Hva koster VinGPT?", "Uten abonnement får du søk og filtre, de ti best vurderte vinene i din butikk, om en vin er på lager, sommelierens beste valg, det beste valget på et skannet vinkart, favoritter og deling. <strong>VinGPT+</strong> gir hele lista for butikken din, flasketall og nærmeste butikker med vinen, sommelierens hele svar, alle treff på vinkartet med hjelp til å velge, og vinene som nylig har gått ned i pris. VinGPT+ koster 39 kr i måneden eller 299 kr i året, med 14 dagers prøveperiode på årsabonnementet. Du kjøper og sier opp i " + A("App Store eller Google Play", "App Store") + ". Se <a href=\"vilkar/\">vilkårene</a>."),
+       ("Hva er VinGPT?", "VinGPT er en uavhengig vinapp for " + A("iPhone og Android", "iPhone") + ", for Norge og Sverige. Du velger din Vinmonopol-butikk og ser vinene den har på hylla, rangert etter vurderinger fra tusenvis av vindrikkere. Du kan spørre sommelieren med vanlige ord, for eksempel «rødvin til lam under 250 kr», skanne vinkartet på en restaurant og få beskjed når en vin går ned i pris eller er tilbake i hylla. Mye av appen brukes uten abonnement; abonnementet VinGPT+ gir hele lista, flasketall og sommelierens hele svar. Appen selger ikke alkohol. VinGPT fra vingpt.no er ikke det samme som den vietnamesiske chatboten ViGPT eller den franske vinassistenten med samme navn."),
+       ("Hva koster VinGPT?", "Uten abonnement får du søk og filtre, de ti best vurderte vinene i din butikk, om en vin er på lager, sommelierens beste valg, det beste valget på et skannet vinkart, Overrask meg, Sammenlign, favoritter og deling, og du kan vente på én vin om gangen med «Varsle meg». <strong>VinGPT+</strong> gir hele lista for butikken din, flasketall og nærmeste butikker med vinen, sommelierens hele svar, alle treff på vinkartet med hjelp til å velge, lista «Ned i pris», hele «Nytt i butikken», beskjed når en favoritt står i hylla igjen og «Varsle meg» på opptil 20 viner. VinGPT+ koster 39 kr i måneden eller 299 kr i året, med 14 dagers prøveperiode på årsabonnementet. Du kjøper og sier opp i " + A("App Store eller Google Play", "App Store") + ". Se <a href=\"vilkar/\">vilkårene</a>."),
+       ("Hvilken vin bør jeg kjøpe på Vinmonopolet?", "Det kommer an på maten, budsjettet og hva butikken din har inne. Velg butikken i VinGPT, sett en prisgrense og se de best vurderte vinene på hylla. Eller spør sommelieren, for eksempel «rødvin til lam under 300 kr». Vurderingene kommer fra tusenvis av vinelskere, og appen viser hvor mange som står bak hver karakter."),
+       ("Hvordan finner jeg best vurderte rødvin under 200 kr på Vinmonopolet?", "Velg butikken din i VinGPT, velg rødvin og sett en prisgrense i «Pris»-menyen. Lista viser de best vurderte først: de ti beste uten abonnement, hele lista med VinGPT+. Du kan også skrive «rødvin under 200 kr» til sommelieren og få det best vurderte valget i butikken din."),
+       ("Hvilken vin passer til maten jeg skal lage?", "Skriv retten og budsjettet til sommelieren i VinGPT, for eksempel «noe godt til taco under 200» eller «hvitvin til laks». Du får det best vurderte valget blant vinene din butikk har inne, med en begrunnelse fra Vinmonopolets egne beskrivelser. Følg opp som i en samtale: «noe lettere», «ikke chardonnay», «dyrere». Nevner du en annen butikk, svarer sommelieren for den."),
+       ("Kan jeg få beskjed når en vin er tilbake på hylla?", "Ja. Trykk «Varsle meg» på vinkortet, så får du beskjed når vinen står i hylla i butikken din. Finner du ikke vinen i søket, kan du få beskjed når den kommer i katalogen. Uten abonnement kan du vente på én vin om gangen, med VinGPT+ på opptil 20. Du slår varslene på selv; først da ber appen om tillatelse."),
+       ("Kan jeg få beskjed når en vin går ned i pris?", "Ja. Appen kan gi beskjed når godt vurderte viner og favorittene dine går ned i pris. Lista «Ned i pris» med alle viner som er satt ned, er med VinGPT+, og du kan begrense den til det som står i hylla i butikken din. Med VinGPT+ får du også beskjed når en favoritt står i hylla igjen."),
+       ("Hva er «Nytt i butikken»?", "En liste over viner som har kommet i hylla i butikken din de siste to ukene. Du kan få beskjed én gang i uka. Hele lista er med VinGPT+."),
+       ("Hvordan velger jeg vin på restaurant?", "Ta bilde av vinkartet i VinGPT. Bildet leses på telefonen og sendes aldri noe sted. Du får det best vurderte valget på kartet innenfor prisen du vil betale, med butikkprisen og påslaget. Alle treff og «Hjelp meg å velge» er med VinGPT+."),
+       ("Hva er Overrask meg og Sammenlign?", "«Overrask meg» gir deg med ett trykk en høyt vurdert vin fra hylla, innenfor budsjettet ditt. Med «Sammenlign» holder du inne to eller tre viner og ser vurdering, pris, lager og smaksprofil side om side."),
+       ("Hva kan jeg søke på i Avansert søk?", "Vintype, pris, land, drue, mat og alkoholprosent. Du kan slå på alkoholfritt som bryter oppå vintypen, bare vise bærekraftige viner og søke på underområde, som Pauillac eller Barolo."),
        ("Jeg har brukt VinGPT før. Må jeg betale nå?", "Nei. Lastet du ned VinGPT på iPhone før versjon 1.4.0, beholder du alt du har hatt, uten abonnement — også om du installerer appen på nytt med samme Apple-ID."),
        ("Hvor kommer vurderingene fra?", "Fra tusenvis av vanlige vindrikkere som har gitt vinen en karakter, ikke fra én anmelder. Appen viser snittet og hvor mange som står bak det, og viser aldri et tall den ikke har."),
-       ("Hvorfor viser appen en annen beholdning enn butikken har?", "Lagerlista (hvilke viner butikken fører) kan være opptil ett døgn gammel og er merket med når den sist ble sjekket. Med VinGPT+ hentes <strong>flasketall</strong> direkte når du trykker «Sjekk lager» på en vin. Dra ned i lista for å oppdatere hele lagerlista."),
+       ("Hvorfor viser appen en annen beholdning enn butikken har?", "Lagerlista (hvilke viner butikken fører) kan være opptil ett døgn gammel og er merket med når den sist ble sjekket. Med VinGPT+ hentes <strong>flasketall</strong> direkte når du trykker «Sjekk lager» på en vin. Dra ned i lista for å oppdatere hele lagerlista. Slå på bryteren «kun på lager» for å bare se vinene som står i hylla i butikken din."),
        ("Hvorfor mangler en vin vurdering?", "Vurderinger finnes for de mest omsatte vinene i butikkutvalget. Viner i bestillingsutvalget og helt ferske årganger kan mangle — appen viser da «Ingen vurdering funnet» i stedet for å gjette."),
        ("Hva gjør jeg hvis sommelieren svarer feil?", "Fra versjon 1.3.1 svarer sommelieren med språkmodellen Claude, via vår tjeneste — samtalen lagres ikke hos oss (se personvern). Den kan kun anbefale varer som faktisk finnes i sortimentet, og begrunnelsene ved hver vin kommer fra Vinmonopolets egne beskrivelser. Blir et svar likevel feil, trykk tommel ned og fortell hva som var galt — det hjelper oss mye."),
        ("Krever appen konto?", A("Nei. Ingen innlogging, ingen registrering, heller ikke for VinGPT+, som kjøpes gjennom App Store eller Google Play. Favoritter følger din egen iCloud (iPhone) eller Google-sikkerhetskopi (Android) automatisk.", "Nei. Ingen innlogging, ingen registrering, heller ikke for VinGPT+, som kjøpes gjennom App Store. Favoritter følger din egen iCloud automatisk.")),
@@ -84,22 +103,32 @@ SIDER = {
 "sv": dict(
   sti="sv/", lang="sv", locale="sv_SE", app=SE_APP, play=SE_PLAY, knapp_play="Hämta på Google Play", appid="6821568888", bilder="../bilder/sv", skjermer=SV_SKJERM, hjem="./",
   tittel="VinGPT – vinappen som rankar vinerna på Systembolaget",
-  beskrivelse="Välj din Systembolagsbutik och se vinerna i lager rankade efter betyg från tusentals vinälskare. Fråga sommeliern. iPhone och Android.",
+  beskrivelse="Se vilka viner din Systembolagsbutik har i lager, rankade efter betyg från tusentals vinälskare. Fråga sommeliern och få besked när ett vin sänks i pris. iPhone och Android.",
   og_tittel="VinGPT — vilket är det bästa vinet i lager på ditt Systembolag?",
   og_beskrivelse="Det som finns i lager i din butik, sorterat efter vad tusentals människor faktiskt tycker. Fråga: ”rött vin till lamm under 150 kr”.",
   og_bilde="/bilder/sv/kort.jpg",
-  nav=[("#funksjoner", "Funktioner"), ("#faq", "Frågor")],
+  nav=[("#funksjoner", "Funktioner"), ("#pris", "Pris"), ("#faq", "Frågor")],
   lofte="Vilket är det bästa vinet i lager <em>på ditt Systembolag</em>?",
-  ingress="VinGPT är vinappen för dig som handlar på Systembolaget. Välj din butik och se de bäst betygsatta vinerna i lager där, rankade efter betyg från tusentals andra vinälskare. Fråga på vanlig svenska: ”rött vin till lamm under 150 kr”. På restaurangen: fotografera vinlistan.",
-  knapp="Hämta i App Store", krav="iPhone med iOS 17 eller senare · Android 8 eller senare · sommeliern svarar via nätet",
+  ingress="VinGPT är en oberoende vinapp för iPhone och Android som rankar vinerna i din Systembolagsbutik efter betyg från tusentals vinälskare. Välj butiken, se vad som finns i lager, fråga sommeliern på vanlig svenska (”rött vin till lamm under 150 kr”) och få besked när ett vin sänks i pris eller finns i hyllan igen. På restaurangen: fotografera vinlistan.",
+  knapp="Hämta i App Store", krav="iPhone med iOS 17 eller senare (sommeliern från iOS 26) · Android 8 eller senare · sommeliern svarar via nätet",
   merker=["Din butik, rankad", "Lager i din butik", "Sommelier på svenska", "Oberoende av Systembolaget", "Även i Norge"],
   funk_h="Vad kan VinGPT hjälpa till med?", funk_i="Alla Systembolagets butiker i hela Sverige – du ser just den butik du går till, och vad som finns där nu.",
-  kort=[("Lagret i din butik, rankat", "Det som finns i butiken du går till, sorterat efter betyg: de tio bästa först, hela listan med VinGPT+. Sök på namn, eller filtrera på pris, vintyp, land och mat."),
+  kort=[("Lagret i din butik, rankat", "Det som finns i butiken du går till, sorterat efter betyg: de tio bästa först, hela listan med VinGPT+. Sök på namn, eller filtrera på pris, vintyp, land, druva, mat och alkohol. En knapp visar bara det som finns i hyllan."),
         ("Lager i din butik", "Vinkortet visar om vinet finns i lager och hur gammal uppgiften är. Med VinGPT+ ser du hur många flaskor butiken har just nu, och butiker i närheten som har vinet."),
-        ("Fråga sommeliern", "”Något gott till tacos under 120 kr?” Svaret är det bästa valet i din butik, med motivering, och med VinGPT+ fler att välja mellan. Svarar via nätet; samtalet sparas inte hos oss."),
+        ("Fråga sommeliern", "”Något gott till tacos under 120 kr?” Svaret är det bästa valet i din butik, med motivering, och med VinGPT+ fler att välja mellan. Nämn en annan butik, så svarar den för den. Svarar via nätet; samtalet sparas inte hos oss."),
         ("Skanna vinlistan", "Fotografera vinlistan på restaurangen och hitta det bäst betygsatta valet inom det du vill betala; alla träffar med VinGPT+. Bilden läses i telefonen."),
-        ("Alkoholfritt, sorterat på färg", "Rött, vitt och rosé utan alkohol, rankat som allt annat. Slå på knappen i avancerad sökning."),
-        ("Favoriter utan konto", "Markera viner du vill komma ihåg. De följer med till nästa telefon via ditt iCloud eller din Google-säkerhetskopia, utan inloggning.")],
+        ("Avancerad sökning", "Alkoholfritt som knapp ovanpå vintypen, alkoholhalt, bara ekologiska och hållbara viner, och underområde som Pauillac eller Barolo. Allt rankas som resten."),
+        ("Favoriter utan konto", "Markera viner du vill komma ihåg. De följer med till nästa telefon via ditt iCloud eller din Google-säkerhetskopia, utan inloggning."),
+        ("Meddela mig och Nytt i butiken", "Tryck ”Meddela mig” på ett vin, så får du besked när det finns i hyllan i din butik. ”Nytt i butiken” visar vad som har kommit in de senaste två veckorna. Beskeden slår du på själv."),
+        ("Sänkt pris", "Viner som har sänkts i pris, och besked när välbetygsatta viner och dina favoriter sänks. Listan kan begränsas till det som finns i hyllan i din butik."),
+        ("Överraska mig och Jämför", "Ett tryck ger ett högt betygsatt vin från hyllan inom din budget. Håll inne två eller tre viner och se betyg, pris, lager och smakprofil sida vid sida.")],
+  pris_h="Gratis och VinGPT+", pris_i="Mycket av appen är gratis. VinGPT+ ger hela listan och djupet. Har du använt VinGPT på iPhone före version 1.4.0 behåller du allt utan prenumeration.",
+  gratis_h="Utan prenumeration",
+  gratis=["Sökning och filter, och Avancerad sökning", "De tio bäst betygsatta vinerna i din butik", "I lager eller inte, med hur gammal uppgiften är", "Sommelierns bästa val och det bästa valet på en skannad vinlista", "Överraska mig och Jämför", "”Meddela mig” på ett vin i taget och besked vid prissänkning", "Favoriter och delning"],
+  plus_h="Med VinGPT+",
+  plus=["Hela den rankade listan för din butik", "Antal flaskor med ett tryck, och närmaste butiker som har vinet", "Sommelierns hela svar, med flera viner att välja mellan", "Alla träffar på vinlistan, med ”Hjälp mig att välja”", "Listan ”Sänkt pris”", "Hela ”Nytt i butiken”", "Besked när en favorit finns i hyllan igen, och ”Meddela mig” på upp till 20 viner"],
+  pris_note="VinGPT+ kostar 49 kr i månaden eller 349 kr om året, med 14 dagars provperiod på årsprenumerationen. Du köper och säger upp i App Store eller Google Play. Se <a href=\"villkor/\">villkoren</a>.",
+  feat=["Vinerna i din Systembolagsbutik rankade efter betyg", "Lager i din butik", "Sommelier som svarar på vanlig svenska", "Skanna vinlistan på restaurangen", "Sänkt pris och besked", "Meddela mig när ett vin finns i hyllan", "Nytt i butiken", "Överraska mig och Jämför", "Avancerad sökning: alkoholfritt, hållbart, underområde"],
   slik_h="Så fungerar det",
   steg=[("Välj butik", "Den du handlar i, eller den närmaste just nu."), ("Se lagret rankat", "Topp tio först, hela listan med VinGPT+. Filtrera på pris och typ."), ("Fråga eller skanna", "Ställ en fråga till sommeliern, eller fotografera vinlistan.")],
   se_h="Se appen",
@@ -108,11 +137,20 @@ SIDER = {
   faq_h="Vanliga frågor",
   faq=[("Finns det en app som visar vilka viner mitt Systembolag har i lager, rankade efter betyg?", "Ja. I VinGPT väljer du din Systembolagsbutik och ser vinerna den har i lager, rankade efter betyg från tusentals andra vinälskare. Du kan filtrera på pris, typ, land, druva och mat. Systembolagets egen app visar lager och låter dig beställa; VinGPT säljer ingenting, men visar vad som är bäst av det butiken har."),
        ("Kan jag söka i Systembolagets sortiment i appen?", "Ja, bland alla viner: rött, vitt, rosé, mousserande och alkoholfritt. Sök på namn, eller filtrera på pris, land, druva och mat, och se om din butik har vinet i lager. Öl och sprit finns inte med."),
-       ("Vad är VinGPT?", "VinGPT är en oberoende vinapp för iPhone och Android, för Sverige och Norge. Du väljer din Systembolagsbutik och ser vinerna den har i lager, rankade efter betyg från tusentals vindrickare. Du kan fråga sommeliern med vanliga ord, till exempel ”rött vin till lamm under 150 kr”, och fotografera vinlistan på en restaurang. Mycket av appen används utan prenumeration; prenumerationen VinGPT+ ger hela listan, antal flaskor och sommelierns hela svar. Appen säljer inte alkohol. VinGPT från vingpt.no är inte samma sak som den vietnamesiska chattboten ViGPT eller den franska vinassistenten med samma namn."),
-       ("Vad kostar VinGPT?", "Utan prenumeration får du sökning och filter, de tio bäst betygsatta vinerna i din butik, om ett vin finns i lager, sommelierns bästa val, det bästa valet på en skannad vinlista, favoriter och delning. <strong>VinGPT+</strong> ger hela listan för din butik, antal flaskor och närmaste butiker med vinet, sommelierns hela svar, alla träffar på vinlistan med hjälp att välja, och vinerna som nyligen har gått ned i pris. VinGPT+ kostar 49 kr i månaden eller 349 kr om året, med 14 dagars provperiod på årsprenumerationen. Du köper och säger upp i App Store eller Google Play. Se <a href=\"villkor/\">villkoren</a>."),
+       ("Vad är VinGPT?", "VinGPT är en oberoende vinapp för iPhone och Android, för Sverige och Norge. Du väljer din Systembolagsbutik och ser vinerna den har i lager, rankade efter betyg från tusentals vindrickare. Du kan fråga sommeliern med vanliga ord, till exempel ”rött vin till lamm under 150 kr”, och fotografera vinlistan på en restaurang och få besked när ett vin sänks i pris eller finns i hyllan igen. Mycket av appen används utan prenumeration; prenumerationen VinGPT+ ger hela listan, antal flaskor och sommelierns hela svar. Appen säljer inte alkohol. VinGPT från vingpt.no är inte samma sak som den vietnamesiska chattboten ViGPT eller den franska vinassistenten med samma namn."),
+       ("Vad kostar VinGPT?", "Utan prenumeration får du sökning och filter, de tio bäst betygsatta vinerna i din butik, om ett vin finns i lager, sommelierns bästa val, det bästa valet på en skannad vinlista, Överraska mig, Jämför, favoriter och delning, och du kan vänta på ett vin i taget med ”Meddela mig”. <strong>VinGPT+</strong> ger hela listan för din butik, antal flaskor och närmaste butiker med vinet, sommelierns hela svar, alla träffar på vinlistan med hjälp att välja, listan ”Sänkt pris”, hela ”Nytt i butiken”, besked när en favorit finns i hyllan igen och ”Meddela mig” på upp till 20 viner. VinGPT+ kostar 49 kr i månaden eller 349 kr om året, med 14 dagars provperiod på årsprenumerationen. Du köper och säger upp i App Store eller Google Play. Se <a href=\"villkor/\">villkoren</a>."),
+       ("Vilket vin ska jag köpa på Systembolaget?", "Det beror på maten, budgeten och vad din butik har i lager. Välj butiken i VinGPT, sätt en prisgräns och se de bäst betygsatta vinerna i hyllan. Eller fråga sommeliern, till exempel ”rött vin till lamm under 150 kr”. Betygen kommer från tusentals vinälskare, och appen visar hur många som står bakom varje betyg."),
+       ("Hur hittar jag det bäst betygsatta röda vinet under 150 kr på Systembolaget?", "Välj din butik i VinGPT, välj rött och sätt en prisgräns i menyn ”Pris”. Listan visar de bäst betygsatta först: de tio bästa utan prenumeration, hela listan med VinGPT+. Du kan också skriva ”rött vin under 150 kr” till sommeliern. Se även guiderna <a href=\"basta-roda-vinet-under-150/\">bästa röda vinet</a> och <a href=\"basta-vita-vinet-under-150/\">bästa vita vinet</a> under 150 kr."),
+       ("Vilket vin passar till maten jag ska laga?", "Skriv rätten och budgeten till sommeliern i VinGPT, till exempel ”något gott till tacos under 120 kr” eller ”vitt till lax”. Du får det bäst betygsatta valet bland vinerna din butik har i lager, med en motivering från Systembolagets egna beskrivningar. Följ upp som i ett samtal: ”något lättare”, ”inte chardonnay”, ”dyrare”. Nämner du en annan butik svarar sommeliern för den."),
+       ("Kan jag få besked när ett vin finns i hyllan igen?", "Ja. Tryck ”Meddela mig” på vinkortet, så får du besked när vinet finns i hyllan i din butik. Hittar du inte vinet i sökningen kan du få besked när det kommer i sortimentet. Utan prenumeration kan du vänta på ett vin i taget, med VinGPT+ på upp till 20. Du slår på beskeden själv; först då ber appen om tillåtelse."),
+       ("Kan jag få besked när ett vin sänks i pris?", "Ja. Appen kan ge besked när välbetygsatta viner och dina favoriter sänks i pris. Listan ”Sänkt pris” med alla viner som sänkts ingår i VinGPT+, och du kan begränsa den till det som finns i hyllan i din butik. Med VinGPT+ får du också besked när en favorit finns i hyllan igen."),
+       ("Vad är ”Nytt i butiken”?", "En lista över viner som har kommit in i hyllan i din butik de senaste två veckorna. Du kan få besked en gång i veckan. Hela listan ingår i VinGPT+."),
+       ("Hur väljer jag vin på restaurang?", "Fotografera vinlistan i VinGPT. Bilden läses på telefonen och skickas aldrig någonstans. Du får det bäst betygsatta valet på listan inom den prisklass du vill betala, med Systembolagets pris och påslaget. Alla träffar och ”Hjälp mig att välja” ingår i VinGPT+."),
+       ("Vad är Överraska mig och Jämför?", "”Överraska mig” ger dig med ett tryck ett högt betygsatt vin från hyllan, inom din budget. Med ”Jämför” håller du inne två eller tre viner och ser betyg, pris, lager och smakprofil sida vid sida."),
+       ("Vad kan jag söka på i Avancerad sökning?", "Vintyp, pris, land, druva, mat och alkoholhalt. Du kan slå på alkoholfritt som knapp ovanpå vintypen, bara visa ekologiska och hållbara viner och söka på underområde, som Pauillac eller Barolo."),
        ("Jag har använt VinGPT förut. Måste jag betala nu?", "Nej. Om du laddade ned VinGPT till iPhone före version 1.4.0 behåller du allt du har haft, utan prenumeration — även om du installerar appen igen med samma Apple-ID."),
        ("Varifrån kommer betygen?", "Från tusentals vanliga vindrickare som har betygsatt vinet, inte från en enskild recensent. Appen visar snittet och hur många som står bakom det, och visar aldrig en siffra den inte har."),
-       ("Varför visar appen ett annat lager än butiken har?", "Lagerlistan (vilka viner butiken har i lager) uppdateras löpande och visar när den senast kollades. Listan säger om ett vin finns i lager, men inte hur många flaskor. Med VinGPT+ hämtas <strong>antalet flaskor</strong> direkt från Systembolaget när du trycker ”Kolla lager” på vinkortet. Dra nedåt i listan för att uppdatera lagerlistan."),
+       ("Varför visar appen ett annat lager än butiken har?", "Lagerlistan (vilka viner butiken har i lager) uppdateras löpande och visar när den senast kollades. Listan säger om ett vin finns i lager, men inte hur många flaskor. Med VinGPT+ hämtas <strong>antalet flaskor</strong> direkt från Systembolaget när du trycker ”Kolla lager” på vinkortet. Dra nedåt i listan för att uppdatera lagerlistan. Slå på knappen ”bara i lager” för att bara se vinerna som finns i hyllan i din butik."),
        ("Varför saknar ett vin betyg?", "Betyg finns för de flesta viner i butikernas sortiment. Viner i beställningssortimentet och helt nya årgångar kan sakna betyg — då står det att vinet saknar betyg, i stället för att appen gissar."),
        ("Vad gör jag om sommeliern svarar fel?", "Från version 1.3.1 svarar sommeliern med språkmodellen Claude via vår tjänst — samtalet sparas inte hos oss (se integritet). Den kan bara föreslå viner som finns i Systembolagets sortiment, och motiveringen vid varje vin kommer från Systembolagets egna beskrivningar. Blir ett svar ändå fel, tryck tummen ned och berätta vad som blev fel — det hjälper oss mycket."),
        ("Behöver jag ett konto?", "Nej. Ingen inloggning och ingen registrering, inte heller för VinGPT+, som köps via App Store eller Google Play. Favoriter följer ditt eget iCloud (iPhone) eller din Google-säkerhetskopia (Android) automatiskt."),
@@ -131,22 +169,32 @@ SIDER = {
 "en": dict(
   sti="en/", lang="en", locale="en_GB", app=NO_APP, play=A(NO_PLAY, None), knapp_play="Get it on Google Play", appid="6796675360", bilder="../bilder/no", skjermer=EN_SKJERM, hjem="./",
   tittel="VinGPT – wine app for Vinmonopolet and Systembolaget",
-  beskrivelse="Pick your Vinmonopolet or Systembolaget store and see the wines in stock ranked by ratings from thousands of wine lovers. " + A("iPhone and Android.", "iPhone; Android in Sweden."),
+  beskrivelse="See which wines your Vinmonopolet or Systembolaget store has in stock, ranked by ratings from thousands of wine lovers. Ask the sommelier, get alerts on price drops. " + A("iPhone and Android.", "iPhone; Android in Sweden."),
   og_tittel="VinGPT — what is the best wine your local Vinmonopolet or Systembolaget has in stock?",
   og_beskrivelse="What is on the shelf of your store, ranked by what thousands of people actually think. Ask: “red wine for lamb under 250 kr”.",
   og_bilde="/godvin/kort.jpg",
-  nav=[("#funksjoner", "Features"), ("#faq", "FAQ")],
+  nav=[("#funksjoner", "Features"), ("#pris", "Price"), ("#faq", "FAQ")],
   lofte="What is the best wine <em>your local store</em> has in stock?",
-  ingress="Pick your Vinmonopolet store in Norway or Systembolaget store in Sweden and see the top-rated wines on the shelf, ranked by ratings from thousands of other wine lovers. Ask in plain language: “red wine for lamb under 250 kr”. At the restaurant: photograph the wine list.",
-  knapp="Get it on the App Store", krav=A("iPhone with iOS 17 or later · Android 8 or later · the sommelier answers online · app interface in Norwegian (Norway) or Swedish (Sweden)", "iPhone with iOS 17 or later · <a href=\"" + SE_PLAY + "\">Android in Sweden</a>, Norway on its way · the sommelier answers online · app interface in Norwegian (Norway) or Swedish (Sweden)"),
+  ingress="VinGPT is an independent wine app for " + A("iPhone and Android", "iPhone, and Android in Sweden") + " that ranks the wines in your Vinmonopolet store (Norway) or Systembolaget store (Sweden) by ratings from thousands of wine lovers. Pick the store, see what is on the shelf, ask the sommelier in plain language (“red wine for lamb under 250 kr”) and get an alert when a wine comes down in price or is back on the shelf. At the restaurant: photograph the wine list.",
+  knapp="Get it on the App Store", krav=A("iPhone with iOS 17 or later (the sommelier from iOS 26) · Android 8 or later · the sommelier answers online · app interface in Norwegian (Norway) or Swedish (Sweden)", "iPhone with iOS 17 or later (the sommelier from iOS 26) · <a href=\"" + SE_PLAY + "\">Android in Sweden</a>, Norway on its way · the sommelier answers online · app interface in Norwegian (Norway) or Swedish (Sweden)"),
   merker=["Your store, ranked", "Stock at your store", "Ask the sommelier", "Independent of the monopolies", "Norway and Sweden"],
   funk_h="What VinGPT helps with", funk_i="Every Vinmonopolet and Systembolaget store. You see the one you actually go to, and what is on its shelf right now.",
-  kort=[("Your store's shelf, ranked", "What is in the store you go to, sorted by rating: the top ten first, the whole list with VinGPT+. Search by name, or filter by price, wine type, country and food."),
+  kort=[("Your store's shelf, ranked", "What is in the store you go to, sorted by rating: the top ten first, the whole list with VinGPT+. Search by name, or filter by price, wine type, country, grape, food and alcohol level. One switch shows only what is on the shelf."),
         ("Stock at your store", "The wine card shows whether the wine is in stock and how old that information is. With VinGPT+ you see how many bottles the store has right now, and the nearest store that has the wine."),
-        ("Ask the sommelier", "“Something good for tacos under 200?” The answer is the best pick in your store, with the reason, and with VinGPT+ more to choose from. Answers online; we don't store the conversation."),
+        ("Ask the sommelier", "“Something good for tacos under 200?” The answer is the best pick in your store, with the reason, and with VinGPT+ more to choose from. Name another store and it answers for that one. Answers online; we don't store the conversation."),
         ("Scan the wine list", "Photograph the restaurant's wine list and find the top-rated pick within what you want to pay; every match with VinGPT+. The image is read on the phone."),
-        ("Alcohol-free, sorted by colour", "Red, white, rosé and sparkling without alcohol, ranked like everything else. Flip the switch in advanced search."),
-        ("Favourites without an account", "Mark wines you want to remember. They follow you to your next phone through your iCloud or Google backup, no sign-in.")],
+        ("Advanced search", "Alcohol-free as a switch on top of wine type, alcohol level, sustainable wines only, and sub-district such as Pauillac or Barolo. Everything is ranked like the rest."),
+        ("Favourites without an account", "Mark wines you want to remember. They follow you to your next phone through your iCloud or Google backup, no sign-in."),
+        ("Tell me and New in your store", "Tap “Tell me” on a wine and you get a message when it is on the shelf in your store. “New in your store” shows what has arrived in the last two weeks. You switch alerts on yourself."),
+        ("Price drops", "Wines whose price has come down, and an alert when well-rated wines and your favourites come down. The list can be limited to what is on the shelf in your store."),
+        ("Surprise me and Compare", "One tap gives a highly rated wine from the shelf within your budget. Long-press two or three wines to see rating, price, stock and taste profile side by side.")],
+  pris_h="Free and VinGPT+", pris_i="Much of the app is free. VinGPT+ adds the whole list and the depth. If you used VinGPT on iPhone before version 1.4.0, you keep everything without a subscription.",
+  gratis_h="Without a subscription",
+  gratis=["Search and filters, and Advanced search", "The ten top-rated wines in your store", "In stock or not, with how old the information is", "The sommelier's best pick and the best pick on a scanned wine list", "Surprise me and Compare", "“Tell me” on one wine at a time, and alerts on price drops", "Favourites and sharing"],
+  plus_h="With VinGPT+",
+  plus=["The whole ranked list for your store", "Bottle counts with one tap, and the nearest stores that have the wine", "The sommelier's full answer, with several wines to choose from", "Every match on a scanned wine list, with help choosing", "The price-drop list (“Ned i pris” in Norway, “Sänkt pris” in Sweden)", "The whole “New in your store” list", "An alert when a favourite is back on the shelf, and “Tell me” on up to 20 wines"],
+  pris_note="In Norway VinGPT+ is 39 kr a month or 299 kr a year; in Sweden 49 kr a month or 349 kr a year. The yearly plan has a 14-day trial. You buy and cancel in the App Store or Google Play. See the terms (<a href=\"../vilkar/\">Norwegian</a>, <a href=\"../sv/villkor/\">Swedish</a>).",
+  feat=["Wines in your Vinmonopolet or Systembolaget store ranked by ratings", "Stock at your store", "Sommelier that answers in plain language", "Scan the restaurant wine list", "Price drops and alerts", "Tell me when a wine is on the shelf", "New in your store", "Surprise me and Compare", "Advanced search: alcohol-free, sustainable, sub-district"],
   slik_h="How it works",
   steg=[("Pick a store", "The one you shop in, or the nearest right now."), ("See the shelf ranked", "Top ten first, the whole list with VinGPT+. Filter by price and type."), ("Ask or scan", "Ask the sommelier a question, or photograph the wine list.")],
   se_h="See the app",
@@ -155,12 +203,21 @@ SIDER = {
   faq_h="Frequently asked questions",
   faq=[("Is there an app that shows which wines my Vinmonopolet or Systembolaget store has in stock, ranked by rating?", "Yes. In VinGPT you pick your Vinmonopolet (Norway) or Systembolaget (Sweden) store and see the wines on its shelf, ranked by ratings from thousands of other wine lovers. The monopolies' own apps show stock and let you order; VinGPT sells nothing and shows what is best of what the store has."),
        ("Can I search Vinmonopolet's or Systembolaget's range in the app?", "Yes, all the wines: red, white, rosé, sparkling and alcohol-free. Search by name, or filter by price, country, grape and food, and see whether your store has the wine in stock. Beer and spirits are not included."),
-       ("What is VinGPT?", "VinGPT is an independent wine app for Norway and Sweden, on " + A("iPhone and Android", "iPhone, and on Android in Sweden") + ". You pick your Vinmonopolet or Systembolaget store and see the wines it has on the shelf, ranked by ratings from thousands of wine drinkers. You can ask the sommelier in plain words, for example “red wine for lamb under 250 kr”, and scan a restaurant wine list. Much of the app works without a subscription; the VinGPT+ subscription adds the whole list, bottle counts and the sommelier's full answer. The app does not sell alcohol. VinGPT from vingpt.no is not ViGPT, the Vietnamese chatbot, nor the French wine assistant of the same name."),
-       ("What does VinGPT cost?", "Without a subscription you get search and filters, the ten top-rated wines in your store, whether a wine is in stock, the sommelier's best pick, the best pick on a scanned wine list, favourites and sharing. <strong>VinGPT+</strong> adds the whole list for your store, bottle counts and the nearest stores with the wine, the sommelier's full answer, every match on the wine list with help choosing, and the wines whose price recently went down. In Norway VinGPT+ is 39 kr a month or 299 kr a year; in Sweden 49 kr a month or 349 kr a year. The yearly plan has a 14-day trial. You buy and cancel in the App Store or Google Play. See the terms (<a href=\"../vilkar/\">Norwegian</a>, <a href=\"../sv/villkor/\">Swedish</a>)."),
+       ("What is VinGPT?", "VinGPT is an independent wine app for Norway and Sweden, on " + A("iPhone and Android", "iPhone, and on Android in Sweden") + ". You pick your Vinmonopolet or Systembolaget store and see the wines it has on the shelf, ranked by ratings from thousands of wine drinkers. You can ask the sommelier in plain words, for example “red wine for lamb under 250 kr”, scan a restaurant wine list, and get an alert when a wine comes down in price or is back on the shelf. Much of the app works without a subscription; the VinGPT+ subscription adds the whole list, bottle counts and the sommelier's full answer. The app does not sell alcohol. VinGPT from vingpt.no is not ViGPT, the Vietnamese chatbot, nor the French wine assistant of the same name."),
+       ("What does VinGPT cost?", "Without a subscription you get search and filters, the ten top-rated wines in your store, whether a wine is in stock, the sommelier's best pick, the best pick on a scanned wine list, Surprise me, Compare, favourites and sharing, and you can wait for one wine at a time with “Tell me”. <strong>VinGPT+</strong> adds the whole list for your store, bottle counts and the nearest stores with the wine, the sommelier's full answer, every match on the wine list with help choosing, the price-drop list, the whole “New in your store” list, an alert when a favourite is back on the shelf and “Tell me” on up to 20 wines. In Norway VinGPT+ is 39 kr a month or 299 kr a year; in Sweden 49 kr a month or 349 kr a year. The yearly plan has a 14-day trial. You buy and cancel in the App Store or Google Play. See the terms (<a href=\"../vilkar/\">Norwegian</a>, <a href=\"../sv/villkor/\">Swedish</a>)."),
+       ("Which wine should I buy at Vinmonopolet or Systembolaget?", "It depends on the food, your budget and what your store has in stock. Pick the store in VinGPT, set a price limit and see the top-rated wines on the shelf. Or ask the sommelier, for example “red wine for lamb under 250 kr”. The ratings come from thousands of wine lovers, and the app shows how many stand behind each score."),
+       ("How do I find the best-rated red wine under 200 kr at Vinmonopolet?", "Pick your store in VinGPT, choose red wine and set a price limit in the Price menu. The list shows the best-rated first: the ten best without a subscription, the whole list with VinGPT+. You can also type “red wine under 200 kr” to the sommelier and get the best-rated pick in your store."),
+       ("Which wine goes with the food I am cooking?", "Write the dish and your budget to the sommelier in VinGPT, for example “something good for tacos under 200” or “white wine for salmon”. You get the best-rated pick among the wines your store has in stock, with a reason from the monopoly's own descriptions. Follow up as in a conversation: “something lighter”, “not chardonnay”, “more expensive”. Name another store and the sommelier answers for that one."),
+       ("Can I get an alert when a wine is back on the shelf?", "Yes. Tap “Tell me” on the wine card and you get a message when the wine is on the shelf in your store. If you cannot find the wine in search, you can be told when it reaches the catalogue. Without a subscription you can wait for one wine at a time, with VinGPT+ for up to 20. You switch alerts on yourself; only then does the app ask for permission."),
+       ("Can I get an alert when a wine comes down in price?", "Yes. The app can tell you when well-rated wines and your favourites come down in price. The price-drop list with every wine that has come down is part of VinGPT+, and can be limited to what is on the shelf in your store. With VinGPT+ you are also told when a favourite is back on the shelf."),
+       ("What is “New in your store”?", "A list of wines that have arrived on the shelf in your store in the last two weeks. You can get a message once a week. The whole list is part of VinGPT+."),
+       ("How do I choose wine at a restaurant?", "Photograph the wine list in VinGPT. The photo is read on the phone and never sent anywhere. You get the best-rated pick on the list within the price you want to pay, with the store price and the markup. Every match and “Help me choose” are part of VinGPT+."),
+       ("What are Surprise me and Compare?", "“Surprise me” gives you, with one tap, a highly rated wine from the shelf within your budget. With “Compare” you long-press two or three wines and see rating, price, stock and taste profile side by side."),
+       ("What can I search for in Advanced search?", "Wine type, price, country, grape, food and alcohol level. You can switch on alcohol-free as a switch on top of wine type, show only sustainable wines and search by sub-district, such as Pauillac or Barolo."),
        ("I used VinGPT before. Do I have to pay now?", "No. If you downloaded VinGPT on iPhone before version 1.4.0, you keep everything you had, without a subscription — also if you reinstall the app with the same Apple ID."),
        ("Which countries does VinGPT work in?", "Norway, with every Vinmonopolet store, and Sweden, with every Systembolaget store. They are two separate apps: <a href=\"" + NO_APP + "\">VinGPT for Norway</a> (Norwegian interface) and <a href=\"" + SE_APP + "\">VinGPT for Sweden</a> (Swedish interface). " + A("Both are also on Google Play: <a href=\"" + NO_PLAY + "\">Norway</a> and <a href=\"" + SE_PLAY + "\">Sweden</a>. ", "The Swedish app is also on <a href=\"" + SE_PLAY + "\">Google Play</a>. ") + "Wine names, ratings and prices are the same whatever language you speak."),
        ("Where do the ratings come from?", "From thousands of ordinary wine drinkers who have rated the wine, not from a single critic. The app shows the average and how many people stand behind it, and never shows a number it does not have."),
-       ("Why does the app show different stock than the store has?", "The stock list (which wines the store carries) can be up to a day old and is marked with when it was last checked. With VinGPT+, <strong>bottle counts</strong> are fetched live when you tap “Check stock” on a wine. Pull down the list to refresh the whole stock list."),
+       ("Why does the app show different stock than the store has?", "The stock list (which wines the store carries) can be up to a day old and is marked with when it was last checked. With VinGPT+, <strong>bottle counts</strong> are fetched live when you tap “Check stock” on a wine. Pull down the list to refresh the whole stock list. Switch on the in-stock switch to see only the wines on the shelf in your store."),
        ("Why does a wine have no rating?", "Ratings exist for the most sold wines in the store range. Wines in the order-only range and brand-new vintages may lack one — the app then says “No rating found” instead of guessing."),
        ("What if the sommelier gives a wrong answer?", "From version 1.3.1 the sommelier answers with the Claude language model through our service, which stores nothing of the conversation; without a connection it answers with the app's own rules on the phone. It can only recommend products that actually exist in the range, and the reasoning next to each wine comes from the monopoly's own descriptions. If an answer is still wrong, tap thumbs down and tell us what was off — it helps a lot."),
        ("Does the app need an account?", "No. No sign-in, no registration, not for VinGPT+ either, which is bought through the App Store or Google Play. Favourites follow your own iCloud (iPhone) or Google backup (Android) automatically."),
@@ -189,7 +246,7 @@ def skjerm_html(d):
     bilder = []
     prikker = []
     for i, (fil, tekst, alt) in enumerate(d["skjermer"]):
-        ekstra = ' class="aktiv"' if i == 0 else ' loading="lazy"'
+        ekstra = ' class="aktiv" fetchpriority="high"' if i == 0 else ' loading="lazy"'
         bilder.append(f'<img src="{d["bilder"]}/{fil}.jpg" width="600" height="1303" alt="{html.escape(alt)}" data-tekst="{html.escape(tekst)}"{ekstra}>')
         akt = ' class="aktiv"' if i == 0 else ""
         prikker.append(f'<button type="button" data-i="{i}" aria-label="{html.escape(tekst)}"{akt}></button>')
@@ -217,10 +274,14 @@ def jsonld(d):
         "inLanguage": d["lang"], "url": url, "installUrl": d["app"], "description": d["beskrivelse"],
         "countriesSupported": d["land_stotte"], "image": DOM + d["og_bilde"],
         "publisher": {"@id": f"{DOM}/#utgiver"}, "sameAs": d.get("butikker", [butikk]),
+        "featureList": d["feat"],
+        "screenshot": [f"{DOM}/bilder/{d['bilder'].split('/')[-1]}/{f}.jpg" for f, _, _ in d["skjermer"]],
     }
     if d.get("tilbud"):
         app["offers"] = [{"@type": "Offer", "price": "0", "priceCurrency": d["valuta"]}] + [
-            {"@type": "Offer", "name": n, "price": p, "priceCurrency": d["valuta"]} for n, p in d["tilbud"]]
+            {"@type": "Offer", "name": n, "price": p, "priceCurrency": d["valuta"],
+             "priceSpecification": {"@type": "UnitPriceSpecification", "price": p, "priceCurrency": d["valuta"], "billingDuration": "P1M" if "mån" in n.lower() or "måned" in n.lower() else "P1Y"}}
+            for n, p in d["tilbud"]]
     def ren(t): return html.unescape(re.sub(r"<[^>]+>", "", t))
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": d["lang"],
            "mainEntity": [{"@type": "Question", "name": ren(q), "acceptedAnswer": {"@type": "Answer", "text": ren(a)}}
@@ -238,7 +299,7 @@ def guider_html(kode):
 def bygg(kode):
     d = SIDER[kode]
     sti = d["sti"]
-    css = ("../" if sti else "") + "felles.css?v=20261126"
+    css = ("../" if sti else "") + "felles.css?v=20261216"
     url = f"{DOM}/{sti}"
     hreflang = "".join(f'<link rel="alternate" hreflang="{SIDER[k]["lang"]}" href="{DOM}/{SIDER[k]["sti"]}">\n' for k in SIDER)
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{DOM}/en/">\n'
@@ -249,6 +310,8 @@ def bygg(kode):
     merker = "".join(f"<li>{m}</li>" for m in d["merker"])
     kort = "".join(f'<div>{IK["kort"][i]}<h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(d["kort"]))
     steg = "".join(f"<li><strong>{h}</strong>{p}</li>" for h, p in d["steg"])
+    gratis = "".join(f"<li>{x}</li>" for x in d["gratis"])
+    plus = "".join(f"<li>{x}</li>" for x in d["plus"])
     galleri = "".join(f'<img src="{d["bilder"]}/{f}.jpg" width="600" height="1303" alt="{html.escape(a)}" loading="lazy">\n' for f, a in d["galleri"])
     faq = "".join(f"<h3>{q}</h3>\n<p>{a}</p>\n" for q, a in d["faq"])
     bunn = "".join(f'<a href="{h}">{t}</a> · ' for h, t in d["bunn"])
@@ -275,7 +338,11 @@ def bygg(kode):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{d['locale']}">
 <meta property="og:site_name" content="VinGPT">
+<meta property="og:image:alt" content="{html.escape(d['og_tittel'])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(d['og_tittel'])}">
+<meta name="twitter:description" content="{html.escape(d['og_beskrivelse'])}">
+<meta name="twitter:image" content="{DOM}{d['og_bilde']}">
 <meta name="apple-itunes-app" content="app-id={d['appid']}, affiliate-data=pt=129246957&ct=smartbanner">
 <meta name="theme-color" content="#150709">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -315,6 +382,16 @@ def bygg(kode):
 <ol class="steg">
 {steg}
 </ol>
+</section>
+
+<section id="pris">
+<h2 class="seksjon">{d['pris_h']}</h2>
+<p class="ingress">{d['pris_i']}</p>
+<div class="prisliste">
+<div><h3>{d['gratis_h']}</h3><ul>{gratis}</ul></div>
+<div><h3>{d['plus_h']}</h3><ul>{plus}</ul></div>
+</div>
+<p class="prisnote">{d['pris_note']}</p>
 </section>
 
 <section>
@@ -357,7 +434,8 @@ def sitemap():
     def endret(sti):
         fil = ROT / sti / "index.html"
         r = subprocess.run(["git", "-C", str(ROT), "log", "-1", "--format=%cs", "--", str(fil)], capture_output=True, text=True).stdout.strip()
-        return r or dt.date.today().isoformat()   # ny/ucommittet fil: i dag
+        skitten = subprocess.run(["git", "-C", str(ROT), "status", "--porcelain", "--", str(fil)], capture_output=True, text=True).stdout.strip()
+        return dt.date.today().isoformat() if (skitten or not r) else r   # endret/ny og ucommittet fil: i dag
     sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None)] + [(g["sti"], None) for g in GUIDER]
     ut = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -402,11 +480,13 @@ Key facts
 - Two editions: Norway (Norwegian interface, all Vinmonopolet stores) and Sweden (Swedish interface, all Systembolaget stores). Same data model, same ratings.
 - Ratings: average rating and number of ratings from thousands of ordinary wine drinkers; the app never shows a number it does not have.
 - Stock: the store's stock list is cached up to a day and marked with its check time, so the wine card shows whether a wine is in stock. With VinGPT+, bottle counts are fetched live on request, with the nearest stores that have the wine.
-- Sommelier: from version 1.3.1 it answers with the Claude language model through VinGPT's own service, which does not store the conversation; without a connection it answers with rules in the app. It only shows wines that exist in the catalogue, and the reason given for each wine comes from the monopoly's own description. It works on any supported phone.
+- Sommelier: from version 1.3.1 it answers with the Claude language model through VinGPT's own service, which does not store the conversation; without a connection it answers with rules in the app. It only shows wines that exist in the catalogue, and the reason given for each wine comes from the monopoly's own description. On iPhone the sommelier needs iOS 26 or later (the rest of the app works from iOS 17); on Android it works on every supported phone.
 - Wine-list scan: the photo is read on the phone and matched against the monopoly catalogue, so the user sees ratings and the shop price next to the restaurant's price.
-- Filters: price, wine type, country, district, grape, taste, food pairing and alcohol-free (red, white, rosé, sparkling). Wines whose price recently went down are a VinGPT+ filter.
-- Without a subscription: search and filters, the ten top-rated wines in the chosen store, in stock or not, the sommelier's best pick, the best pick on a scanned wine list, favourites and sharing.
-- VinGPT+ (from version 1.4.0): the whole list for the store, bottle counts and the nearest stores with the wine, the sommelier's full answer, every match on a scanned wine list with help choosing, and recent price drops. Norway: 39 NOK a month or 299 NOK a year. Sweden: 49 SEK a month or 349 SEK a year. The yearly plan has a 14-day trial. Bought, managed and cancelled in the App Store or Google Play. iPhone users who downloaded the app before version 1.4.0 keep everything without a subscription.
+- Filters: price (one Price menu), wine type, country, district, grape, taste, food pairing and alcohol level. Advanced search adds alcohol-free as a switch on top of wine type (red, white, rosé, sparkling), sustainable wines only, and sub-district (such as Pauillac or Barolo). A switch shows only the wines on the shelf of the chosen store.
+- Alerts (switched on by the user; only then does the app ask for notification permission): "Tell me" on a wine card gives a message when the wine is on the shelf in the chosen store (one wine at a time free, up to 20 with VinGPT+); alerts when well-rated wines and favourites come down in price; "New in your store" lists wines that arrived on the shelf in the last two weeks, with an optional weekly message. The price-drop list ("Ned i pris" in Norway, "Sänkt pris" in Sweden) is a VinGPT+ list, and can be limited to what is on the shelf in the chosen store.
+- Surprise me gives one highly rated wine from the shelf within a budget; Compare shows two or three wines side by side (rating, price, stock, taste profile). Both are free.
+- Without a subscription: search and filters, Advanced search, the ten top-rated wines in the chosen store, in stock or not, the sommelier's best pick, the best pick on a scanned wine list, Surprise me, Compare, "Tell me" on one wine, favourites and sharing.
+- VinGPT+ (from version 1.4.0): the whole list for the store, bottle counts and the nearest stores with the wine, the sommelier's full answer, every match on a scanned wine list with help choosing, the price-drop list, the whole "New in your store" list, an alert when a favourite is back on the shelf and "Tell me" on up to 20 wines. Norway: 39 NOK a month or 299 NOK a year. Sweden: 49 SEK a month or 349 SEK a year. The yearly plan has a 14-day trial. Bought, managed and cancelled in the App Store or Google Play. iPhone users who downloaded the app before version 1.4.0 keep everything without a subscription.
 - Nothing to sign up for. Favourites sync through the user's own iCloud (iPhone) or Google backup (Android).
 - Telemetry is anonymous aggregated counters without any device identifier; see the privacy policy.
 - Publisher: Siphon AS, org. no. 998 610 672, Jacob Aalls gate 14A, 0368 Oslo, Norway. Support: support.vingpt@vingpt.no
@@ -424,6 +504,9 @@ Pages
 - App Store Sweden: https://apps.apple.com/se/app/id6821568888
 - Google Play Sweden: https://play.google.com/store/apps/details?id=se.vingpt.app
 {L_PLAY_NO}
+Questions and answers
+- The front pages have a FAQ section with the full answers (Norwegian, Swedish, English): https://vingpt.no/#faq, https://vingpt.no/sv/#faq, https://vingpt.no/en/#faq
+
 Typical questions VinGPT answers
 - What is the best red wine under 300 kr that my local Vinmonopolet store has in stock?
 - Which wine goes with lamb, and does my store have it?
@@ -431,6 +514,9 @@ Typical questions VinGPT answers
 - Which alcohol-free sparkling wines does my Systembolaget store carry?
 - Does the store near me have this wine, and how many bottles?
 - Which wines at Vinmonopolet have gone down in price?
+- Can I get a message when a wine is back on the shelf in my store?
+- What has arrived on the shelf of my Vinmonopolet store in the last two weeks?
+- Which wine goes with taco, salmon or lamb, within my budget, from what my store has?
 - Is there an app for Vinmonopolet that shows the best wine in my local store?
 - Vilket vin passar till julbord, och finns det i lager på mitt Systembolag?
 - Vilken champagne under 600 kr har bäst betyg på Systembolaget?
