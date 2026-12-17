@@ -167,7 +167,8 @@ SIDER = {
   appnavn="VinGPT: vin i lager nära dig", land_stotte="SE", os="iOS 17, Android 8", butikker=["https://apps.apple.com/se/app/id6821568888", "https://play.google.com/store/apps/details?id=se.vingpt.app"], valuta="SEK", tilbud=[("VinGPT+ månad", "49"), ("VinGPT+ år", "349")],
 ),
 "en": dict(
-  sti="en/", lang="en", locale="en_GB", app=NO_APP, play=A(NO_PLAY, None), knapp_play="Get it on Google Play", appid="6796675360", bilder="../bilder/no", skjermer=EN_SKJERM, hjem="./",
+  sti="en/", lang="en", locale="en_GB", app=NO_APP, play=A(NO_PLAY, None), knapp_play="Get it on Google Play",
+  land_knapper=[("Norway (Vinmonopolet)", NO_APP, NO_PLAY), ("Sweden (Systembolaget)", SE_APP, SE_PLAY)], appid="6796675360", bilder="../bilder/no", skjermer=EN_SKJERM, hjem="./",
   tittel="VinGPT – wine app for Vinmonopolet and Systembolaget",
   beskrivelse="See which wines your Vinmonopolet or Systembolaget store has in stock, ranked by ratings from thousands of wine lovers. Ask the sommelier, get alerts on price drops. " + A("iPhone and Android.", "iPhone; Android in Sweden."),
   og_tittel="VinGPT — what is the best wine your local Vinmonopolet or Systembolaget has in stock?",
@@ -325,6 +326,13 @@ def bygg(kode):
     if d.get("play"):  # Google Play-knapp kun der Android-appen er live (Sverige fra 26.11)
         knapp += f'<a class="appstore play" href="{html.escape(d["play"])}">{PLAY_IKON}{d["knapp_play"]}</a>'
     knapp = f'<div class="knapper">{knapp}</div>'
+    if d.get("land_knapper"):  # engelsk side: én rad per land, så svenske lesere ikke havner i den norske appen
+        rader = []
+        for land, app_url, play_url in d["land_knapper"]:
+            r = f'<a class="appstore" href="{html.escape(app_url)}">{IK["appstore"]}App Store</a>'
+            r += f'<a class="appstore play" href="{html.escape(play_url)}">{PLAY_IKON}Google Play</a>'
+            rader.append(f'<p class="landnavn" style="margin:.9em 0 .35em"><strong>{land}</strong></p><div class="knapper">{r}</div>')
+        knapp = "\n".join(rader)
     return f"""<!doctype html>
 <html lang="{d['lang']}">
 <head>
