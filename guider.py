@@ -111,7 +111,7 @@ GUIDER_SV = [
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och ser vilka av vinerna som finns i lager där, rankade efter betyg.")]),
   dict(slug="basta-roda-vinet-under-150", kort="Bästa röda under 150 kr",
        tittel="Bästa röda vinet under 150 kr på Systembolaget",
-       beskr="De röda vinerna under 150 kr i Systembolagets fasta sortiment med högst betyg från tusentals vindrickare.",
+       beskr="De röda vinerna under 150 kr i Systembolagets fasta sortiment med högst betyg från tusentals vindrickare. Uppdateras varje vecka, med pris och antal betyg.",
        h1="Bästa röda vinet under 150 kr",
        ingress="De röda vinerna under 150 kr i Systembolagets fasta sortiment, rankade efter betyg från tusentals vanliga vindrickare.",
        seksjoner=[("Rött under 150 kr", "category='rødvin' AND price <= 150", 12)],
@@ -119,7 +119,7 @@ GUIDER_SV = [
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och ser vilka av vinerna som finns i lager där, rankade efter betyg.")]),
   dict(slug="basta-vita-vinet-under-150", kort="Bästa vita under 150 kr",
        tittel="Bästa vita vinet under 150 kr på Systembolaget",
-       beskr="De vita vinerna under 150 kr i Systembolagets fasta sortiment med högst betyg från tusentals vindrickare.",
+       beskr="De vita vinerna under 150 kr i Systembolagets fasta sortiment med högst betyg från tusentals vindrickare. Uppdateras varje vecka, med pris och antal betyg.",
        h1="Bästa vita vinet under 150 kr",
        ingress="De vita vinerna under 150 kr i Systembolagets fasta sortiment, rankade efter betyg från tusentals vanliga vindrickare.",
        seksjoner=[("Vitt under 150 kr", "category='hvitvin' AND price <= 150", 12)],
@@ -127,19 +127,23 @@ GUIDER_SV = [
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och ser vilka av vinerna som finns i lager där, rankade efter betyg.")]),
 ]
 
+def _druer(*d):
+    return "(" + " OR ".join(f"grapes LIKE '%{x}%'" for x in d) + ")"
+
 BUTIKK_FAQ_NO = ("Hvordan vet jeg om butikken min har vinen?", "I appen VinGPT velger du din egen Vinmonopol-butikk og ser hvilke av vinene som står på hylla der, rangert etter vurdering.")
 BASIS_NO = "Listene gjelder Vinmonopolets basisutvalg, som de fleste butikker har eller kan bestille til butikken."
 
 GUIDER_NO = [
   dict(slug="vin-til-ribbe", kort="Vin til ribbe",
        tittel="Vin til ribbe – best vurderte i Vinmonopolets basisutvalg",
-       beskr="Rød- og hvitvin til ribbe: vinene Vinmonopolet selv oppgir passer til svin, rangert etter vurderinger fra tusenvis av vinelskere.",
+       beskr="Rødvin og riesling til ribbe fra Vinmonopolets basisutvalg. Hvitvin med frisk syre og litt sødme passer til fett, surkål og svor. Rangert etter vurderinger.",
        h1="Vin til ribbe",
-       ingress="Ribbe er fett og salt, ofte med surkål og rødkål ved siden av. Da passer en vin med god frukt og frisk syre. Vinmonopolet har ingen egen kategori for ribbe; listene her bygger på vinene polet oppgir passer til «ribbe og svin» (matkode Q i katalogen), rangert etter vurderinger fra tusenvis av vinelskere. " + BASIS_NO,
+       ingress="Ribbe er fett og salt, ofte med surkål og rødkål ved siden av. Da passer en vin med god frukt og frisk syre. Hvitvin til ribbe kan høres rart ut, men er et klassisk valg: en riesling med frisk syre og gjerne litt sødme skjærer gjennom fettet og møter det søtsure i surkål og rødkål. Vinmonopolet har ingen egen kategori for ribbe. Rødvinene her er dem polet oppgir passer til «ribbe og svin» (matkode Q i katalogen). Hvitvinene er valgt på druer og stil: riesling, gewürztraminer, pinot gris og chenin blanc med frisk syre. Begge listene er rangert etter vurderinger fra tusenvis av vinelskere. " + BASIS_NO,
        seksjoner=[("Rødvin til ribbe under 250 kr", "category='rødvin' AND pairings LIKE '%Q%' AND price <= 250", 8),
-                  ("Hvitvin til ribbe under 250 kr", "category='hvitvin' AND pairings LIKE '%Q%' AND price <= 250", 8)],
-       faq=[("Hvilken vin passer til ribbe?", "Ribba er fet og salt, så frukt og frisk syre løfter den. En fruktig rødvin med moderate tanniner eller en tørr hvitvin med god syre fungerer for de fleste. Blant vinene polet oppgir til svin har {topp:Rødvin til ribbe under 250 kr} (rød) og {topp:Hvitvin til ribbe under 250 kr} (hvit) høyest vurdering akkurat nå."),
-            ("Hva bygger listene på?", "Vinmonopolet oppgir hvilke matretter hver vin passer til. Listene viser vinene som er merket «ribbe og svin», i basisutvalget, i 75 cl og med minst 300 vurderinger, sortert etter vurdering."),
+                  ("Riesling og annen aromatisk hvitvin til ribbe under 250 kr", "category='hvitvin' AND " + _druer("Riesling","Gew%rztraminer","Pinot Gris","Chenin") + " AND friskhet >= 7 AND price <= 250", 10)],
+       faq=[("Hvilken vin passer til ribbe?", "Ribba er fet og salt, så frukt og frisk syre løfter den. En fruktig rødvin med moderate tanniner, eller en riesling med frisk syre og gjerne litt sødme, fungerer for de fleste. Høyest vurdering akkurat nå har {topp:Rødvin til ribbe under 250 kr} (rød) og {topp:Riesling og annen aromatisk hvitvin til ribbe under 250 kr} (hvit)."),
+            ("Kan man drikke hvitvin til ribbe?", "Ja. Hvitvin er et klassisk valg til ribbe. Frisk syre skjærer gjennom fettet og den sprø svoren, og en riesling med litt sødme passer godt til surkål, rødkål og medisterkaker. Velg riesling, gewürztraminer eller pinot gris framfor eikelagret chardonnay. På tyske etiketter betyr «feinherb» eller «Kabinett» ofte at vinen har litt sødme."),
+            ("Hva bygger listene på?", "Rødvinene er dem Vinmonopolet merker med «ribbe og svin». Hvitvinene er valgt på druene riesling, gewürztraminer, pinot gris og chenin blanc med frisk syre (friskhet 7 eller høyere), fordi polets matkode også tar med hvitviner som passer dårligere, som eikelagret chardonnay. Alle er fra basisutvalget, i 75 cl og med minst 300 vurderinger, sortert etter vurdering."),
             BUTIKK_FAQ_NO]),
   dict(slug="vin-til-pinnekjott", kort="Vin til pinnekjøtt",
        tittel="Vin til pinnekjøtt – best vurderte i Vinmonopolets basisutvalg",
@@ -172,7 +176,7 @@ GUIDER_NO = [
             ("Passer rødvin til fisk?", "Ja, hvis den er lett og har lite tannin, som pinot noir. Kraftig rødvin kan gi fisken en metallisk smak."),
             BUTIKK_FAQ_NO]),
   dict(slug="bobler-til-nyttarsaften", kort="Bobler til nyttårsaften",
-       tittel="Bobler til nyttårsaften – best vurderte i Vinmonopolets basisutvalg",
+       tittel="Bobler til nyttårsaften – best vurderte på Vinmonopolet",
        beskr="Champagne, cava, prosecco og crémant i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere.",
        h1="Bobler til nyttårsaften",
        ingress="Musserende viner i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere. Det finnes både champagne og bobler under 200 kr, som cava, prosecco og crémant. " + BASIS_NO,
@@ -184,7 +188,7 @@ GUIDER_NO = [
             BUTIKK_FAQ_NO]),
   dict(slug="best-vurderte-rodvin-under-200", kort="Rødvin under 200 kr",
        tittel="Best vurderte rødvin under 200 kr i Vinmonopolets basisutvalg",
-       beskr="Rødvinene under 200 kr i Vinmonopolets basisutvalg med høyest vurdering fra tusenvis av vinelskere.",
+       beskr="Rødvinene under 200 kr i Vinmonopolets basisutvalg med høyest vurdering fra tusenvis av vinelskere. Oppdatert hver uke, med pris og antall vurderinger.",
        h1="Best vurderte rødvin under 200 kr",
        ingress="Rødvinene under 200 kr i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vanlige vinelskere. " + BASIS_NO,
        seksjoner=[("Rødvin under 200 kr", "category='rødvin' AND price <= 200", 12)],
@@ -192,7 +196,7 @@ GUIDER_NO = [
             BUTIKK_FAQ_NO]),
   dict(slug="best-vurderte-hvitvin-under-200", kort="Hvitvin under 200 kr",
        tittel="Best vurderte hvitvin under 200 kr i Vinmonopolets basisutvalg",
-       beskr="Hvitvinene under 200 kr i Vinmonopolets basisutvalg med høyest vurdering fra tusenvis av vinelskere.",
+       beskr="Hvitvinene under 200 kr i Vinmonopolets basisutvalg med høyest vurdering fra tusenvis av vinelskere. Oppdatert hver uke, med pris og antall vurderinger.",
        h1="Best vurderte hvitvin under 200 kr",
        ingress="Hvitvinene under 200 kr i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vanlige vinelskere. " + BASIS_NO,
        seksjoner=[("Hvitvin under 200 kr", "category='hvitvin' AND price <= 200", 12)],
@@ -202,8 +206,8 @@ GUIDER_NO = [
 
 GUIDER_NO += [
   dict(slug="vin-til-julemat", kort="Vin til julemat",
-       tittel="Vin til julemat – ribbe, pinnekjøtt, fisk og kalkun, best vurderte i basisutvalget",
-       beskr="Oversikt over vin til julemat: ribbe, pinnekjøtt, torsk og fisk og kalkun. Vinene Vinmonopolet selv oppgir passer til retten, rangert etter vurderinger fra tusenvis av vinelskere.",
+       tittel="Vin til julemat: ribbe, pinnekjøtt, fisk og kalkun",
+       beskr="Vin til ribbe, pinnekjøtt, torsk og kalkun: vinene Vinmonopolet oppgir passer til retten, rangert etter vurderinger fra tusenvis av vinelskere.",
        h1="Vin til julemat",
        ingress="Julebordet har mange retter, og vinen bør passe til den du skal spise. Vinmonopolet har ingen egen kategori for jul; listene her bygger på vinene polet oppgir passer til hver rett (ribbe og svin, lam og pinnekjøtt, fisk, lyst kjøtt), rangert etter vurderinger fra tusenvis av vinelskere. Under er de fem høyest vurderte per rett, med lenke til hele guiden. " + BASIS_NO,
        seksjoner=[("Ribbe: rødvin under 250 kr", "category='rødvin' AND pairings LIKE '%Q%' AND price <= 250", 5),
@@ -242,7 +246,7 @@ GUIDER_NO += [
 
 GUIDER_NO += [
   dict(slug="vin-til-biff-og-storfe", kort="Vin til biff og storfe",
-       tittel="Vin til biff og storfe – best vurderte i Vinmonopolets basisutvalg",
+       tittel="Vin til biff og storfe – best vurderte på Vinmonopolet",
        beskr="Rødvin til biff, entrecôte og annet storfe: vinene Vinmonopolet selv oppgir passer til storfe, rangert etter vurderinger fra tusenvis av vinelskere.",
        h1="Vin til biff og storfe",
        ingress="Biff, entrecôte og indrefilet har mye smak og tåler en rødvin med fylde og tanniner. Vinmonopolet har ingen egen kategori for biff; listene her bygger på vinene polet oppgir passer til «storfe» (matkode E i katalogen), rangert etter vurderinger fra tusenvis av vinelskere. " + BASIS_NO,
@@ -252,8 +256,8 @@ GUIDER_NO += [
             ("Hva bygger listene på?", "Vinmonopolet oppgir hvilke matretter hver vin passer til. Listene viser rødvinene som er merket «storfe», i basisutvalget, i 75 cl og med minst 300 vurderinger, sortert etter vurdering."),
             BUTIKK_FAQ_NO]),
   dict(slug="vin-til-skalldyr-og-reker", kort="Vin til skalldyr og reker",
-       tittel="Vin til skalldyr og reker – best vurderte i Vinmonopolets basisutvalg",
-       beskr="Hvitvin og bobler til reker, krabbe, hummer og andre skalldyr: vinene Vinmonopolet selv oppgir passer til skalldyr, rangert etter vurderinger fra tusenvis av vinelskere.",
+       tittel="Vin til skalldyr og reker – best vurderte på Vinmonopolet",
+       beskr="Hvitvin og bobler til reker, krabbe og hummer: vinene Vinmonopolet oppgir passer til skalldyr, rangert etter vurderinger fra tusenvis av vinelskere.",
        h1="Vin til skalldyr og reker",
        ingress="Reker, krabbe og hummer har søt, delikat smak. Frisk syre og lite eikepreg passer best. Vinmonopolet har ingen egen kategori for reker; listene her bygger på vinene polet oppgir passer til «skalldyr» (matkode B i katalogen), rangert etter vurderinger fra tusenvis av vinelskere. " + BASIS_NO,
        seksjoner=[("Hvitvin til skalldyr og reker under 250 kr", "category='hvitvin' AND pairings LIKE '%B%' AND price <= 250", 10),
@@ -263,7 +267,7 @@ GUIDER_NO += [
             ("Hva bygger listene på?", "Vinmonopolet oppgir hvilke matretter hver vin passer til. Listene viser vinene som er merket «skalldyr», i basisutvalget, i 75 cl og med minst 300 vurderinger, sortert etter vurdering."),
             BUTIKK_FAQ_NO]),
   dict(slug="vin-til-kylling-og-kalkun", kort="Vin til kylling og kalkun",
-       tittel="Vin til kylling og kalkun – best vurderte i Vinmonopolets basisutvalg",
+       tittel="Vin til kylling og kalkun – best vurderte på Vinmonopolet",
        beskr="Hvitvin og rødvin til kylling og kalkun: vinene Vinmonopolet selv oppgir passer til lyst kjøtt, rangert etter vurderinger fra tusenvis av vinelskere.",
        h1="Vin til kylling og kalkun",
        ingress="Kylling og kalkun har mild smak og passer til både hvitvin og lett til middels rødvin. Vinmonopolet har ingen egen kategori for kylling; listene her bygger på vinene polet oppgir passer til «lyst kjøtt» (matkode D i katalogen, som også omfatter kalv), rangert etter vurderinger fra tusenvis av vinelskere. " + BASIS_NO,
@@ -274,8 +278,6 @@ GUIDER_NO += [
             BUTIKK_FAQ_NO]),
 ]
 
-def _druer(*d):
-    return "(" + " OR ".join(f"grapes LIKE '%{x}%'" for x in d) + ")"
 
 # Retter uten matkode hos polet: lister på druer og stil (ikke polets matkode). Si det rett ut i ingressen.
 UTEN_KODE = "Vinmonopolet har ingen matkode for {rett}. Listene her bygger derfor ikke på polets matkoder, men på druer og stil som ofte anbefales til {rett}: {regel}, rangert etter vurderinger fra tusenvis av vinelskere. "
@@ -294,7 +296,7 @@ GUIDER_NO += [
             BUTIKK_FAQ_NO]),
   dict(slug="vin-til-pizza", kort="Vin til pizza",
        tittel="Vin til pizza – best vurderte i Vinmonopolets basisutvalg",
-       beskr="Italiensk rødvin til pizza: sangiovese, barbera, montepulciano, nero d'avola og primitivo, rangert etter vurderinger fra tusenvis av vinelskere. Valgt på druer, ikke på polets matkoder.",
+       beskr="Italiensk rødvin til pizza – sangiovese, barbera, montepulciano og primitivo – fra Vinmonopolets basisutvalg, rangert etter vurderinger fra vinelskere.",
        h1="Vin til pizza",
        ingress="Pizza har tomat og ost, og en saftig rødvin med frisk syre holder følge. " + UTEN_KODE.format(rett="pizza", regel="italienske rødviner på druer som sangiovese, barbera, montepulciano, nero d'avola og primitivo, med frisk syre til tomat og ost") + BASIS_NO,
        seksjoner=[("Italiensk rødvin til pizza under 150 kr", "category='rødvin' AND country='Italia' AND " + _druer("Sangiovese","Barbera","Montepulciano","Nero d%Avola","Primitivo") + " AND fylde BETWEEN 5 AND 8 AND friskhet >= 7 AND garvestoffer BETWEEN 3 AND 8 AND price <= 150", 10),
@@ -323,8 +325,8 @@ GUIDER_NO += [
             ("Hva bygger listene på?", "Vinmonopolet har ingen matkode for burger. Listene viser rødviner på druene zinfandel/primitivo, malbec, syrah/shiraz, cabernet sauvignon og tempranillo med fylde 8 eller høyere (samme smaksområde som sommelieren i appen bruker til grillmat), i basisutvalget, i 75 cl og med minst 300 vurderinger, sortert etter vurdering. Druevalget er en veiledning, ikke polets anbefaling."),
             BUTIKK_FAQ_NO]),
   dict(slug="vin-til-krydret-mat", kort="Vin til thai og indisk mat",
-       tittel="Vin til krydret mat – thai og indisk, best vurderte i basisutvalget",
-       beskr="Hvitvin med litt søthet til thai, indisk og annen krydret mat: riesling, gewürztraminer og pinot gris, rangert etter vurderinger fra tusenvis av vinelskere. Valgt på druer og stil.",
+       tittel="Vin til thai og krydret mat – best vurderte på polet",
+       beskr="Riesling, gewürztraminer og pinot gris med litt søthet til thai, indisk og annen krydret mat, rangert etter vurderinger fra tusenvis av vinelskere.",
        h1="Vin til krydret mat",
        ingress="Krydret mat vil ha frisk syre og gjerne litt sødme, og lite tannin og alkohol. " + UTEN_KODE.format(rett="thai og indisk mat", regel="aromatiske hvitviner med litt restsødme på druene riesling, gewürztraminer og pinot gris, som balanserer chili og krydder") + BASIS_NO,
        seksjoner=[("Hvitvin med litt søthet til krydret mat under 250 kr", "category='hvitvin' AND " + _druer("Riesling","Gew%rztraminer","Pinot Gris") + " AND friskhet >= 7 AND sodme >= 3 AND price <= 250", 12)],
