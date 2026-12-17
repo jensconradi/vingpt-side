@@ -36,10 +36,11 @@ MARKED = {
     og="/bilder/sv/kort.jpg", appnode="/sv/#app", rot="/sv/", personvern=("integritet", "Integritetspolicy"),
     måneder=["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
     dato="{d} {m} {y}", vurd="betyg", krone="sv", urlpre="",
+    kilde="Alla viner på sidan kommer från Systembolagets fasta sortiment – vinerna Systembolaget har i sortimentet året runt och som du kan köpa i butik eller beställa till din butik.",
     om="Om appen", krav="Priser och betyg uppdaterade {dato}. Minst {min} betyg per vin. Alle viner i 75 cl.".replace("Alle", "Alla"),
     tilapp="Se vilka av vinerna din egen butik har i lager →",
     boks_h="Finns det i lager i din butik?",
-    boks_p="Listorna gäller hela Sveriges sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vinerna som finns i lager just där, rankade på samma sätt. Du kan också fråga sommeliern, till exempel ”bubbel till nyår under 200 kr”.",
+    boks_p="Listorna gäller hela Systembolagets fasta sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vinerna som finns i lager just där, rankade på samma sätt. Du kan också fråga sommeliern, till exempel ”bubbel till nyår under 200 kr”.",
     appknapp="Hämta i App Store", playknapp="Hämta på Google Play", faq_h="Vanliga frågor", fler="Fler guider",
     bunn_rot="VinGPT för Sverige",
     bunn_tekst="VinGPT är oberoende av Systembolaget och säljer inte alkohol. Betygen kommer från tusentals vanliga vindrickare, inte från en enskild recensent.",
@@ -52,10 +53,11 @@ MARKED = {
     og="/godvin/kort.jpg", appnode="/#app", rot="/", personvern=("personvern", "Personvernerklæring"),
     måneder=["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"],
     dato="{d}. {m} {y}", vurd="vurderinger", krone="no", urlpre="https://www.vinmonopolet.no",
+    kilde="Alle vinene på siden er fra Vinmonopolets basisutvalg – vinene polet fører fast, og som du kan kjøpe i butikk eller bestille til din butikk.",
     om="Om appen", krav="Sist oppdatert {dato}. Minst {min} vurderinger per vin. Alle viner i 75 cl.",
     tilapp="Se hva som står på hylla i din butikk i VinGPT →",
     boks_h="Se hva som står på hylla i din butikk",
-    boks_p="Listene gjelder hele basisutvalget. I appen VinGPT velger du din egen Vinmonopol-butikk og ser vinene som står på hylla akkurat der, rangert på samme måte. Du kan også spørre sommelieren, for eksempel «rødvin til lam under 300 kr».",
+    boks_p="Listene gjelder hele Vinmonopolets basisutvalg. I appen VinGPT velger du din egen Vinmonopol-butikk og ser vinene som står på hylla akkurat der, rangert på samme måte. Du kan også spørre sommelieren, for eksempel «rødvin til lam under 300 kr».",
     appknapp="Hent i App Store", playknapp="Hent på Google Play", faq_h="Vanlige spørsmål", fler="Flere guider",
     bunn_rot="VinGPT for Norge",
     bunn_tekst="VinGPT er uavhengig av Vinmonopolet og selger ikke alkohol. Vurderingene kommer fra tusenvis av vanlige vinelskere, ikke fra en enkelt anmelder.",
@@ -447,6 +449,7 @@ def side(g, data, dato, m, alle):
 <style>
 .guide h1 {{ font-size:clamp(1.9rem,4vw,2.7rem); color:#fff; margin:.2em 0 .3em; }}
 .guide .ingress {{ text-align:left; margin:0 0 1em; }}
+.guide .kilde {{ text-align:left; margin:0 0 1em; padding:10px 14px; border-left:3px solid var(--gull); background:rgba(255,255,255,.04); border-radius:6px; font-weight:600; }}
 .vinlista {{ list-style:none; padding:0; margin:0 0 2em; }}
 .vinlista li {{ display:grid; grid-template-columns:1.6em 1fr auto; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); }}
 .vinlista .nr {{ color:var(--dempet); font-weight:600; }}
@@ -470,6 +473,7 @@ def side(g, data, dato, m, alle):
 </div>
 
 <h1>{e(g['h1'])}</h1>
+<p class="kilde">{e(m['kilde'])}</p>
 <p class="ingress">{e(g['ingress'])}</p>
 <p class="krav">{krav}</p>
 <p class="tilapp"><a href="#app">{m['tilapp']}</a></p>
