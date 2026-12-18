@@ -7,6 +7,12 @@
  },
  {
   "marked": "sv",
+  "sti": "sv/champagne/",
+  "kort": "Bästa champagne",
+  "tittel": "Bästa champagne på Systembolaget – rankat efter betyg"
+ },
+ {
+  "marked": "sv",
   "sti": "sv/julbord/",
   "kort": "Vin till julbordet",
   "tittel": "Vin till julbord och julskinka – bäst betyg på Systembolaget"
@@ -124,6 +130,18 @@
   "sti": "bobler-til-nyttarsaften/",
   "kort": "Bobler til nyttårsaften",
   "tittel": "Bobler til nyttårsaften – best vurderte på Vinmonopolet"
+ },
+ {
+  "marked": "no",
+  "sti": "champagne/",
+  "kort": "Beste champagne",
+  "tittel": "Beste champagne på Vinmonopolet – best vurdert"
+ },
+ {
+  "marked": "no",
+  "sti": "cremant-cava-prosecco/",
+  "kort": "Crémant, cava eller prosecco",
+  "tittel": "Crémant, cava eller prosecco? Beste bobler under 250 kr"
  },
  {
   "marked": "no",
