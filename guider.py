@@ -94,7 +94,7 @@ GUIDER_SV = [
             ("Vad betyder brut, extra dry och demi-sec?", "Det handlar om hur mycket socker som tillsatts på slutet, räknat i gram per liter. Brut nature och extra brut är helt torra, brut har under 12 gram och är den vanligaste stilen. Extra dry har 12 till 17 gram och är alltså lite sötare än brut, trots namnet. Sec har 17 till 32 gram och demi-sec 32 till 50 gram, och är tydligt sött. Prosecco anges med samma beteckningar."),
             ("Vilket mousserande vin passar till kransekaka?", "Kransekaka är söt, och marsipanen behöver ett vin med lite sötma för att balansera. Välj demi-sec, semi seco, Asti eller moscato hellre än en helt torr brut, som kan upplevas syrlig mot något sött. Högst betyg bland de sötare mousserande vinerna i fasta sortimentet har {topp:Mousserande vin med sötma till efterrätt och kransekaka} just nu."),
             ("Vilken temperatur och vilket glas passar till mousserande vin?", "Servera mousserande vin väl kylt, runt 6 till 8 grader. Det tar några timmar i kylskåp, eller ungefär en halvtimme i en hink med is och vatten. Ett tulpanformat glas eller ett smalt vitvinsglas ger bättre doft än en platt coupe och håller bubblorna bättre."),
-            ("Finns det alkoholfritt bubbel?", "Ja, men det finns för få alkoholfria mousserande viner i 75 cl med minst 300 betyg i fasta sortimentet för en egen lista. I appen slår du på Alkoholfritt i avancerad sökning och ser allt din butik har."),
+            ("Finns det alkoholfritt bubbel?", "Ja. Vi har en egen lista med alkoholfria mousserande viner i fasta sortimentet, rankade efter betyg: [[alkoholfritt-vin|Bästa alkoholfria vin på Systembolaget]]. Där står flaskstorleken vid varje vin, eftersom flera är småflaskor."),
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och ser vilka av vinerna som finns i lager där, rankade efter betyg.")]),
   dict(slug="champagne", kort="Bästa champagne",
        tittel="Bästa champagne på Systembolaget – rankat efter betyg",
@@ -227,6 +227,7 @@ GUIDER_NO = [
             ("Hva betyr brut, extra dry og demi-sec?", "Det handler om hvor mye sukker som er tilsatt på slutten, regnet i gram per liter. Brut nature og extra brut er helt tørre, brut har under 12 gram og er den vanligste stilen. Extra dry har 12 til 17 gram og er altså litt søtere enn brut, selv om navnet tilsier noe annet. Sec har 17 til 32 gram og demi-sec 32 til 50 gram, og er merkbart søtt. Prosecco merkes med de samme betegnelsene."),
             ("Hvilken musserende vin passer til kransekake?", "Kransekake er søt, og marsipanen trenger en vin med litt sødme for å balansere. Velg demi-sec, semi seco, Asti eller moscato framfor en helt tørr brut, som kan oppleves syrlig mot noe søtt. Høyest vurdering blant de søtere musserende vinene i basisutvalget har {topp:Musserende vin med sødme til kransekake og dessert} akkurat nå."),
             ("Hvilken temperatur og hvilket glass passer til musserende vin?", "Servér musserende vin godt kjølt, rundt 6 til 8 grader. Det tar noen timer i kjøleskap, eller omtrent en halvtime i en bøtte med is og vann. Et tulipanformet glass eller et smalt hvitvinsglass gir bedre duft enn en flat coupe, og holder på boblene bedre."),
+            ("Finnes det alkoholfrie bobler?", "Ja. Vi har en egen liste over alkoholfrie bobler i basisutvalget, rangert etter vurdering: [[alkoholfri-vin|Beste alkoholfrie vin på Vinmonopolet]]. Der står flaskestørrelsen ved hver vin, siden noen er småflasker."),
             BUTIKK_FAQ_NO]),
   dict(slug="champagne", kort="Beste champagne",
        tittel="Beste champagne på Vinmonopolet – best vurdert",
@@ -633,7 +634,49 @@ GUIDER_SV += [
             BUTIKK_FAQ_SV]),
 ]
 
+# Alkoholfri vin (18.12.2026): egen terskel (50 vurderinger), alle flaskestørrelser, samme vin slått sammen, størrelsen vises.
+KRAV_ALK_NO = "Sist oppdatert {dato}. Minst {min} vurderinger per vin. Flaskestørrelsen står ved hver vin."
+KRAV_ALK_SV = "Priser och betyg uppdaterade {dato}. Minst {min} betyg per vin. Flaskstorleken står vid varje vin."
+_BOBLER_SV = ("(name LIKE '%sparkling%' OR name LIKE '%spumante%' OR name LIKE '%mousserande%' OR name LIKE '%brut%' OR name LIKE '%frizzante%'"
+              " OR name LIKE '%nozeco%' OR name LIKE '%blanc de blancs%' OR name LIKE 'Mionetto%' OR name LIKE '%Legero%')")
+
+GUIDER_NO += [
+  dict(slug="alkoholfri-vin", kort="Alkoholfri vin", alkoholfri=True, minst=50, krav=KRAV_ALK_NO,
+       tittel="Beste alkoholfrie vin på Vinmonopolet – best vurdert",
+       beskr="Alkoholfrie bobler, hvitvin og rødvin i Vinmonopolets basisutvalg, rangert etter vurderinger fra vinelskere. Til tørr januar og nyttårsaften.",
+       h1="Beste alkoholfrie vin på Vinmonopolet",
+       ingress="Alkoholfri vin er vanlig vin der alkoholen er fjernet etter gjæringen, slik at den har høyst 0,5 volumprosent. Den passer til tørr januar, nyttårsaften eller andre anledninger der du vil ha noe vinaktig i glasset uten alkohol. Her er de alkoholfrie vinene i Vinmonopolets basisutvalg, delt i bobler, hvitvin og rød- og rosévin. Alkoholfrie viner har langt færre vurderinger enn vanlig vin, så denne guiden krever minst 50 vurderinger per vin, mot 300 i de andre guidene. Vurderingene er også lavere enn for vanlig vin, i snitt rundt 3,1 her mot rundt 4 for vanlig vin, så sammenlign vinene her med hverandre og ikke med vanlig vin. Samme vin i flere størrelser står bare én gang, helst i 75 cl. Flaskestørrelsen står ved hver vin, siden noen er småflasker. " + BASIS_NO,
+       seksjoner=[("Alkoholfrie bobler", "category='alkoholfritt' AND sub_category='Alkoholfri musserende vin'", 10),
+                  ("Alkoholfri hvitvin", "category='alkoholfritt' AND sub_category='Alkoholfri hvitvin'", 10),
+                  ("Alkoholfri rød- og rosévin", "category='alkoholfritt' AND sub_category IN ('Alkoholfri rødvin','Alkoholfri rosévin')", 10)],
+       lenker={"Alkoholfrie bobler": "bobler-til-nyttarsaften"},
+       faq=[("Hva er alkoholfri vin, og hvordan lages den?", "Alkoholfri vin lages først som vanlig vin, med gjæring av druer. Etterpå fjernes alkoholen, ofte ved destillasjon under lavt trykk, som gjør at vinen ikke trenger høy temperatur og mer av duften bevares. Det som er igjen har høyst 0,5 volumprosent alkohol, og noen viner har en liten rest, for eksempel 0,1 til 0,5 prosent. Noen produsenter blander i stedet avalkoholisert vin med druemost. Sjekk etiketten for nøyaktig innhold."),
+            ("Hvilken alkoholfri vin har høyest vurdering?", "Blant de alkoholfrie boblene har {topp:Alkoholfrie bobler} høyest vurdering akkurat nå, blant hvitvinene {topp:Alkoholfri hvitvin} og blant rød- og rosévinene {topp:Alkoholfri rød- og rosévin}. Husk at tallene er lavere enn for vanlig vin, se under."),
+            ("Hvilke alkoholfrie bobler passer til nyttårsaften?", "Alkoholfrie bobler har høyest vurdering av de alkoholfrie vinene her. Høyest vurdering har {topp:Alkoholfrie bobler}. Server dem godt kjølt, gjerne i samme glass som vanlig musserende vin. Se alle boblene til nyttårsaften, også med alkohol, i [[bobler-til-nyttarsaften|Bobler til nyttårsaften]]. Mange velger alkoholfritt i tørr januar også, og listen gjelder like godt da."),
+            ("Hvorfor er vurderingene lavere enn for vanlig vin?", "Når alkoholen fjernes, mister vinen ofte noe av kroppen, lengden og dybden, og mange sammenligner med vanlig vin når de vurderer. Det gjelder særlig rødvin, der alkohol og tanniner bærer mye av stilen. Derfor ligger de alkoholfrie vinene her i snitt rundt 3,1, mens vanlig vin ligger rundt 4. Sammenlign vinene i listen med hverandre, ikke med vanlig vin. Antallet vurderinger er også lavere, så vi tar med viner fra 50 vurderinger i stedet for 300."),
+            ("Hva passer til alkoholfri vin, og hvor kald skal den være?", "Server bobler og hvitvin godt kjølt, rundt 6 til 8 grader for bobler og 8 til 10 for hvitvin. Alkoholfri rødvin smaker ofte best lett nedkjølt, rundt 14 til 16 grader. Bobler passer som aperitiff og til fisk og skalldyr. Hvitvin som riesling og muscat passer til lette retter, fisk, kylling og krydret mat, der litt sødme balanserer krydderet. Alkoholfri rødvin har mindre kropp og tanniner enn vanlig rødvin og passer best til lettere retter som pasta, pizza og kylling."),
+            ("Hvordan vet jeg om butikken min har vinen?", "I appen VinGPT velger du din egen Vinmonopol-butikk og slår på Alkoholfritt i Avansert søk. Da ser du hvilke alkoholfrie viner som står på hylla der, rangert etter vurdering, også de som ikke er med i denne listen.")]),
+]
+GUIDER_SV += [
+  dict(slug="alkoholfritt-vin", kort="Alkoholfritt vin", alkoholfri=True, minst=50, krav=KRAV_ALK_SV,
+       tittel="Bästa alkoholfria vin på Systembolaget – rankat efter betyg",
+       beskr="Alkoholfria bubbel och vitt vin i Systembolagets fasta sortiment, rankade efter betyg från vindrickare. Till torr januari, nyår och till vardags.",
+       h1="Bästa alkoholfria vin på Systembolaget",
+       ingress="Alkoholfritt vin är vanligt vin där alkoholen har tagits bort efter jäsningen, så att det innehåller högst 0,5 volymprocent. Det passar till torr januari, nyårsafton eller när du vill ha något vinlikt i glaset utan alkohol. Här är de alkoholfria vinerna i Systembolagets fasta sortiment, delade i bubbel och vitt. Alkoholfria viner har betydligt färre betyg än vanligt vin, så den här guiden kräver minst 50 betyg per vin, mot 300 i övriga guider. Betygen är också lägre än för vanligt vin, i snitt runt 3,4 här mot runt 4 för vanligt vin, så jämför vinerna med varandra och inte med vanligt vin. Samma vin i flera storlekar visas bara en gång, helst i 75 cl. Flaskstorleken står vid varje vin, eftersom flera är småflaskor på 20 till 37,5 cl. " + FAST_SV,
+       seksjoner=[("Alkoholfria bubbel", "category='alkoholfritt' AND " + _BOBLER_SV, 10),
+                  ("Alkoholfritt vitt", "category='alkoholfritt' AND sub_category='Vitt' AND NOT " + _BOBLER_SV, 10)],
+       lenker={"Alkoholfria bubbel": "nyar"},
+       faq=[("Vad är alkoholfritt vin och hur görs det?", "Alkoholfritt vin görs först som vanligt vin, med jäsning av druvor. Därefter tas alkoholen bort, ofta genom destillation under lågt tryck, så att vinet inte behöver höga temperaturer och mer av doften bevaras. Det som är kvar innehåller högst 0,5 volymprocent alkohol, och vissa viner har en liten rest, till exempel 0,1 till 0,5 procent. Vissa producenter blandar i stället alkoholfritt vin med druvmust. Kontrollera etiketten för exakt innehåll."),
+            ("Vilket alkoholfritt vin har högst betyg?", "Bland de alkoholfria bubblen har {topp:Alkoholfria bubbel} högst betyg just nu, och bland de vita vinerna {topp:Alkoholfritt vitt}. Nozeco Peach Bellini är smaksatt med persika och söt. Alkoholfritt rött och rosé har ingen egen lista, eftersom inget sådant vin i fasta sortimentet har minst 50 betyg. I appen slår du på Alkoholfritt i avancerad sökning och ser även rött, rosé och tillfälligt sortiment."),
+            ("Vilket alkoholfritt bubbel passar till nyår?", "Alkoholfria bubbel har högst betyg av de alkoholfria vinerna här. Högst betyg har {topp:Alkoholfria bubbel}. Servera dem väl kylda, gärna i samma glas som vanligt mousserande vin. Alla bubbel till nyår, även med alkohol, finns i [[nyar|Bästa bubbel till nyår på Systembolaget]]. Många väljer alkoholfritt i torr januari också, och listan gäller lika bra då."),
+            ("Varför är betygen lägre än för vanligt vin?", "När alkoholen tas bort tappar vinet ofta en del av kroppen, längden och djupet, och många jämför med vanligt vin när de betygsätter. Därför ligger de alkoholfria vinerna här i snitt runt 3,4, medan vanligt vin ligger runt 4. Jämför vinerna i listan med varandra, inte med vanligt vin. Antalet betyg är också lägre, så vi tar med viner från 50 betyg i stället för 300."),
+            ("Vad passar till alkoholfritt vin och hur kallt ska det vara?", "Servera bubbel och vitt vin väl kylt, runt 6 till 8 grader för bubbel och 8 till 10 för vitt. Bubbel passar som aperitif och till fisk och skaldjur. Vitt vin som riesling och muscat passar till lätta rätter, fisk, kyckling och kryddig mat, där lite sötma balanserar kryddorna."),
+            ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och slår på Alkoholfritt i avancerad sökning. Då ser du vilka alkoholfria viner som finns i lager där, rankade efter betyg, även de som inte är med i den här listan.")]),
+]
+
 GUIDER_NO.insert(0, GUIDER_NO.pop(next(i for i, g in enumerate(GUIDER_NO) if g["slug"] == "vin-til-julemat")))   # oversikten først
+for _liste, _etter, _slug in ((GUIDER_NO, "cremant-cava-prosecco", "alkoholfri-vin"), (GUIDER_SV, "champagne", "alkoholfritt-vin")):
+    _liste.insert(1 + next(i for i, g in enumerate(_liste) if g["slug"] == _etter), _liste.pop(next(i for i, g in enumerate(_liste) if g["slug"] == _slug)))
 MARKED["sv"]["guider"] = GUIDER_SV
 MARKED["no"]["guider"] = GUIDER_NO
 
@@ -644,7 +687,7 @@ SLEKT_MAKS = 6
 GRUPPER = {
   "no": {"vin-til-julemat": ["jul", "fest"], "vin-til-ribbe": ["jul", "kjøtt"], "vin-til-pinnekjott": ["jul", "kjøtt"],
          "vin-til-lutefisk": ["jul", "fisk"], "bobler-til-nyttarsaften": ["fest", "jul", "nyttår"], "champagne": ["fest", "jul", "nyttår"],
-         "cremant-cava-prosecco": ["fest", "jul", "nyttår"], "vin-til-lam": ["kjøtt"],
+         "cremant-cava-prosecco": ["fest", "jul", "nyttår"], "alkoholfri-vin": ["nyttår", "fest"], "vin-til-lam": ["kjøtt"],
          "vin-til-elg-og-vilt": ["kjøtt"], "vin-til-biff-og-storfe": ["kjøtt"], "vin-til-svinekjott": ["kjøtt"],
          "vin-til-kylling-og-kalkun": ["kjøtt", "hverdag"], "vin-til-farikal": ["kjøtt"], "vin-til-grillmat": ["kjøtt", "fest"],
          "vin-til-torsk-og-fisk": ["fisk"], "vin-til-laks": ["fisk"], "vin-til-skalldyr-og-reker": ["fisk", "fest"],
@@ -652,7 +695,7 @@ GRUPPER = {
          "vin-til-burger": ["hverdag", "kjøtt"], "vin-til-krydret-mat": ["hverdag"], "vin-til-pasta": ["hverdag"],
          "vin-til-vegetar": ["hverdag"], "vin-til-tapas": ["fest", "hverdag"], "vin-til-ost": ["fest"],
          "best-vurderte-rodvin-under-200": ["pris", "hverdag"], "best-vurderte-hvitvin-under-200": ["pris", "hverdag"]},
-  "sv": {"julbord": ["jul", "fest"], "nyar": ["fest", "jul", "nyttår"], "champagne": ["fest", "jul", "nyttår"], "vin-till-kraftskiva": ["fest", "fisk"], "vin-till-midsommar": ["fest", "fisk"],
+  "sv": {"julbord": ["jul", "fest"], "nyar": ["fest", "jul", "nyttår"], "champagne": ["fest", "jul", "nyttår"], "alkoholfritt-vin": ["nyttår", "fest"], "vin-till-kraftskiva": ["fest", "fisk"], "vin-till-midsommar": ["fest", "fisk"],
          "vin-till-lax": ["fisk"], "vin-till-skaldjur": ["fisk", "fest"], "vin-till-alg": ["kjøtt"], "vin-till-lamm": ["kjøtt"],
          "vin-till-kyckling": ["kjøtt", "hverdag"], "vin-till-grillat": ["kjøtt", "fest"], "vin-till-pasta": ["hverdag"],
          "vin-till-tacos": ["hverdag"], "vin-till-ost": ["fest"],
@@ -770,19 +813,34 @@ def lag_og(g, data, m, kode):
         return "/" + rel if ut.exists() else None
 
 
-def hent(db, m, vilkår, maks, minst=MIN_ANTALL):
+def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None):
     # Samme sortering som appen (`Catalog.ratingUttrykk`): årgangens betyg når minst 100 står bak det.
     vis = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_rating ELSE vivino_rating END"
     ant = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_antall ELSE vivino_count END"
-    rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category
-        FROM products WHERE {m['grunn']} AND {vilkår} AND {ant} >= ?
+    g = g or {}
+    alk = bool(g.get("alkoholfri"))      # alkoholfrie guider: alle flaskestørrelser, egen terskel, samme vin slås sammen
+    minst = g.get("minst", minst)
+    grunn = m["grunn"].replace(" AND volume_cl = 75", "") if alk else m["grunn"]
+    rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category, volume_cl, vivino_id
+        FROM products WHERE {grunn} AND {vilkår} AND {ant} >= ?
         ORDER BY {vis} DESC, {ant} DESC, name, code""", (minst, minst)).fetchall()
+    if alk:
+        # Samme vin i flere størrelser (samme vivino_id): behold én rad, helst 75 cl, ellers laveste pris.
+        beste, rekkefolge = {}, []
+        for r in rader:
+            nokkel = r[11] or r[0]
+            if nokkel not in beste:
+                rekkefolge.append(nokkel)
+                beste[nokkel] = r
+            elif (r[10] != 75, r[2]) < (beste[nokkel][10] != 75, beste[nokkel][2]):
+                beste[nokkel] = r
+        return [beste[k][:11] for k in rekkefolge][:maks]
     ut, sett = [], set()
     for r in rader:
         if r[0] in sett:
             continue
         sett.add(r[0])
-        ut.append(r)
+        ut.append(r[:11])
         if len(ut) == maks:
             break
     return ut
@@ -809,17 +867,20 @@ def side(g, data, dato, m, alle, kode, og=None):
         v = data.get(navn) or []
         return f"{v[0][0]} ({kr(v[0][2], m)})" if v else "–"
     faq = [(q, re.sub(r"\{topp:([^}]*)\}", lambda mm: topp(mm.group(1)), a)) for q, a in g["faq"]]
+    lenke_re = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")      # [[slug|tekst]] i FAQ: lenke på siden, ren tekst i JSON-LD
+    def volum(v):
+        return f"{v:g}".replace(".", ",") + " cl"
     deler, liste = [], []
     for navn, *_ in g["seksjoner"]:
         viner = data.get(navn) or []
         if len(viner) < 3:      # for tynt til en liste; kan fortsatt nevnes i et svar ({topp:…})
             continue
         rader = []
-        for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat) in enumerate(viner, 1):
+        for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat, vol) in enumerate(viner, 1):
             opphav = ", ".join(x for x in (land, distr) if x)
             årtekst = f" {år}" if år and not (m["lang"] == "nb" and str(år) in n) else ""   # polet har årgangen i navnet
             antall = f"{ant:,}".replace(",", " ")
-            under = " · ".join(x for x in (opphav, f"{antall} {m['vurd']}") if x)
+            under = " · ".join(x for x in (opphav, volum(vol) if g.get("alkoholfri") else "", f"{antall} {m['vurd']}") if x)
             lenke = m["urlpre"] + lenke if lenke and lenke.startswith("/") else lenke
             tk, tnavn = m["typer"].get(kat, ("x", ""))
             prikk = f'<i class="prikk {tk}" role="img" aria-label="{e(tnavn)}" title="{e(tnavn)}"></i>' if tnavn else ""
@@ -844,15 +905,17 @@ def side(g, data, dato, m, alle, kode, og=None):
          "about": {"@type": "MobileApplication", "@id": f"{DOM}{m['appnode']}", "name": "VinGPT"}},
         {"@context": "https://schema.org", "@type": "ItemList", "name": g["h1"], "itemListElement": liste},
         {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": m["lang"],
-         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": lenke_re.sub(r"\2", a)}} for q, a in faq]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "VinGPT", "item": f"{DOM}{m['rot']}"},
             {"@type": "ListItem", "position": 2, "name": g["kort"], "item": url}]},
     ]
     ldtekst = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    faqtekst = "".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>\n" for q, a in faq)
+    def faqsvar(a):
+        return lenke_re.sub(lambda mm: f'<a href="../{mm.group(1)}/">{mm.group(2)}</a>', e(a))
+    faqtekst = "".join(f"<h3>{e(q)}</h3>\n<p>{faqsvar(a)}</p>\n" for q, a in faq)
     datotekst = m["dato"].format(d=dato.day, m=m["måneder"][dato.month - 1], y=dato.year)
-    krav = m["krav"].format(dato=datotekst, min=MIN_ANTALL)
+    krav = g.get("krav", m["krav"]).format(dato=datotekst, min=g.get("minst", MIN_ANTALL))
     pv, pvtekst = m["personvern"]
     mercss = ".guide .mer { margin:-1.2em 0 2em; }\n" if g.get("lenker") else ""
     return f"""<!doctype html>
@@ -968,7 +1031,7 @@ def bygg_marked(kode, kat):
     dato = dt.date.fromisoformat(bygget[:10]) if bygget else dt.date.today()
     oversikt = []
     for g in m["guider"]:
-        data = {s[0]: hent(db, m, *s[1:]) for s in g["seksjoner"]}
+        data = {s[0]: hent(db, m, *s[1:], g=g) for s in g["seksjoner"]}
         ut = ROT / m["pre"] / g["slug"] / "index.html"
         ut.parent.mkdir(parents=True, exist_ok=True)
         og = lag_og(g, data, m, kode)

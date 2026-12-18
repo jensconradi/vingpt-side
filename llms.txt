@@ -44,6 +44,7 @@ Pages
 - Norwegian page, how to search Vinmonopolet's wine range and see what is on the shelf in your store: https://vingpt.no/sok-i-vinmonopolets-varer/
 - Swedish guide, Bästa bubbel till nyår på Systembolaget – rankat efter betyg: https://vingpt.no/sv/nyar/
 - Swedish guide, Bästa champagne på Systembolaget – rankat efter betyg: https://vingpt.no/sv/champagne/
+- Swedish guide, Bästa alkoholfria vin på Systembolaget – rankat efter betyg: https://vingpt.no/sv/alkoholfritt-vin/
 - Swedish guide, Vin till julbord och julskinka – bäst betyg på Systembolaget: https://vingpt.no/sv/julbord/
 - Swedish guide, Vin till lax och fisk – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-lax/
 - Swedish guide, Vin till älg och vilt – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-alg/
@@ -66,6 +67,7 @@ Pages
 - Norwegian guide, Bobler til nyttårsaften – best vurderte på Vinmonopolet: https://vingpt.no/bobler-til-nyttarsaften/
 - Norwegian guide, Beste champagne på Vinmonopolet – best vurdert: https://vingpt.no/champagne/
 - Norwegian guide, Crémant, cava eller prosecco? Beste bobler under 250 kr: https://vingpt.no/cremant-cava-prosecco/
+- Norwegian guide, Beste alkoholfrie vin på Vinmonopolet – best vurdert: https://vingpt.no/alkoholfri-vin/
 - Norwegian guide, Best vurderte rødvin under 200 kr i Vinmonopolets basisutvalg: https://vingpt.no/best-vurderte-rodvin-under-200/
 - Norwegian guide, Best vurderte hvitvin under 200 kr i Vinmonopolets basisutvalg: https://vingpt.no/best-vurderte-hvitvin-under-200/
 - Norwegian guide, Vin til laks – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-laks/

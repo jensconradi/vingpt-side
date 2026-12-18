@@ -13,6 +13,12 @@
  },
  {
   "marked": "sv",
+  "sti": "sv/alkoholfritt-vin/",
+  "kort": "Alkoholfritt vin",
+  "tittel": "Bästa alkoholfria vin på Systembolaget – rankat efter betyg"
+ },
+ {
+  "marked": "sv",
   "sti": "sv/julbord/",
   "kort": "Vin till julbordet",
   "tittel": "Vin till julbord och julskinka – bäst betyg på Systembolaget"
@@ -142,6 +148,12 @@
   "sti": "cremant-cava-prosecco/",
   "kort": "Crémant, cava eller prosecco",
   "tittel": "Crémant, cava eller prosecco? Beste bobler under 250 kr"
+ },
+ {
+  "marked": "no",
+  "sti": "alkoholfri-vin/",
+  "kort": "Alkoholfri vin",
+  "tittel": "Beste alkoholfrie vin på Vinmonopolet – best vurdert"
  },
  {
   "marked": "no",
