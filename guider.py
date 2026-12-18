@@ -29,7 +29,7 @@ MIN_ANTALL = 300
 # Per marked: katalog, grunnvilkår, tekster og lenker. Svensk output skal ikke endres av norsk støtte.
 MARKED = {
   "sv": dict(
-    kat="/Applications/vingpt/VinGPT/Resources-SE/catalog.sqlite", pre="sv/", lang="sv", locale="sv_SE", css="../../felles.css?v=20261126",
+    kat="/Applications/vingpt/VinGPT/Resources-SE/catalog.sqlite", pre="sv/", lang="sv", locale="sv_SE", css="../../felles.css?v=20261218",
     grunn="buyable=1 AND selection='Fast sortiment' AND vivino_rating IS NOT NULL AND vivino_count >= ? AND volume_cl = 75",
     app="https://apps.apple.com/se/app/id6821568888?pt=129246957&ct=guide-{slug}&mt=8", appid="6821568888",
     play="https://play.google.com/store/apps/details?id=se.vingpt.app&referrer=utm_source%3Dguide-{slug}",
@@ -42,11 +42,15 @@ MARKED = {
     boks_h="Finns det i lager i din butik?",
     boks_p="Listorna gäller hela Systembolagets fasta sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vinerna som finns i lager just där, rankade på samma sätt. Du kan också fråga sommeliern, till exempel ”bubbel till nyår under 200 kr”.",
     appknapp="Hämta i App Store", playknapp="Hämta på Google Play", faq_h="Vanliga frågor", fler="Fler guider", alle_guider="Alla guider →",
-    bunn_rot="VinGPT för Sverige",
+    bunn_rot="VinGPT för Sverige", best="Högst betyg", skjerm="/bilder/guide/sv-hylla.webp",
+    skjerm_alt="Skärmbild från VinGPT: röda viner i lager i en Systembolagsbutik, rankade efter betyg",
+    typer=dict(rødvin=("r", "Rött vin"), hvitvin=("h", "Vitt vin"), rosévin=("o", "Rosévin"), musserende_vin=("b", "Mousserande vin"),
+               perlende_vin=("b", "Pärlande vin"), alkoholfritt=("a", "Alkoholfritt"), sterkvin=("x", "Starkvin"), aromatisert_vin=("x", "Aromatiserat vin")),
+    ogtekst="Betyg från tusentals vindrickare", ogsub="Högst betyg i Systembolagets fasta sortiment",
     bunn_tekst="VinGPT är oberoende av Systembolaget och säljer inte alkohol. Betygen kommer från tusentals vanliga vindrickare, inte från en enskild recensent.",
     mer="", guider=None),
   "no": dict(
-    kat="/Applications/vingpt/VinGPT/Resources/catalog.sqlite", pre="", lang="nb", locale="nb_NO", css="../felles.css?v=20261216",
+    kat="/Applications/vingpt/VinGPT/Resources/catalog.sqlite", pre="", lang="nb", locale="nb_NO", css="../felles.css?v=20261218",
     grunn="buyable=1 AND selection='Basisutvalget' AND vivino_rating IS NOT NULL AND vivino_count >= ? AND volume_cl = 75",
     app="https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=guide-{slug}&mt=8", appid="6796675360",
     play="https://play.google.com/store/apps/details?id=no.vingpt.app&referrer=utm_source%3Dguide-{slug}",
@@ -59,7 +63,11 @@ MARKED = {
     boks_h="Se hva som står på hylla i din butikk",
     boks_p="Listene gjelder hele Vinmonopolets basisutvalg. I appen VinGPT velger du din egen Vinmonopol-butikk og ser vinene som står på hylla akkurat der, rangert på samme måte. Du kan også spørre sommelieren, for eksempel «rødvin til lam under 300 kr».",
     appknapp="Hent i App Store", playknapp="Hent på Google Play", faq_h="Vanlige spørsmål", fler="Flere guider", alle_guider="Alle guider →",
-    bunn_rot="VinGPT for Norge",
+    bunn_rot="VinGPT for Norge", best="Best vurdert", skjerm="/bilder/guide/no-hylla.webp",
+    skjerm_alt="Skjermbilde fra VinGPT: rødvin som står på hylla i en Vinmonopol-butikk, rangert etter vurdering",
+    typer=dict(rødvin=("r", "Rødvin"), hvitvin=("h", "Hvitvin"), rosévin=("o", "Rosévin"), musserende_vin=("b", "Musserende vin"),
+               perlende_vin=("b", "Perlende vin"), alkoholfritt=("a", "Alkoholfritt"), sterkvin=("x", "Sterkvin"), aromatisert_vin=("x", "Aromatisert vin")),
+    ogtekst="Vurderinger fra tusenvis av vinelskere", ogsub="Best vurdert i Vinmonopolets basisutvalg",
     bunn_tekst="VinGPT er uavhengig av Vinmonopolet og selger ikke alkohol. Vurderingene kommer fra tusenvis av vanlige vinelskere, ikke fra en enkelt anmelder.",
     mer="", guider=None),
 }
@@ -596,11 +604,112 @@ def beslektede(g, alle, kode):
     return [andre[i] for i in rang[:SLEKT_MAKS]]
 
 
+# --- Delebilde (og:image) per guide, 1200x630, Pillow ----------------------------------------------
+# Mangler Pillow eller en skrift, eller noe annet feiler: behold det gamle bildet (om det finnes) og skriv en
+# advarsel. Bygget skal aldri feile på grunn av bildet.
+FONTER = ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/Helvetica.ttc", "/Library/Fonts/Arial.ttf",
+          "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"]
+FONTER_BOLD = ["/System/Library/Fonts/SFNS.ttf", "/Library/Fonts/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+               "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]
+
+
+def _skrift(ImageFont, bold, str_):
+    for sti in (FONTER_BOLD if bold else FONTER):
+        if not Path(sti).exists():
+            continue
+        f = ImageFont.truetype(sti, str_)
+        if sti.endswith("SFNS.ttf"):
+            try:
+                f.set_variation_by_name("Bold" if bold else "Regular")
+            except (OSError, ValueError):
+                pass
+        return f
+    raise RuntimeError("fant ingen skrift")
+
+
+def lag_og(g, data, m, kode):
+    """Skriver bilder/[sv/]guider/<slug>.jpg og returnerer web-stien; ved feil den gamle filen eller markedets standardbilde."""
+    rel = f"bilder/{m['pre']}guider/{g['slug']}.jpg"
+    ut = ROT / rel
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        viner = next((data[s[0]] for s in g["seksjoner"] if len(data.get(s[0]) or []) >= 3), None)
+        if not viner:
+            raise RuntimeError("ingen liste med minst tre viner")
+        B, H = 1200, 630
+        topp, bunn = (46, 14, 22), (14, 5, 8)
+        img = Image.new("RGB", (B, H))
+        d = ImageDraw.Draw(img)
+        for y in range(H):
+            t = y / H
+            d.line((0, y, B, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(topp, bunn)))
+        cream, dempet, gull = (242, 232, 219), (196, 176, 164), (226, 189, 109)
+        ikon = ROT / "ikon-512.png"
+        x0 = 70
+        if ikon.exists():
+            ik = Image.open(ikon).convert("RGB").resize((56, 56), Image.LANCZOS)
+            mask = Image.new("L", (56, 56), 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, 55, 55), 13, fill=255)
+            img.paste(ik, (x0, 52), mask)
+        d.text((x0 + 70, 80), "VinGPT", font=_skrift(ImageFont, True, 34), fill=cream, anchor="lm")
+        d.text((B - 70, 80), "vingpt.no", font=_skrift(ImageFont, False, 28), fill=dempet, anchor="rm")
+        # tittel: største skrift som får plass på maks to linjer
+        tittel, maks = g["kort"], B - 2 * x0
+        for st in range(84, 47, -4):
+            f = _skrift(ImageFont, True, st)
+            ord_ = tittel.split()
+            linjer, cur = [], ""
+            for w in ord_:
+                prov = (cur + " " + w).strip()
+                if d.textlength(prov, font=f) <= maks:
+                    cur = prov
+                else:
+                    linjer.append(cur)
+                    cur = w
+            linjer.append(cur)
+            if len(linjer) <= 2 and all(d.textlength(l, font=f) <= maks for l in linjer):
+                break
+        y = 140
+        for l in linjer:
+            d.text((x0, y), l, font=f, fill=cream)
+            y += round(st * 1.1)
+        d.text((x0, y + 4), m["ogsub"], font=_skrift(ImageFont, False, 28), fill=gull)
+        # topp tre
+        y = 330 if len(linjer) == 1 else 360
+        rad_h = (H - 70 - y) // 3
+        pw = max(d.textlength(kr(v[2], m), font=_skrift(ImageFont, True, 36)) for v in viner[:3])   # felles kolonnebredde
+        for i, v in enumerate(viner[:3], 1):
+            n, pris, b = v[0], v[2], v[6]
+            cy = y + rad_h * (i - 1) + rad_h // 2
+            d.ellipse((x0, cy - 22, x0 + 44, cy + 22), fill=gull)
+            d.text((x0 + 22, cy), str(i), font=_skrift(ImageFont, True, 26), fill=(26, 9, 14), anchor="mm")
+            kf = _skrift(ImageFont, True, 36)
+            pris_t, sc_t = kr(pris, m), betyg(b)
+            høyre = B - x0
+            d.text((høyre, cy), pris_t, font=kf, fill=cream, anchor="rm")
+            d.text((høyre - pw - 36, cy), sc_t, font=kf, fill=gull, anchor="rm")
+            maksn = høyre - pw - 36 - d.textlength(sc_t, font=kf) - 30 - (x0 + 66)
+            nf = _skrift(ImageFont, True, 36)
+            navn = n
+            while d.textlength(navn, font=nf) > maksn and len(navn) > 4:
+                navn = navn[:-1]
+            if navn != n:
+                navn = navn.rstrip() + "…"
+            d.text((x0 + 66, cy), navn, font=nf, fill=cream, anchor="lm")
+        d.text((x0, H - 42), m["ogtekst"], font=_skrift(ImageFont, False, 24), fill=dempet, anchor="lm")
+        ut.parent.mkdir(parents=True, exist_ok=True)
+        img.save(ut, "JPEG", quality=84, optimize=True)
+        return "/" + rel
+    except Exception as ex:   # aldri la bildet felle bygget
+        print(f"ADVARSEL: delebilde for {g['slug']} ikke laget ({type(ex).__name__}: {ex}); beholder {'det gamle' if ut.exists() else 'standardbildet'}")
+        return "/" + rel if ut.exists() else None
+
+
 def hent(db, m, vilkår, maks, minst=MIN_ANTALL):
     # Samme sortering som appen (`Catalog.ratingUttrykk`): årgangens betyg når minst 100 står bak det.
     vis = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_rating ELSE vivino_rating END"
     ant = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_antall ELSE vivino_count END"
-    rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url
+    rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category
         FROM products WHERE {m['grunn']} AND {vilkår} AND {ant} >= ?
         ORDER BY {vis} DESC, {ant} DESC, name, code""", (minst, minst)).fetchall()
     ut, sett = [], set()
@@ -624,8 +733,9 @@ def betyg(b):
     return f"{b:.1f}".replace(".", ",")
 
 
-def side(g, data, dato, m, alle, kode):
+def side(g, data, dato, m, alle, kode, og=None):
     import re
+    og = og or m['og']
     e = html.escape
     slug = g["slug"]
     url = f"{DOM}/{m['pre']}{slug}/"
@@ -640,15 +750,21 @@ def side(g, data, dato, m, alle, kode):
         if len(viner) < 3:      # for tynt til en liste; kan fortsatt nevnes i et svar ({topp:…})
             continue
         rader = []
-        for i, (n, prod, pris, år, land, distr, b, ant, lenke) in enumerate(viner, 1):
+        for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat) in enumerate(viner, 1):
             opphav = ", ".join(x for x in (land, distr) if x)
             årtekst = f" {år}" if år and not (m["lang"] == "nb" and str(år) in n) else ""   # polet har årgangen i navnet
             antall = f"{ant:,}".replace(",", " ")
             under = " · ".join(x for x in (opphav, f"{antall} {m['vurd']}") if x)
             lenke = m["urlpre"] + lenke if lenke and lenke.startswith("/") else lenke
-            rader.append(f'<li><span class="nr">{i}</span><div><a href="{e(lenke)}" rel="nofollow">{e(n)}</a>{e(årtekst)}'
+            tk, tnavn = m["typer"].get(kat, ("x", ""))
+            prikk = f'<i class="prikk {tk}" role="img" aria-label="{e(tnavn)}" title="{e(tnavn)}"></i>' if tnavn else ""
+            bredde = max(6, min(100, round((b - 3.5) * 100)))      # 3,5 → 0 %, 4,5 → 100 %
+            liklasse = ' class="forst"' if i == 1 else ""
+            forst = f'<span class="best">{e(m["best"])}</span>' if i == 1 else ""
+            rader.append(f'<li{liklasse}><span class="nr">{i}</span><div>{forst}{prikk}<a href="{e(lenke)}" rel="nofollow">{e(n)}</a>{e(årtekst)}'
                          f'<small>{e(under)}</small></div>'
-                         f'<span class="tall"><b>{betyg(b)}</b><span>{kr(pris, m)}</span></span></li>')
+                         f'<span class="tall"><span class="sc"><span class="stolpe" aria-hidden="true"><i style="width:{bredde}%"></i></span><b>{betyg(b)}</b></span>'
+                         f'<span class="pris">{kr(pris, m)}</span></span></li>')
             liste.append({"@type": "ListItem", "position": len(liste) + 1, "name": n + årtekst, "url": lenke})
         mer = ""
         if g.get("lenker", {}).get(navn):
@@ -684,9 +800,13 @@ def side(g, data, dato, m, alle, kode):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(g['tittel'])}">
 <meta property="og:description" content="{e(g['beskr'])}">
-<meta property="og:image" content="{DOM}{m['og']}">
+<meta property="og:image" content="{DOM}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(g['kort'])} – VinGPT">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{DOM}{og}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{m['locale']}">
 <meta property="og:site_name" content="VinGPT">
@@ -706,8 +826,30 @@ def side(g, data, dato, m, alle, kode):
 .vinlista a:hover {{ color:var(--gull); }}
 .vinlista small {{ display:block; color:var(--dempet); font-size:.82rem; font-weight:400; }}
 .vinlista .tall {{ text-align:right; white-space:nowrap; }}
-.vinlista .tall b {{ display:block; color:var(--gull); font-size:1.15rem; }}
-.vinlista .tall span {{ color:var(--tekst); font-size:.95rem; }}
+.vinlista .sc {{ display:flex; align-items:center; justify-content:flex-end; gap:8px; }}
+.vinlista .tall b {{ color:var(--gull); font-size:1.15rem; }}
+.vinlista .pris {{ display:block; color:var(--tekst); font-size:.95rem; }}
+.stolpe {{ display:block; width:44px; height:6px; border-radius:3px; background:rgba(255,255,255,.12); overflow:hidden; }}
+.stolpe i {{ display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,#b88f35,var(--gull2)); }}
+.prikk {{ display:inline-block; width:.62em; height:.62em; border-radius:50%; margin-right:.5em; vertical-align:.05em; background:#9a8a80; box-shadow:0 0 0 1px rgba(255,255,255,.28); }}
+.prikk.r {{ background:#a3203f; }}
+.prikk.h {{ background:#e6d889; }}
+.prikk.o {{ background:#ec8fa6; }}
+.prikk.b {{ background:#f6e7b4; box-shadow:0 0 0 1px rgba(255,255,255,.28), 0 0 0 3px rgba(243,219,160,.18); }}
+.prikk.a {{ background:#78b5a8; }}
+.vinlista li.forst {{ border:1px solid rgba(226,189,109,.55); border-radius:12px; background:rgba(226,189,109,.07); padding:14px 14px; margin-bottom:6px; }}
+.vinlista .best {{ display:block; width:max-content; margin:0 0 4px; padding:1px 9px; border-radius:999px; background:var(--gull); color:#1a090e; font-size:.72rem; font-weight:700; letter-spacing:.02em; }}
+.guide .ruta {{ display:grid; grid-template-columns:1fr auto; gap:28px; align-items:center; }}
+.guide .ruta h2 {{ margin-top:0; }}
+.guide .ruta-bilde {{ margin:0; }}
+.guide .ruta-bilde img {{ display:block; width:210px; height:auto; aspect-ratio:440/956; border-radius:30px; border:5px solid #0b0405; box-shadow:0 24px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }}
+@media (max-width:560px) {{
+  .guide .ruta {{ grid-template-columns:1fr; gap:18px; }}
+  .guide .ruta-bilde {{ justify-self:center; }}
+  .guide .ruta-bilde img {{ width:min(240px,100%); height:300px; object-fit:cover; object-position:top; aspect-ratio:auto; border-bottom:0; border-radius:30px 30px 0 0; }}
+  .stolpe {{ width:32px; }}
+}}
+@media (max-width:360px) {{ .stolpe {{ width:22px; }} .vinlista .sc {{ gap:6px; }} }}
 .guide .tilapp {{ margin:0 0 1.6em; }}
 .guide .ruta {{ background:var(--flate, rgba(255,255,255,.04)); border-radius:14px; padding:20px 22px; margin:2em 0; }}
 .guide .andre {{ color:var(--dempet); font-size:.95rem; }}
@@ -730,9 +872,12 @@ def side(g, data, dato, m, alle, kode):
 {chr(10).join(deler)}
 
 <div class="ruta" id="app">
+<div class="ruta-tekst">
 <h2>{m['boks_h']}</h2>
 <p>{m['boks_p']}</p>
 <div class="knapper"><a class="appstore" href="{e(app)}">{m['appknapp']}</a><a class="appstore play" href="{e(play)}">{m['playknapp']}</a></div>
+</div>
+<figure class="ruta-bilde"><img src="{m['skjerm']}" width="440" height="956" alt="{e(m['skjerm_alt'])}" loading="lazy" decoding="async"></figure>
 </div>
 
 <section class="faq">
@@ -761,7 +906,8 @@ def bygg_marked(kode, kat):
         data = {s[0]: hent(db, m, *s[1:]) for s in g["seksjoner"]}
         ut = ROT / m["pre"] / g["slug"] / "index.html"
         ut.parent.mkdir(parents=True, exist_ok=True)
-        ut.write_text(side(g, data, dato, m, m["guider"], kode))
+        og = lag_og(g, data, m, kode)
+        ut.write_text(side(g, data, dato, m, m["guider"], kode, og))
         print("skrev", ut.relative_to(ROT), {k: len(v) for k, v in data.items()})
         oversikt.append({"marked": kode, "sti": f"{m['pre']}{g['slug']}/", "kort": g["kort"], "tittel": g["tittel"]})
     return oversikt

@@ -6,7 +6,7 @@
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { margin:0; background:var(--bg); color:var(--tekst);
+body { margin:0; overflow-x:clip; background:var(--bg); color:var(--tekst);
   font:17px/1.65 -apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;
   background-image:
     radial-gradient(900px 500px at 15% -10%, rgba(141,31,58,.45), transparent 60%),
@@ -68,6 +68,8 @@ section { margin-bottom:80px; }
 .kort svg { width:30px; height:30px; color:var(--gull); margin-bottom:12px; }
 .kort h3 { color:#fff; font-size:1.1rem; margin:0 0 .35em; font-weight:600; }
 .kort p { margin:0; font-size:.95rem; color:#d9c8b6; }
+.kort > div.med-bilde { padding-top:0; overflow:hidden; }
+.kort .kortbilde { display:block; width:calc(100% + 44px); max-width:none; height:auto; aspect-ratio:560/340; margin:0 -22px 16px; border-bottom:1px solid var(--kant); background:var(--flate); }
 .steg { counter-reset:steg; list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
 .steg li { counter-increment:steg; background:var(--flate); border:1px solid var(--kant); border-radius:20px; padding:22px; }
 .steg li::before { content:counter(steg); display:inline-block; width:2em; height:2em; border-radius:50%; margin-bottom:10px;
@@ -88,14 +90,27 @@ section { margin-bottom:80px; }
 .band .lofte { font-size:1.7rem; margin:0 0 .3em; color:#fff; }
 .band p { color:var(--dempet); margin:0; }
 
+/* Store telefoner og sammenleggbare (opptil ~900 px): to kolonner der det er plass, aldri strukket enkeltkolonne */
+@media (max-width:960px) {
+  .kort { grid-template-columns:repeat(2,1fr); }
+  .bilder { grid-template-columns:repeat(3,1fr); gap:14px; }
+}
 @media (max-width:760px) {
-  .hero { grid-template-columns:1fr; gap:28px; text-align:center; }
-  .hero p { margin-left:auto; margin-right:auto; }
-  .merker { justify-content:center; }
-
-  .kort, .steg, .prisliste { grid-template-columns:1fr; }
-  .bilder { grid-template-columns:1fr 1fr; gap:12px; }
+  .steg, .prisliste { grid-template-columns:1fr; }
   .topp nav a.anker { display:none; }
   .sprak { margin-left:0; padding-left:0; border:0; }
   section { margin-bottom:56px; }
+  .hero { gap:28px; }
+}
+@media (max-width:640px) {
+  .hero { grid-template-columns:1fr; text-align:center; }
+  .hero p { margin-left:auto; margin-right:auto; }
+  .merker { justify-content:center; }
+}
+@media (max-width:520px) {
+  main { padding-left:18px; padding-right:18px; }
+  .kort { grid-template-columns:1fr; }
+  .bilder { grid-template-columns:1fr 1fr; gap:12px; }
+  .topp { flex-wrap:wrap; }
+  .kort .kortbilde { width:calc(100% + 44px); }
 }

@@ -234,6 +234,20 @@ SIDER = {
 SPRAK = [("no", "Norsk", ""), ("sv", "Svenska", "sv/"), ("en", "English", "en/")]
 
 
+# Utsnitt av appen på de tre første funksjonskortene (lages av verktoy/skjermbilder.py). Ingen etikettskanning.
+KORTBILDER = {
+    "no": {0: ("kort-hylla", "Utsnitt fra VinGPT: rødviner som står på hylla i en butikk, rangert etter vurdering"),
+           1: ("kort-lager", "Utsnitt fra vinkortet i VinGPT: lagerstatus og når den ble sjekket"),
+           2: ("kort-sommelier", "Utsnitt fra VinGPT: sommelieren svarer med viner fra butikkens hylle")},
+    "sv": {0: ("kort-hylla", "Utsnitt från VinGPT: röda viner i lager i en butik, rankade efter betyg"),
+           1: ("kort-lager", "Utsnitt från vinkortet i VinGPT: lagerstatus och när den kollades"),
+           2: ("kort-sommelier", "Utsnitt från VinGPT: sommeliern svarar med viner från butikens hylla")},
+    "en": {0: ("kort-hylla", "Detail from VinGPT: red wines on a store's shelf, ranked by rating"),
+           1: ("kort-lager", "Detail from the wine card in VinGPT: stock status and when it was checked"),
+           2: ("kort-sommelier", "Detail from VinGPT: the sommelier answers with wines from the store's shelf")},
+}
+
+
 def rel(fra, til):
     """Relativ lenke fra sida `fra` (sti) til rotsti `til`."""
     return ("../" if fra else "") + til if til else ("../" if fra else "./")
@@ -305,7 +319,7 @@ def guider_html(kode):
 def bygg(kode):
     d = SIDER[kode]
     sti = d["sti"]
-    css = ("../" if sti else "") + "felles.css?v=20261216"
+    css = ("../" if sti else "") + "felles.css?v=20261218"
     url = f"{DOM}/{sti}"
     hreflang = "".join(f'<link rel="alternate" hreflang="{SIDER[k]["lang"]}" href="{DOM}/{SIDER[k]["sti"]}">\n' for k in SIDER)
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{DOM}/en/">\n'
@@ -314,7 +328,14 @@ def bygg(kode):
         f'<a lang="{SIDER[k]["lang"]}" hreflang="{SIDER[k]["lang"]}" href="{rel(sti, s)}"{aktuell(k == kode)}>{n}</a>'
         for k, n, s in SPRAK)
     merker = "".join(f"<li>{m}</li>" for m in d["merker"])
-    kort = "".join(f'<div>{IK["kort"][i]}<h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(d["kort"]))
+    kb = KORTBILDER.get(kode, {})
+    def kortrute(i, h, p):
+        if i in kb:   # utsnitt av appen i stedet for ikon (bare de tre første kortene)
+            fil, alt = kb[i]
+            return (f'<div class="med-bilde"><img class="kortbilde" src="{d["bilder"]}/{fil}.webp" width="560" height="340" '
+                    f'alt="{html.escape(alt)}" loading="lazy" decoding="async"><h3>{h}</h3><p>{p}</p></div>')
+        return f'<div>{IK["kort"][i]}<h3>{h}</h3><p>{p}</p></div>'
+    kort = "".join(kortrute(i, h, p) for i, (h, p) in enumerate(d["kort"]))
     steg = "".join(f"<li><strong>{h}</strong>{p}</li>" for h, p in d["steg"])
     gratis = "".join(f"<li>{x}</li>" for x in d["gratis"])
     plus = "".join(f"<li>{x}</li>" for x in d["plus"])
@@ -535,7 +556,7 @@ def sok_side():
 <meta name="theme-color" content="#150709">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="../felles.css?v=20261216">
+<link rel="stylesheet" href="../felles.css?v=20261218">
 <style>
 .sok h1 {{ font-size:clamp(1.9rem,4vw,2.7rem); color:#fff; margin:.2em 0 .4em; line-height:1.15; }}
 .sok .ingress {{ text-align:left; margin:0 0 1em; max-width:none; }}
