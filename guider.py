@@ -41,7 +41,7 @@ MARKED = {
     tilapp="Se vilka av vinerna din egen butik har i lager →",
     boks_h="Finns det i lager i din butik?",
     boks_p="Listorna gäller hela Systembolagets fasta sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vinerna som finns i lager just där, rankade på samma sätt. Du kan också fråga sommeliern, till exempel ”bubbel till nyår under 200 kr”.",
-    appknapp="Hämta i App Store", playknapp="Hämta på Google Play", faq_h="Vanliga frågor", fler="Fler guider",
+    appknapp="Hämta i App Store", playknapp="Hämta på Google Play", faq_h="Vanliga frågor", fler="Fler guider", alle_guider="Alla guider →",
     bunn_rot="VinGPT för Sverige",
     bunn_tekst="VinGPT är oberoende av Systembolaget och säljer inte alkohol. Betygen kommer från tusentals vanliga vindrickare, inte från en enskild recensent.",
     mer="", guider=None),
@@ -58,7 +58,7 @@ MARKED = {
     tilapp="Se hva som står på hylla i din butikk i VinGPT →",
     boks_h="Se hva som står på hylla i din butikk",
     boks_p="Listene gjelder hele Vinmonopolets basisutvalg. I appen VinGPT velger du din egen Vinmonopol-butikk og ser vinene som står på hylla akkurat der, rangert på samme måte. Du kan også spørre sommelieren, for eksempel «rødvin til lam under 300 kr».",
-    appknapp="Hent i App Store", playknapp="Hent på Google Play", faq_h="Vanlige spørsmål", fler="Flere guider",
+    appknapp="Hent i App Store", playknapp="Hent på Google Play", faq_h="Vanlige spørsmål", fler="Flere guider", alle_guider="Alle guider →",
     bunn_rot="VinGPT for Norge",
     bunn_tekst="VinGPT er uavhengig av Vinmonopolet og selger ikke alkohol. Vurderingene kommer fra tusenvis av vanlige vinelskere, ikke fra en enkelt anmelder.",
     mer="", guider=None),
@@ -565,6 +565,36 @@ GUIDER_NO.insert(0, GUIDER_NO.pop(next(i for i, g in enumerate(GUIDER_NO) if g["
 MARKED["sv"]["guider"] = GUIDER_SV
 MARKED["no"]["guider"] = GUIDER_NO
 
+# Grupper per guide (18.12.2026), brukt til «Flere guider»: hver side viser SLEKT_MAKS beslektede guider
+# i stedet for alle. Regel: flest felles grupper først, så rekkefølgen i listen over; resten fylles
+# opp i listerekkefølge. Deterministisk. Ny guide uten oppføring her får ingen gruppe (havner sist).
+SLEKT_MAKS = 6
+GRUPPER = {
+  "no": {"vin-til-julemat": ["jul", "fest"], "vin-til-ribbe": ["jul", "kjøtt"], "vin-til-pinnekjott": ["jul", "kjøtt"],
+         "vin-til-lutefisk": ["jul", "fisk"], "bobler-til-nyttarsaften": ["fest", "jul"], "vin-til-lam": ["kjøtt"],
+         "vin-til-elg-og-vilt": ["kjøtt"], "vin-til-biff-og-storfe": ["kjøtt"], "vin-til-svinekjott": ["kjøtt"],
+         "vin-til-kylling-og-kalkun": ["kjøtt", "hverdag"], "vin-til-farikal": ["kjøtt"], "vin-til-grillmat": ["kjøtt", "fest"],
+         "vin-til-torsk-og-fisk": ["fisk"], "vin-til-laks": ["fisk"], "vin-til-skalldyr-og-reker": ["fisk", "fest"],
+         "vin-til-sushi": ["fisk", "hverdag"], "vin-til-taco": ["hverdag"], "vin-til-pizza": ["hverdag"],
+         "vin-til-burger": ["hverdag", "kjøtt"], "vin-til-krydret-mat": ["hverdag"], "vin-til-pasta": ["hverdag"],
+         "vin-til-vegetar": ["hverdag"], "vin-til-tapas": ["fest", "hverdag"], "vin-til-ost": ["fest"],
+         "best-vurderte-rodvin-under-200": ["pris", "hverdag"], "best-vurderte-hvitvin-under-200": ["pris", "hverdag"]},
+  "sv": {"julbord": ["jul", "fest"], "nyar": ["fest", "jul"], "vin-till-kraftskiva": ["fest", "fisk"], "vin-till-midsommar": ["fest", "fisk"],
+         "vin-till-lax": ["fisk"], "vin-till-skaldjur": ["fisk", "fest"], "vin-till-alg": ["kjøtt"], "vin-till-lamm": ["kjøtt"],
+         "vin-till-kyckling": ["kjøtt", "hverdag"], "vin-till-grillat": ["kjøtt", "fest"], "vin-till-pasta": ["hverdag"],
+         "vin-till-tacos": ["hverdag"], "vin-till-ost": ["fest"],
+         "basta-roda-vinet-under-150": ["pris", "hverdag"], "basta-vita-vinet-under-150": ["pris", "hverdag"]},
+}
+
+
+def beslektede(g, alle, kode):
+    """Opptil SLEKT_MAKS andre guider: flest felles grupper først, så listerekkefølge."""
+    gr = GRUPPER.get(kode, {})
+    mine = set(gr.get(g["slug"], []))
+    andre = [x for x in alle if x["slug"] != g["slug"]]
+    rang = sorted(range(len(andre)), key=lambda i: (-len(mine & set(gr.get(andre[i]["slug"], []))), i))
+    return [andre[i] for i in rang[:SLEKT_MAKS]]
+
 
 def hent(db, m, vilkår, maks, minst=MIN_ANTALL):
     # Samme sortering som appen (`Catalog.ratingUttrykk`): årgangens betyg når minst 100 står bak det.
@@ -594,7 +624,7 @@ def betyg(b):
     return f"{b:.1f}".replace(".", ",")
 
 
-def side(g, data, dato, m, alle):
+def side(g, data, dato, m, alle, kode):
     import re
     e = html.escape
     slug = g["slug"]
@@ -625,7 +655,8 @@ def side(g, data, dato, m, alle):
             ml = next(x for x in alle if x["slug"] == g["lenker"][navn])
             mer = f'\n<p class="mer"><a href="../{ml["slug"]}/">Se hele guiden: {e(ml["kort"])} →</a></p>'
         deler.append(f'<h2>{e(navn)}</h2>\n<ol class="vinlista">\n' + "\n".join(rader) + "\n</ol>" + mer)
-    andre = " · ".join(f'<a href="../{x["slug"]}/">{e(x["kort"])}</a>' for x in alle if x["slug"] != slug)
+    andre = " · ".join(f'<a href="../{x["slug"]}/">{e(x["kort"])}</a>' for x in beslektede(g, alle, kode))
+    andre += f' · <a href="../#guider">{m["alle_guider"]}</a>'
     ld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "inLanguage": m["lang"], "url": url,
          "dateModified": dato.isoformat(), "description": g["beskr"], "publisher": {"@id": f"{DOM}/#utgiver"},
@@ -730,7 +761,7 @@ def bygg_marked(kode, kat):
         data = {s[0]: hent(db, m, *s[1:]) for s in g["seksjoner"]}
         ut = ROT / m["pre"] / g["slug"] / "index.html"
         ut.parent.mkdir(parents=True, exist_ok=True)
-        ut.write_text(side(g, data, dato, m, m["guider"]))
+        ut.write_text(side(g, data, dato, m, m["guider"], kode))
         print("skrev", ut.relative_to(ROT), {k: len(v) for k, v in data.items()})
         oversikt.append({"marked": kode, "sti": f"{m['pre']}{g['slug']}/", "kort": g["kort"], "tittel": g["tittel"]})
     return oversikt
