@@ -39,9 +39,9 @@ EN_SKJERM = [("1-utforsk", "Your store's shelf, ranked", "Home screen: red wines
 SIDER = {
 "no": dict(
   sti="", lang="nb", locale="nb_NO", app=NO_APP, play=A(NO_PLAY, None), knapp_play="Hent på Google Play", appid="6796675360", bilder="bilder/no", skjermer=NO_SKJERM, hjem="./",
-  tittel="VinGPT – vin-appen for Vinmonopolet: god vin på hylla",
+  tittel="VinGPT – vin-appen for Vinmonopolets utvalg",
   beskrivelse="Uavhengig vinapp for Vinmonopolets utvalg: se hva din butikk har på lager, rangert etter vurderinger fra vinelskere. Spør sommelieren. " + A("iPhone og Android.", "iPhone-app."),
-  og_tittel="VinGPT – vin-appen for Vinmonopolet: god vin på hylla",
+  og_tittel="VinGPT – vin-appen for Vinmonopolets utvalg",
   og_beskrivelse="Det som står på hylla i din butikk, sortert etter hva tusenvis av folk faktisk synes. Spør: «rødvin til lam under 250 kr».",
   og_bilde="/godvin/kort.jpg",
   nav=[("#funksjoner", "Funksjoner"), ("#pris", "Pris"), ("#faq", "Spørsmål")],
