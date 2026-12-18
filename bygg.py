@@ -170,7 +170,7 @@ SIDER = {
   sti="en/", lang="en", locale="en_GB", app=NO_APP, play=A(NO_PLAY, None), knapp_play="Get it on Google Play",
   land_knapper=[("Norway (Vinmonopolet)", NO_APP, NO_PLAY), ("Sweden (Systembolaget)", SE_APP, SE_PLAY)], appid="6796675360", bilder="../bilder/no", skjermer=EN_SKJERM, hjem="./",
   tittel="VinGPT – wine app for Vinmonopolet and Systembolaget",
-  beskrivelse="See which wines your Vinmonopolet or Systembolaget store has in stock, ranked by ratings from thousands of wine lovers. Ask the sommelier, get alerts on price drops. " + A("iPhone and Android.", "iPhone; Android in Sweden."),
+  beskrivelse="See which wines your Vinmonopolet or Systembolaget store has in stock, ranked by thousands of wine lovers. Ask the sommelier. " + A("iPhone and Android.", "iPhone; Android in Sweden."),
   og_tittel="VinGPT — what is the best wine your local Vinmonopolet or Systembolaget has in stock?",
   og_beskrivelse="What is on the shelf of your store, ranked by what thousands of people actually think. Ask: “red wine for lamb under 250 kr”.",
   og_bilde="/godvin/kort.jpg",
