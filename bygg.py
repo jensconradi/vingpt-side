@@ -39,9 +39,9 @@ EN_SKJERM = [("1-utforsk", "Your store's shelf, ranked", "Home screen: red wines
 SIDER = {
 "no": dict(
   sti="", lang="nb", locale="nb_NO", app=NO_APP, play=A(NO_PLAY, None), knapp_play="Hent på Google Play", appid="6796675360", bilder="bilder/no", skjermer=NO_SKJERM, hjem="./",
-  tittel="VinGPT – vinapp som rangerer vinene på Vinmonopolet",
-  beskrivelse="Se hvilke viner din Vinmonopol-butikk har på lager, rangert etter vurderinger fra vinelskere. Spør sommelieren og få varsel når en vin går ned i pris. " + A("iPhone og Android.", "iPhone-app."),
-  og_tittel="VinGPT — hva er den beste vinen din polbutikk har inne?",
+  tittel="VinGPT – vin-appen for Vinmonopolet: god vin på hylla",
+  beskrivelse="Uavhengig vinapp for Vinmonopolets utvalg: se hva din butikk har på lager, rangert etter vurderinger fra vinelskere. Spør sommelieren. " + A("iPhone og Android.", "iPhone-app."),
+  og_tittel="VinGPT – vin-appen for Vinmonopolet: god vin på hylla",
   og_beskrivelse="Det som står på hylla i din butikk, sortert etter hva tusenvis av folk faktisk synes. Spør: «rødvin til lam under 250 kr».",
   og_bilde="/godvin/kort.jpg",
   nav=[("#funksjoner", "Funksjoner"), ("#pris", "Pris"), ("#faq", "Spørsmål")],
@@ -73,7 +73,7 @@ SIDER = {
   band_h="Neste gang du står på polet", band_p="Åpne appen, velg butikken, se hva som er best på hylla.",
   faq_h="Vanlige spørsmål",
   faq=[("Finnes det en app som viser hvilke viner mitt Vinmonopol har på lager, rangert etter vurdering?", "Ja. I VinGPT velger du Vinmonopol-butikken din og ser vinene den har på hylla, rangert etter vurderinger fra tusenvis av andre vinelskere. Du kan filtrere på pris, type, land, drue og mat. Vinmonopolets egen app viser lager og lar deg bestille; VinGPT selger ingenting, men viser hva som er best av det butikken har."),
-       ("Kan jeg søke i Vinmonopolets varer i appen?", "Ja, i alle vinene: rødvin, hvitvin, rosé, musserende, sterkvin og alkoholfri vin. Søk på navn, eller filtrer på pris, land, drue og mat, og se om butikken din har vinen på lager. Øl og brennevin er ikke med."),
+       ("Kan jeg søke i Vinmonopolets varer i appen?", "Ja, i alle vinene: rødvin, hvitvin, rosé, musserende, sterkvin og alkoholfri vin. Søk på navn, eller filtrer på pris, land, drue og mat, og se om butikken din har vinen på lager. Øl og brennevin er ikke med. Les mer: <a href=\"sok-i-vinmonopolets-varer/\">slik søker du i Vinmonopolets varer og ser hva som står på hylla</a>."),
        ("Hva er VinGPT?", "VinGPT er en uavhengig vinapp for " + A("iPhone og Android", "iPhone") + ", for Norge og Sverige. Du velger din Vinmonopol-butikk og ser vinene den har på hylla, rangert etter vurderinger fra tusenvis av vindrikkere. Du kan spørre sommelieren med vanlige ord, for eksempel «rødvin til lam under 250 kr», skanne vinkartet på en restaurant og få beskjed når en vin går ned i pris eller er tilbake i hylla. Mye av appen brukes uten abonnement; abonnementet VinGPT+ gir hele listen, flasketall og sommelierens hele svar. Appen selger ikke alkohol. VinGPT fra vingpt.no er ikke det samme som den vietnamesiske chatboten ViGPT eller den franske vinassistenten med samme navn."),
        ("Hva koster VinGPT?", "Uten abonnement får du søk og filtre, de ti best vurderte vinene i din butikk, om en vin er på lager, sommelierens beste valg, det beste valget på et skannet vinkart, Overrask meg, Sammenlign, favoritter og deling, og du kan vente på én vin om gangen med «Varsle meg». <strong>VinGPT+</strong> gir hele listen for butikken din, flasketall og nærmeste butikker med vinen, sommelierens hele svar, alle treff på vinkartet med hjelp til å velge, listen «Ned i pris», hele «Nytt i butikken», beskjed når en favoritt står i hylla igjen og «Varsle meg» på opptil 20 viner. VinGPT+ koster 39 kr i måneden eller 299 kr i året, med 14 dagers prøveperiode på årsabonnementet. Du kjøper og sier opp i " + A("App Store eller Google Play", "App Store") + ". Se <a href=\"vilkar/\">vilkårene</a>."),
        ("Hvilken vin bør jeg kjøpe på Vinmonopolet?", "Det kommer an på maten, budsjettet og hva butikken din har inne. Velg butikken i VinGPT, sett en prisgrense og se de best vurderte vinene på hylla. Eller spør sommelieren, for eksempel «rødvin til lam under 300 kr». Vurderingene kommer fra tusenvis av vinelskere, og appen viser hvor mange som står bak hver karakter."),
@@ -299,7 +299,7 @@ def guider_html(kode):
         lenker = "".join(f'<li><a href="../{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in gl).replace('href="../sv/', 'href="')
         return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Bäst betyg i Systembolagets fasta sortiment, per tillfälle och prisklass.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
     lenker = "".join(f'<li><a href="{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in gl)
-    return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Best vurderte viner i Vinmonopolets basisutvalg, per anledning og prisklasse.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
+    return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Best vurderte viner i Vinmonopolets basisutvalg, per anledning og prisklasse. Vil du søke selv? Se <a href="sok-i-vinmonopolets-varer/">slik søker du i Vinmonopolets varer</a>.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
 
 
 def bygg(kode):
@@ -442,6 +442,174 @@ tel.addEventListener("mouseenter",stopp);tel.addEventListener("mouseleave",start
 """
 
 
+# --- Landingsside: søk i Vinmonopolets varer (18.12.2026) -----------------------------------------
+# Søkeord fra Search Console: «vinmonopolet søk varer», «vin app», «norsk vin app», «vinapp».
+SOK_STI = "sok-i-vinmonopolets-varer/"
+SOK_APP = "https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=sok-varer&mt=8"
+SOK_PLAY = "https://play.google.com/store/apps/details?id=no.vingpt.app&referrer=utm_source%3Dsok-varer"
+SOK_TITTEL = "Søk i Vinmonopolets varer – se hva som står på hylla"
+SOK_BESKR = "Slik søker du i Vinmonopolets vinutvalg og ser hva din butikk har på hylla: søk på navn, drue, mat og pris. VinGPT er en uavhengig vinapp."
+SOK_H1 = "Søk i Vinmonopolets varer – og se hva som står på hylla i din butikk"
+SOK_INGRESS = ("Vil du finne en bestemt vin, eller bare se hva din Vinmonopol-butikk har av rødvin under 200 kroner? "
+               "Her er hva du kan bruke, og hva en uavhengig vinapp som VinGPT legger til.")
+SOK_KILDE = ("VinGPT er en uavhengig app og ikke Vinmonopolet. Vinmonopolet har eget produktsøk på "
+             "<a href=\"https://www.vinmonopolet.no/\">vinmonopolet.no</a>, og der kjøper og bestiller du også vin. "
+             "VinGPT selger ingenting: appen viser Vinmonopolets vinutvalg med vurderinger, lager og en sommelier.")
+SOK_LEGGER_TIL = [
+    ("Søk på det du faktisk vet", "Navn, drue, distrikt (som Pauillac eller Barolo), mat eller pris. Du kan også skrive som du snakker: «rødvin til lam under 300 kr»."),
+    ("Bare det som står på hylla", "Velg butikken din, og slå på bryteren som viser kun viner som står i den butikken. Vinkortet viser om vinen er på lager og hvor gammel opplysningen er."),
+    ("Vurderinger fra vinelskere", "Hver vin har snittkarakter fra tusenvis av vanlige vinelskere, og hvor mange som står bak. Listen er sortert med de best vurderte først."),
+    ("Sommelier på vanlig norsk", "Spør «noe godt til taco under 200» og få det best vurderte valget i din butikk, med begrunnelse. Følg opp som i en samtale: «noe lettere», «ikke chardonnay»."),
+    ("Se hva som er satt ned i pris", "Egen oversikt over viner som er satt ned i pris, og beskjed når godt vurderte viner og favorittene dine går ned. Den kan begrenses til det som står i hylla i din butikk."),
+    ("Varsel når vinen er tilbake", "Trykk «Varsle meg» på en vin du ikke fant på hylla, så får du beskjed når den står der igjen. Varslene slår du på selv."),
+]
+SOK_STEG = [
+    ("Velg butikken din", "Åpne VinGPT og velg Vinmonopol-butikken du handler i, eller den nærmeste."),
+    ("Søk eller filtrer", "Skriv navnet, druen eller maten, eller filtrer på pris, vintype, land og alkohol. Avansert søk har også underområde."),
+    ("Vis bare hylla", "Slå på «kun på lager», så ser du bare vinene som står i butikken din, de best vurderte først."),
+    ("Åpne vinkortet", "Se vurdering, pris, smaksbeskrivelse og lager. Med VinGPT+ får du flasketall og nærmeste butikker som har vinen."),
+]
+SOK_EKSEMPLER = [
+    ("«Amarone»", "Søk på navn eller type: alle treff, rangert, med pris."),
+    ("«rødvin under 200 kr»", "Den best vurderte rødvinen innenfor budsjettet, i din butikk."),
+    ("«pinot noir fra Bourgogne»", "Drue og distrikt i samme søk."),
+    ("«hvitvin til laks»", "Sommelieren finner vinene som passer til maten."),
+    ("«alkoholfri bobler»", "Alkoholfrie viner kan slås på som egen bryter i Avansert søk."),
+]
+SOK_FAQ = [
+    ("Hvordan søker jeg i Vinmonopolets sortiment?",
+     "Du kan bruke produktsøket på <a href=\"https://www.vinmonopolet.no/\">vinmonopolet.no</a>, som er Vinmonopolets egen nettside. "
+     "I VinGPT, som er en uavhengig vinapp, velger du butikken din og søker på navn, drue, distrikt, mat eller pris. Du kan også filtrere på vintype, land og alkohol. Appen viser vin: rødvin, hvitvin, rosé, musserende, sterkvin og alkoholfri vin. Øl og brennevin er ikke med."),
+    ("Kan jeg se om vinen er på lager i min butikk?",
+     "Ja. Velg butikken din i VinGPT, så viser vinkortet om vinen står i hylla der. Opplysningen kan være opptil ett døgn gammel og er merket med når den sist ble sjekket. Med VinGPT+ henter appen antall flasker direkte når du trykker «Sjekk lager», og viser nærmeste butikker som har vinen."),
+    ("Er VinGPT Vinmonopolet?",
+     "Nei. VinGPT er en uavhengig app fra Siphon AS, uten tilknytning til Vinmonopolet. Appen selger ikke alkohol, og du kan ikke kjøpe vin i den. Du handler som vanlig i butikken eller på vinmonopolet.no."),
+    ("Koster appen noe?",
+     "Mye av appen er gratis: søk og filtre, de ti best vurderte vinene i din butikk, lagerstatus, sommelierens beste valg, «Overrask meg» og «Sammenlign». VinGPT+ gir hele den rangerte listen, flasketall, sommelierens hele svar og listen over viner som er satt ned i pris. VinGPT+ koster 39 kr i måneden eller 299 kr i året, med 14 dagers prøveperiode på årsabonnementet. Du kjøper og sier opp i App Store eller Google Play."),
+    ("Hvor kommer vurderingene fra?",
+     "Fra tusenvis av vanlige vinelskere som har gitt vinen en karakter, ikke fra én anmelder. Appen viser snittet og hvor mange som står bak, og viser aldri et tall den ikke har."),
+]
+SOK_ANDRE = [("vin-til-julemat", "Vin til julemat"), ("vin-til-lam", "Vin til lam"), ("vin-til-taco", "Vin til taco"),
+             ("best-vurderte-rodvin-under-200", "Rødvin under 200 kr"), ("best-vurderte-hvitvin-under-200", "Hvitvin under 200 kr")]
+
+
+def sok_side():
+    d = dict(SIDER["no"], sti=SOK_STI, app=SOK_APP, beskrivelse=SOK_BESKR, faq=SOK_FAQ)
+    url = f"{DOM}/{SOK_STI}"
+    e = html.escape
+    ld = jsonld(d)
+    ld += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (
+        {"@context": "https://schema.org", "@type": "WebPage", "@id": f"{url}#side", "url": url, "name": SOK_TITTEL, "inLanguage": "nb",
+         "description": SOK_BESKR, "isPartOf": {"@id": f"{DOM}/#nettsted"}, "publisher": {"@id": f"{DOM}/#utgiver"},
+         "about": {"@id": f"{url}#app"}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "VinGPT", "item": f"{DOM}/"},
+            {"@type": "ListItem", "position": 2, "name": "Søk i Vinmonopolets varer", "item": url}]}))
+    kort = "".join(f"<div><h3>{e(h)}</h3><p>{e(p)}</p></div>" for h, p in SOK_LEGGER_TIL)
+    steg = "".join(f"<li><strong>{e(h)}</strong>{e(p)}</li>" for h, p in SOK_STEG)
+    eks = "".join(f"<li><strong>{e(h)}</strong> – {e(p)}</li>" for h, p in SOK_EKSEMPLER)
+    faq = "".join(f"<h3>{q}</h3>\n<p>{a}</p>\n" for q, a in SOK_FAQ)
+    knapp = (f'<div class="knapper"><a class="appstore" href="{e(SOK_APP)}">{IK["appstore"]}Hent i App Store</a>'
+             f'<a class="appstore play" href="{e(SOK_PLAY)}">{PLAY_IKON}Hent på Google Play</a></div>')
+    andre = " · ".join(f'<a href="../{sl}/">{e(t)}</a>' for sl, t in SOK_ANDRE) + ' · <a href="../#guider">Alle guider →</a>'
+    return f"""<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(SOK_TITTEL)}</title>
+<meta name="description" content="{e(SOK_BESKR)}">
+<link rel="canonical" href="{url}">
+<meta name="msvalidate.01" content="C880A6B9B083777A271F7337E14B123C">
+<meta property="og:title" content="{e(SOK_H1)}">
+<meta property="og:description" content="{e(SOK_BESKR)}">
+<meta property="og:image" content="{DOM}/godvin/kort.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="VinGPT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6796675360, affiliate-data=pt=129246957&ct=sok-varer">
+<meta name="theme-color" content="#150709">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../felles.css?v=20261216">
+<style>
+.sok h1 {{ font-size:clamp(1.9rem,4vw,2.7rem); color:#fff; margin:.2em 0 .4em; line-height:1.15; }}
+.sok .ingress {{ text-align:left; margin:0 0 1em; max-width:none; }}
+.sok .kilde {{ margin:0 0 1.4em; padding:12px 16px; border-left:3px solid var(--gull); background:rgba(255,255,255,.04); border-radius:6px; }}
+.sok h2.seksjon {{ text-align:left; font-size:clamp(1.4rem,2.6vw,1.8rem); margin:2em 0 .6em; }}
+.sok section {{ margin-bottom:48px; }}
+.sok .steg {{ grid-template-columns:repeat(2,1fr); }}
+.sok .eksempler {{ list-style:none; padding:0; margin:0; }}
+.sok .eksempler li {{ padding:10px 0; border-bottom:1px solid rgba(255,255,255,.08); }}
+.sok .andre {{ color:var(--dempet); font-size:.95rem; }}
+@media (max-width:760px) {{ .sok .steg {{ grid-template-columns:1fr; }} }}
+</style>
+<script src="/besok.js" defer></script>
+{ld}</head>
+<body>
+<main class="sok">
+<div class="topp">
+<a class="merke" href="../">{IK['merke']}<span class="merkenavn">VinGPT</span></a>
+<nav><a href="../">Om appen</a></nav>
+</div>
+
+<h1>{e(SOK_H1)}</h1>
+<p class="kilde">{SOK_KILDE}</p>
+<p class="ingress">{e(SOK_INGRESS)}</p>
+{knapp}
+
+<section>
+<h2 class="seksjon">Hva VinGPT legger til</h2>
+<div class="kort">
+{kort}
+</div>
+</section>
+
+<section>
+<h2 class="seksjon">Slik søker du og ser hva som står på hylla</h2>
+<ol class="steg">
+{steg}
+</ol>
+</section>
+
+<section>
+<h2 class="seksjon">Eksempler på søk</h2>
+<ul class="eksempler">
+{eks}
+</ul>
+</section>
+
+<section>
+<h2 class="seksjon">Gratis og VinGPT+</h2>
+<p>Søk, filtre, de ti best vurderte vinene i din butikk og lagerstatus er gratis. VinGPT+ gir hele listen og dybden: 39 kr i måneden eller 299 kr i året, med 14 dagers prøveperiode på årsabonnementet. Se <a href="../vilkar/">vilkårene</a>.</p>
+</section>
+
+<section class="band">
+<p class="lofte">Neste gang du står på polet</p>
+<p>Åpne appen, velg butikken, se hva som er best på hylla.</p>
+{knapp}
+</section>
+
+<section id="faq" class="faq">
+<h2 class="seksjon">Vanlige spørsmål</h2>
+{faq}</section>
+
+<p class="andre">Flere guider: {andre}</p>
+
+<footer>
+<a href="../">VinGPT for Norge</a> · <a href="../personvern/">Personvernerklæring</a> · <a href="../vilkar/">Vilkår</a><br>
+VinGPT er uavhengig av Vinmonopolet og selger ikke alkohol.
+</footer>
+</main>
+</body>
+</html>
+"""
+
+
 def sitemap():
     import subprocess
     def endret(sti):
@@ -449,7 +617,7 @@ def sitemap():
         r = subprocess.run(["git", "-C", str(ROT), "log", "-1", "--format=%cs", "--", str(fil)], capture_output=True, text=True).stdout.strip()
         skitten = subprocess.run(["git", "-C", str(ROT), "status", "--porcelain", "--", str(fil)], capture_output=True, text=True).stdout.strip()
         return dt.date.today().isoformat() if (skitten or not r) else r   # endret/ny og ucommittet fil: i dag
-    sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None)] + [(g["sti"], None) for g in GUIDER]
+    sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None), (SOK_STI, None)] + [(g["sti"], None) for g in GUIDER]
     ut = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for sti, lang in sider:
@@ -512,6 +680,7 @@ Pages
 - Privacy policy (Swedish): {DOM}/sv/integritet/
 - Terms of use (Norwegian): {DOM}/vilkar/
 - Terms of use (Swedish): {DOM}/sv/villkor/
+- Norwegian page, how to search Vinmonopolet's wine range and see what is on the shelf in your store: {DOM}/{SOK_STI}
 {GUIDER_LLMS}
 - App Store Norway: https://apps.apple.com/no/app/id6796675360
 - App Store Sweden: https://apps.apple.com/se/app/id6821568888
@@ -548,6 +717,9 @@ if __name__ == "__main__":
         ut.parent.mkdir(exist_ok=True)
         ut.write_text(bygg(kode))
         print("skrev", ut.relative_to(ROT))
+    (ROT / SOK_STI).mkdir(exist_ok=True)
+    (ROT / SOK_STI / "index.html").write_text(sok_side())
+    print("skrev", SOK_STI + "index.html")
     (ROT / "sitemap.xml").write_text(sitemap())
     (ROT / "llms.txt").write_text(LLMS)
     (ROT / "robots.txt").write_text(ROBOTS)
