@@ -274,5 +274,208 @@
   "sti": "vin-til-vegetar/",
   "kort": "Vin til vegetarmat",
   "tittel": "Vin til vegetarmat – best vurderte på Vinmonopolet"
+ },
+ {
+  "marked": "en",
+  "sti": "en/christmas-wine-norway/",
+  "kort": "Wine for Norwegian Christmas food",
+  "tittel": "Christmas wine in Norway: ribbe, pinnekjøtt, cod, turkey",
+  "no_sti": "vin-til-julemat/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-ribbe/",
+  "kort": "Wine with ribbe",
+  "tittel": "Wine with ribbe – best rated at Vinmonopolet",
+  "no_sti": "vin-til-ribbe/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-pinnekjott/",
+  "kort": "Wine with pinnekjøtt",
+  "tittel": "Wine with pinnekjøtt – best rated at Vinmonopolet",
+  "no_sti": "vin-til-pinnekjott/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-lamb/",
+  "kort": "Wine with lamb",
+  "tittel": "Wine with lamb – best rated at Vinmonopolet",
+  "no_sti": "vin-til-lam/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-cod-and-fish/",
+  "kort": "Wine with cod and fish",
+  "tittel": "Wine with cod and fish – best rated at Vinmonopolet",
+  "no_sti": "vin-til-torsk-og-fisk/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/new-years-eve-sparkling-wine/",
+  "kort": "Sparkling wine for New Year's Eve",
+  "tittel": "New Year's Eve sparkling wine – best rated at Vinmonopolet",
+  "no_sti": "bobler-til-nyttarsaften/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/champagne/",
+  "kort": "Best champagne",
+  "tittel": "Best champagne at Vinmonopolet – top rated",
+  "no_sti": "champagne/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/cremant-cava-prosecco/",
+  "kort": "Crémant, cava or prosecco",
+  "tittel": "Crémant, cava or prosecco? Best bubbles under NOK 250",
+  "no_sti": "cremant-cava-prosecco/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/alcohol-free-wine/",
+  "kort": "Alcohol-free wine",
+  "tittel": "Best alcohol-free wine at Vinmonopolet – top rated",
+  "no_sti": "alkoholfri-vin/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/best-red-wine-under-200-nok/",
+  "kort": "Red wine under NOK 200",
+  "tittel": "Best red wine under 200 NOK at Vinmonopolet – top rated",
+  "no_sti": "best-vurderte-rodvin-under-200/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/best-white-wine-under-200-nok/",
+  "kort": "White wine under NOK 200",
+  "tittel": "Best white wine under 200 NOK at Vinmonopolet – top rated",
+  "no_sti": "best-vurderte-hvitvin-under-200/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-salmon/",
+  "kort": "Wine with salmon",
+  "tittel": "Wine with salmon – best rated at Vinmonopolet",
+  "no_sti": "vin-til-laks/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-moose-and-game/",
+  "kort": "Wine with moose and game",
+  "tittel": "Wine with moose and game – best rated at Vinmonopolet",
+  "no_sti": "vin-til-elg-og-vilt/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-steak-and-beef/",
+  "kort": "Wine with steak and beef",
+  "tittel": "Wine with steak and beef – best rated at Vinmonopolet",
+  "no_sti": "vin-til-biff-og-storfe/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-shellfish-and-shrimp/",
+  "kort": "Wine with shellfish and shrimp",
+  "tittel": "Wine with shellfish and shrimp – best rated at Vinmonopolet",
+  "no_sti": "vin-til-skalldyr-og-reker/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-chicken-and-turkey/",
+  "kort": "Wine with chicken and turkey",
+  "tittel": "Wine with chicken and turkey – best rated at Vinmonopolet",
+  "no_sti": "vin-til-kylling-og-kalkun/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-tacos/",
+  "kort": "Wine with tacos",
+  "tittel": "Wine with tacos – best rated at Vinmonopolet",
+  "no_sti": "vin-til-taco/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-pizza/",
+  "kort": "Wine with pizza",
+  "tittel": "Wine with pizza – best rated at Vinmonopolet",
+  "no_sti": "vin-til-pizza/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-sushi/",
+  "kort": "Wine with sushi",
+  "tittel": "Wine with sushi – best rated at Vinmonopolet",
+  "no_sti": "vin-til-sushi/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-burger/",
+  "kort": "Wine with burgers",
+  "tittel": "Wine with burgers – best rated at Vinmonopolet",
+  "no_sti": "vin-til-burger/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-spicy-food/",
+  "kort": "Wine with Thai and Indian food",
+  "tittel": "Wine with spicy food – best rated at Vinmonopolet",
+  "no_sti": "vin-til-krydret-mat/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-tapas/",
+  "kort": "Wine with tapas",
+  "tittel": "Wine with tapas – best rated at Vinmonopolet",
+  "no_sti": "vin-til-tapas/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-pasta/",
+  "kort": "Wine with pasta",
+  "tittel": "Wine with pasta – best rated at Vinmonopolet",
+  "no_sti": "vin-til-pasta/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-cheese/",
+  "kort": "Wine with cheese and cured meats",
+  "tittel": "Wine with cheese and cured meats at Vinmonopolet",
+  "no_sti": "vin-til-ost/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-farikal/",
+  "kort": "Wine with fårikål",
+  "tittel": "Wine with fårikål – best rated at Vinmonopolet",
+  "no_sti": "vin-til-farikal/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-grilled-food/",
+  "kort": "Wine with grilled food",
+  "tittel": "Wine with grilled food – best rated at Vinmonopolet",
+  "no_sti": "vin-til-grillmat/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-pork/",
+  "kort": "Wine with pork",
+  "tittel": "Wine with pork – best rated at Vinmonopolet",
+  "no_sti": "vin-til-svinekjott/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-lutefisk/",
+  "kort": "Wine with lutefisk",
+  "tittel": "Wine with lutefisk – best rated at Vinmonopolet",
+  "no_sti": "vin-til-lutefisk/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/wine-with-vegetarian-food/",
+  "kort": "Wine with vegetarian food",
+  "tittel": "Wine with vegetarian food – best rated at Vinmonopolet",
+  "no_sti": "vin-til-vegetar/"
  }
 ]

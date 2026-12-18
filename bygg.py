@@ -305,13 +305,16 @@ def jsonld(d):
 
 
 def guider_html(kode):
-    marked = {"sv": "sv", "no": "no"}.get(kode)
+    marked = {"sv": "sv", "no": "no", "en": "en"}.get(kode)
     gl = [g for g in GUIDER if g.get("marked", "sv") == marked]
     if not gl:
         return ""
     if kode == "sv":
         lenker = "".join(f'<li><a href="../{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in gl).replace('href="../sv/', 'href="')
         return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Bäst betyg i Systembolagets fasta sortiment, per tillfälle och prisklass.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
+    if kode == "en":    # forsiden ligger i en/, guidene i en/<slug>/
+        lenker = "".join(f'<li><a href="{g["sti"][3:]}">{html.escape(g["tittel"])}</a></li>' for g in gl)
+        return f'<section id="guider">\n<h2 class="seksjon">Guides</h2>\n<p class="ingress">The top-rated wines in Vinmonopolet\'s core range (the Norwegian state-owned wine shop), by dish and occasion. The same guides exist in Norwegian.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
     lenker = "".join(f'<li><a href="{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in gl)
     return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Best vurderte viner i Vinmonopolets basisutvalg, per anledning og prisklasse. Vil du søke selv? Se <a href="sok-i-vinmonopolets-varer/">slik søker du i Vinmonopolets varer</a>.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
 
@@ -639,6 +642,8 @@ def sitemap():
         skitten = subprocess.run(["git", "-C", str(ROT), "status", "--porcelain", "--", str(fil)], capture_output=True, text=True).stdout.strip()
         return dt.date.today().isoformat() if (skitten or not r) else r   # endret/ny og ucommittet fil: i dag
     sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None), (SOK_STI, None)] + [(g["sti"], None) for g in GUIDER]
+    par = {g["no_sti"]: g["sti"] for g in GUIDER if g.get("no_sti")}                  # norsk guide -> engelsk tvilling (hreflang)
+    par.update({g["sti"]: g["no_sti"] for g in GUIDER if g.get("no_sti")})            # og motsatt
     ut = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for sti, lang in sider:
@@ -647,6 +652,10 @@ def sitemap():
             for k in SIDER:
                 ut.append(f'<xhtml:link rel="alternate" hreflang="{SIDER[k]["lang"]}" href="{DOM}/{SIDER[k]["sti"]}"/>')
             ut.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{DOM}/en/"/>')
+        if sti in par:
+            no_sti, en_sti = (sti, par[sti]) if par[sti].startswith("en/") else (par[sti], sti)
+            for h, u in (("nb", no_sti), ("en", en_sti), ("x-default", no_sti)):
+                ut.append(f'<xhtml:link rel="alternate" hreflang="{h}" href="{DOM}/{u}"/>')
         ut.append("</url>")
     ut.append("</urlset>")
     return "\n".join(ut) + "\n"
@@ -656,7 +665,8 @@ L_PLATT = A("iPhone and Android", "iPhone in both countries, and Android in Swed
 L_NO = A("iPhone and Android", "iPhone; the Android app is awaiting Google Play approval")
 L_PLATTFORM = A("Platform: iPhone (iOS 17 or later) and Android (Android 8 or later), from the App Store and Google Play.",
                 "Platform: iPhone (iOS 17 or later) in both countries. Android (Android 8 or later): the Swedish app is on Google Play; the Norwegian Android app is awaiting Google Play approval.")
-GUIDER_LLMS = "".join(f"- {'Norwegian' if g.get('marked') == 'no' else 'Swedish'} guide, {g['tittel']}: {DOM}/{g['sti']}\n" for g in sorted(GUIDER, key=lambda g: g.get("marked") == "no")).rstrip("\n")
+_GLABEL = {"sv": "Swedish guide", "no": "Norwegian guide", "en": "English guide (Vinmonopolet, Norway)"}
+GUIDER_LLMS = "".join(f"- {_GLABEL[g.get('marked', 'sv')]}, {g['tittel']}: {DOM}/{g['sti']}\n" for g in sorted(GUIDER, key=lambda g: ("sv", "no", "en").index(g.get("marked", "sv")))).rstrip("\n")
 L_PLAY_NO = A("- Google Play Norway: https://play.google.com/store/apps/details?id=no.vingpt.app\n", "")
 LLMS = f"""# VinGPT
 

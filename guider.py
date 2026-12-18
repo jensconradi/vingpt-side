@@ -70,6 +70,29 @@ MARKED = {
     ogtekst="Vurderinger fra tusenvis av vinelskere", ogsub="Best vurdert i Vinmonopolets basisutvalg",
     bunn_tekst="VinGPT er uavhengig av Vinmonopolet og selger ikke alkohol. Vurderingene kommer fra tusenvis av vanlige vinelskere, ikke fra en enkelt anmelder.",
     mer="", guider=None),
+  # Engelsk (18.12.2026): samme norske katalog, samme utvalgsregler og samme viner som de norske sidene; bare tekstene er engelske
+  # (guider_en.py). Priser i NOK, vinene lenker til polet.no, appknappene til den norske appen.
+  "en": dict(
+    kat="/Applications/vingpt/VinGPT/Resources/catalog.sqlite", pre="en/", lang="en", locale="en_GB", css="../../felles.css?v=20261218",
+    grunn="buyable=1 AND selection='Basisutvalget' AND vivino_rating IS NOT NULL AND vivino_count >= ? AND volume_cl = 75",
+    app="https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=guide-en-{slug}&mt=8", appid="6796675360",
+    play="https://play.google.com/store/apps/details?id=no.vingpt.app&referrer=utm_source%3Dguide-en-{slug}",
+    og="/godvin/kort.jpg", appnode="/#app", rot="/en/", personvern=("personvern", "Privacy policy (Norwegian)"), pvhref="../../personvern/",
+    måneder=["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    dato="{d} {m} {y}", vurd="ratings", krone="en", urlpre="https://www.vinmonopolet.no", polet=True, ktall="en",
+    kilde="All wines on this page are from Vinmonopolet's core range (basisutvalget): the wines the state-owned wine shop stocks all year, which you can buy in store or order in to your store. Vinmonopolet, often just called «polet», is the only place in Norway where you can buy wine to take home.",
+    om="About the app", se_hele="See the full guide", krav="Last updated {dato}. At least {min} ratings per wine. All wines in 75 cl.",
+    tilapp="See what is on the shelf in your store in VinGPT →",
+    boks_h="Check what's on the shelf in your store",
+    boks_p="The lists cover Vinmonopolet's whole core range. In the VinGPT app you pick your own Vinmonopolet store and see the wines on the shelf there, ranked the same way. You can also ask the sommelier, for example «red wine for lamb under NOK 300». The app's interface is in Norwegian.",
+    appknapp="Get it on the App Store", playknapp="Get it on Google Play", faq_h="Frequently asked questions", fler="More guides", alle_guider="All guides →",
+    bunn_rot="VinGPT for Norway", best="Top rated", skjerm="/bilder/guide/no-hylla.webp",
+    skjerm_alt="Screenshot from VinGPT: red wines on the shelf of a Vinmonopolet store, ranked by rating",
+    typer=dict(rødvin=("r", "Red wine"), hvitvin=("h", "White wine"), rosévin=("o", "Rosé wine"), musserende_vin=("b", "Sparkling wine"),
+               perlende_vin=("b", "Semi-sparkling wine"), alkoholfritt=("a", "Alcohol-free"), sterkvin=("x", "Fortified wine"), aromatisert_vin=("x", "Aromatised wine")),
+    ogtekst="Ratings from thousands of wine lovers", ogsub="Top rated in Vinmonopolet's core range",
+    bunn_tekst="VinGPT is an independent app and is not affiliated with Vinmonopolet. It does not sell alcohol. The ratings come from thousands of ordinary wine lovers, not from a single critic.",
+    mer="", guider=None),
 }
 
 _CREMANT_SV = "(name LIKE '%rémant%' OR name LIKE '%remant%' OR sub_district LIKE '%rémant%')"
@@ -680,6 +703,34 @@ for _liste, _etter, _slug in ((GUIDER_NO, "cremant-cava-prosecco", "alkoholfri-v
 MARKED["sv"]["guider"] = GUIDER_SV
 MARKED["no"]["guider"] = GUIDER_NO
 
+
+def _bygg_en(guider_no):
+    """Engelske guider av de norske: samme SQL og utvalg, engelske tekster fra guider_en.EN (nøkkel = norsk slug)."""
+    import copy, re
+    from guider_en import EN
+    glink = re.compile(r"\[\[([^|\]]+)\|")
+    ut = []
+    for g in guider_no:
+        e = EN[g["slug"]]
+        assert len(e["sek"]) == len(g["seksjoner"]) and len(e["faq"]) == len(g["faq"]), g["slug"]
+        n = copy.deepcopy(g)
+        n.update(slug=e["slug"], kort=e["kort"], tittel=e["tittel"], beskr=e["beskr"], h1=e["h1"], ingress=e["ingress"],
+                 seksjoner=[(h, *s[1:]) for h, s in zip(e["sek"], g["seksjoner"])],
+                 faq=[(q, glink.sub(lambda mm: "[[" + EN[mm.group(1)]["slug"] + "|", a)) for q, a in e["faq"]], no_slug=g["slug"])
+        if "krav" in e:
+            n["krav"] = e["krav"]
+        if g.get("lenker"):     # {norsk overskrift: norsk slug} → {engelsk overskrift: engelsk slug}
+            ov = dict(zip((s[0] for s in g["seksjoner"]), e["sek"]))
+            n["lenker"] = {ov[k]: EN[v]["slug"] for k, v in g["lenker"].items()}
+        ut.append(n)
+    return ut
+
+
+GUIDER_EN = _bygg_en(GUIDER_NO)
+MARKED["en"]["guider"] = GUIDER_EN
+# Norsk slug ↔ engelsk slug (hreflang)
+TVILLING = {"no": {g["no_slug"]: g["slug"] for g in GUIDER_EN}, "en": {g["slug"]: g["no_slug"] for g in GUIDER_EN}}
+
 # Grupper per guide (18.12.2026), brukt til «Flere guider»: hver side viser SLEKT_MAKS beslektede guider
 # i stedet for alle. Regel: flest felles grupper først, så rekkefølgen i listen over; resten fylles
 # opp i listerekkefølge. Deterministisk. Ny guide uten oppføring her får ingen gruppe (havner sist).
@@ -701,6 +752,9 @@ GRUPPER = {
          "vin-till-tacos": ["hverdag"], "vin-till-ost": ["fest"],
          "basta-roda-vinet-under-150": ["pris", "hverdag"], "basta-vita-vinet-under-150": ["pris", "hverdag"]},
 }
+
+
+GRUPPER["en"] = {g["slug"]: GRUPPER["no"][g["no_slug"]] for g in GUIDER_EN}
 
 
 def beslektede(g, alle, kode):
@@ -792,7 +846,7 @@ def lag_og(g, data, m, kode):
             d.ellipse((x0, cy - 22, x0 + 44, cy + 22), fill=gull)
             d.text((x0 + 22, cy), str(i), font=_skrift(ImageFont, True, 26), fill=(26, 9, 14), anchor="mm")
             kf = _skrift(ImageFont, True, 36)
-            pris_t, sc_t = kr(pris, m), betyg(b)
+            pris_t, sc_t = kr(pris, m), betyg(b, m)
             høyre = B - x0
             d.text((høyre, cy), pris_t, font=kf, fill=cream, anchor="rm")
             d.text((høyre - pw - 36, cy), sc_t, font=kf, fill=gull, anchor="rm")
@@ -811,6 +865,16 @@ def lag_og(g, data, m, kode):
     except Exception as ex:   # aldri la bildet felle bygget
         print(f"ADVARSEL: delebilde for {g['slug']} ikke laget ({type(ex).__name__}: {ex}); beholder {'det gamle' if ut.exists() else 'standardbildet'}")
         return "/" + rel if ut.exists() else None
+
+
+LAND_EN = {"Frankrike": "France", "Italia": "Italy", "Spania": "Spain", "Tyskland": "Germany", "Østerrike": "Austria",
+           "Hellas": "Greece", "Sør-Afrika": "South Africa", "Ungarn": "Hungary", "Sveits": "Switzerland", "Libanon": "Lebanon",
+           "Kroatia": "Croatia", "Storbritannia": "United Kingdom", "Nederland": "Netherlands", "Tsjekkia": "Czechia", "Marokko": "Morocco",
+           "Kina": "China", "Belgia": "Belgium", "Brasil": "Brazil", "Tyrkia": "Turkey"}
+DISTRIKT_EN = {"Toscana": "Tuscany", "Piemonte": "Piedmont", "Sicilia": "Sicily", "Sardegna": "Sardinia", "Lombardia": "Lombardy",
+               "Puglia": "Apulia", "Burgund": "Burgundy", "Rhonedalen": "Rhône Valley", "Elsass": "Alsace", "Loiredalen": "Loire Valley",
+               "Katalonia": "Catalonia", "Wien": "Vienna", "Sør-Australia": "South Australia", "Vest-Australia": "Western Australia",
+               "Ny Sør-Wales": "New South Wales", "Sørvest": "South West", "Makedonia": "Macedonia"}
 
 
 def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None):
@@ -847,13 +911,15 @@ def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None):
 
 
 def kr(p, m):
+    if m["krone"] == "en":      # «NOK 189.90»
+        return f"NOK {p:.2f}"
     if m["krone"] == "no":      # «kr 189,90» som hos polet
         return f"kr {p:.2f}".replace(".", ",")
     return f"{p:.0f} kr" if p == int(p) else f"{p:.2f} kr".replace(".", ",")
 
 
-def betyg(b):
-    return f"{b:.1f}".replace(".", ",")
+def betyg(b, m=None):
+    return f"{b:.1f}" if m and m.get("ktall") == "en" else f"{b:.1f}".replace(".", ",")
 
 
 def side(g, data, dato, m, alle, kode, og=None):
@@ -868,8 +934,9 @@ def side(g, data, dato, m, alle, kode, og=None):
         return f"{v[0][0]} ({kr(v[0][2], m)})" if v else "–"
     faq = [(q, re.sub(r"\{topp:([^}]*)\}", lambda mm: topp(mm.group(1)), a)) for q, a in g["faq"]]
     lenke_re = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")      # [[slug|tekst]] i FAQ: lenke på siden, ren tekst i JSON-LD
+    en = m.get("ktall") == "en"
     def volum(v):
-        return f"{v:g}".replace(".", ",") + " cl"
+        return f"{v:g}" + " cl" if en else f"{v:g}".replace(".", ",") + " cl"
     deler, liste = [], []
     for navn, *_ in g["seksjoner"]:
         viner = data.get(navn) or []
@@ -877,9 +944,9 @@ def side(g, data, dato, m, alle, kode, og=None):
             continue
         rader = []
         for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat, vol) in enumerate(viner, 1):
-            opphav = ", ".join(x for x in (land, distr) if x)
-            årtekst = f" {år}" if år and not (m["lang"] == "nb" and str(år) in n) else ""   # polet har årgangen i navnet
-            antall = f"{ant:,}".replace(",", " ")
+            opphav = ", ".join(x for x in ((LAND_EN.get(land, land), DISTRIKT_EN.get(distr, distr)) if en else (land, distr)) if x)
+            årtekst = f" {år}" if år and not ((m["lang"] == "nb" or m.get("polet")) and str(år) in n) else ""   # polet har årgangen i navnet
+            antall = f"{ant:,}" if en else f"{ant:,}".replace(",", " ")
             under = " · ".join(x for x in (opphav, volum(vol) if g.get("alkoholfri") else "", f"{antall} {m['vurd']}") if x)
             lenke = m["urlpre"] + lenke if lenke and lenke.startswith("/") else lenke
             tk, tnavn = m["typer"].get(kat, ("x", ""))
@@ -889,13 +956,13 @@ def side(g, data, dato, m, alle, kode, og=None):
             forst = f'<span class="best">{e(m["best"])}</span>' if i == 1 else ""
             rader.append(f'<li{liklasse}><span class="nr">{i}</span><div>{forst}{prikk}<a href="{e(lenke)}" rel="nofollow">{e(n)}</a>{e(årtekst)}'
                          f'<small>{e(under)}</small></div>'
-                         f'<span class="tall"><span class="sc"><span class="stolpe" aria-hidden="true"><i style="width:{bredde}%"></i></span><b>{betyg(b)}</b></span>'
+                         f'<span class="tall"><span class="sc"><span class="stolpe" aria-hidden="true"><i style="width:{bredde}%"></i></span><b>{betyg(b, m)}</b></span>'
                          f'<span class="pris">{kr(pris, m)}</span></span></li>')
             liste.append({"@type": "ListItem", "position": len(liste) + 1, "name": n + årtekst, "url": lenke})
         mer = ""
         if g.get("lenker", {}).get(navn):
             ml = next(x for x in alle if x["slug"] == g["lenker"][navn])
-            mer = f'\n<p class="mer"><a href="../{ml["slug"]}/">Se hele guiden: {e(ml["kort"])} →</a></p>'
+            mer = f'\n<p class="mer"><a href="../{ml["slug"]}/">{m.get("se_hele", "Se hele guiden")}: {e(ml["kort"])} →</a></p>'
         deler.append(f'<h2>{e(navn)}</h2>\n<ol class="vinlista">\n' + "\n".join(rader) + "\n</ol>" + mer)
     andre = " · ".join(f'<a href="../{x["slug"]}/">{e(x["kort"])}</a>' for x in beslektede(g, alle, kode))
     andre += f' · <a href="../#guider">{m["alle_guider"]}</a>'
@@ -917,6 +984,15 @@ def side(g, data, dato, m, alle, kode, og=None):
     datotekst = m["dato"].format(d=dato.day, m=m["måneder"][dato.month - 1], y=dato.year)
     krav = g.get("krav", m["krav"]).format(dato=datotekst, min=g.get("minst", MIN_ANTALL))
     pv, pvtekst = m["personvern"]
+    pvhref = m.get("pvhref", f"../{pv}/")
+    # hreflang: norsk guide ↔ engelsk tvilling (nb, en, x-default = norsk). Svenske guider har ingen tvilling.
+    tv = TVILLING.get(kode, {}).get(slug)
+    if tv:
+        no_u, en_u = (f"{DOM}/{slug}/", f"{DOM}/en/{tv}/") if kode == "no" else (f"{DOM}/{tv}/", f"{DOM}/en/{slug}/")
+        hreflang = (f'<link rel="alternate" hreflang="nb" href="{no_u}">\n<link rel="alternate" hreflang="en" href="{en_u}">\n'
+                    f'<link rel="alternate" hreflang="x-default" href="{no_u}">\n')
+    else:
+        hreflang = ""
     mercss = ".guide .mer { margin:-1.2em 0 2em; }\n" if g.get("lenker") else ""
     return f"""<!doctype html>
 <html lang="{m['lang']}">
@@ -926,7 +1002,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 <title>{e(g['tittel'])}</title>
 <meta name="description" content="{e(g['beskr'])}">
 <link rel="canonical" href="{url}">
-<meta property="og:title" content="{e(g['tittel'])}">
+{hreflang}<meta property="og:title" content="{e(g['tittel'])}">
 <meta property="og:description" content="{e(g['beskr'])}">
 <meta property="og:image" content="{DOM}{og}">
 <meta property="og:image:width" content="1200">
@@ -938,7 +1014,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{m['locale']}">
 <meta property="og:site_name" content="VinGPT">
-<meta name="apple-itunes-app" content="app-id={m['appid']}, affiliate-data=pt=129246957&ct=guide-{slug}">
+<meta name="apple-itunes-app" content="app-id={m['appid']}, affiliate-data=pt=129246957&ct=guide-{"en-" if en else ""}{slug}">
 <meta name="theme-color" content="#150709">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1015,7 +1091,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 <p class="andre">{m['fler']}: {andre}</p>
 
 <footer>
-<a href="../">{m['bunn_rot']}</a> · <a href="../{pv}/">{pvtekst}</a><br>
+<a href="../">{m['bunn_rot']}</a> · <a href="{pvhref}">{pvtekst}</a><br>
 {m['bunn_tekst']}
 </footer>
 </main>
@@ -1037,7 +1113,10 @@ def bygg_marked(kode, kat):
         og = lag_og(g, data, m, kode)
         ut.write_text(side(g, data, dato, m, m["guider"], kode, og))
         print("skrev", ut.relative_to(ROT), {k: len(v) for k, v in data.items()})
-        oversikt.append({"marked": kode, "sti": f"{m['pre']}{g['slug']}/", "kort": g["kort"], "tittel": g["tittel"]})
+        oppf = {"marked": kode, "sti": f"{m['pre']}{g['slug']}/", "kort": g["kort"], "tittel": g["tittel"]}
+        if g.get("no_slug"):
+            oppf["no_sti"] = f"{g['no_slug']}/"
+        oversikt.append(oppf)
     return oversikt
 
 
