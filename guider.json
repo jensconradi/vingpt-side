@@ -36,6 +36,60 @@
   "tittel": "Bästa vita vinet under 150 kr på Systembolaget"
  },
  {
+  "marked": "sv",
+  "sti": "sv/vin-till-kraftskiva/",
+  "kort": "Vin till kräftskiva",
+  "tittel": "Vin till kräftskiva – bäst betyg på Systembolaget"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/vin-till-midsommar/",
+  "kort": "Vin till midsommar",
+  "tittel": "Vin till midsommar – bäst betyg på Systembolaget"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/vin-till-pasta/",
+  "kort": "Vin till pasta",
+  "tittel": "Vin till pasta – bäst betyg på Systembolaget"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/vin-till-ost/",
+  "kort": "Vin till ost",
+  "tittel": "Vin till ost – bäst betyg på Systembolaget"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/vin-till-grillat/",
+  "kort": "Vin till grillat",
+  "tittel": "Vin till grillat – bäst betyg på Systembolaget"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/vin-till-kyckling/",
+  "kort": "Vin till kyckling",
+  "tittel": "Vin till kyckling – bäst betyg på Systembolaget"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/vin-till-skaldjur/",
+  "kort": "Vin till fisk och skaldjur",
+  "tittel": "Vin till skaldjur och fisk – bäst betyg på Systembolaget"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/vin-till-tacos/",
+  "kort": "Vin till tacos",
+  "tittel": "Vin till tacos – bäst betyg på Systembolaget"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/vin-till-lamm/",
+  "kort": "Vin till lamm och påsklamm",
+  "tittel": "Vin till lamm och påsklamm – bäst betyg på Systembolaget"
+ },
+ {
   "marked": "no",
   "sti": "vin-til-julemat/",
   "kort": "Vin til julemat",
@@ -148,5 +202,47 @@
   "sti": "vin-til-tapas/",
   "kort": "Vin til tapas",
   "tittel": "Vin til tapas – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-pasta/",
+  "kort": "Vin til pasta",
+  "tittel": "Vin til pasta – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-ost/",
+  "kort": "Vin til ost og spekemat",
+  "tittel": "Vin til ost og spekemat – best vurderte på Vinmonopolet"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-farikal/",
+  "kort": "Vin til fårikål",
+  "tittel": "Vin til fårikål – best vurderte på Vinmonopolet"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-grillmat/",
+  "kort": "Vin til grillmat",
+  "tittel": "Vin til grillmat – best vurderte på Vinmonopolet"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-svinekjott/",
+  "kort": "Vin til svinekjøtt",
+  "tittel": "Vin til svinekjøtt – best vurderte på Vinmonopolet"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-lutefisk/",
+  "kort": "Vin til lutefisk",
+  "tittel": "Vin til lutefisk – best vurderte på Vinmonopolet"
+ },
+ {
+  "marked": "no",
+  "sti": "vin-til-vegetar/",
+  "kort": "Vin til vegetarmat",
+  "tittel": "Vin til vegetarmat – best vurderte på Vinmonopolet"
  }
 ]

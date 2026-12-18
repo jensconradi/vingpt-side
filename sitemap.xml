@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://vingpt.no/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/</loc><lastmod>2026-12-18</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/"/>
 <xhtml:link rel="alternate" hreflang="sv" href="https://vingpt.no/sv/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/en/"/>
 </url>
-<url><loc>https://vingpt.no/sv/</loc><lastmod>2026-12-16</lastmod>
+<url><loc>https://vingpt.no/sv/</loc><lastmod>2026-12-18</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/"/>
 <xhtml:link rel="alternate" hreflang="sv" href="https://vingpt.no/sv/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/"/>
@@ -18,7 +18,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/en/"/>
 </url>
-<url><loc>https://vingpt.no/personvern/</loc><lastmod>2026-12-16</lastmod>
+<url><loc>https://vingpt.no/personvern/</loc><lastmod>2026-12-18</lastmod>
 </url>
 <url><loc>https://vingpt.no/sv/integritet/</loc><lastmod>2026-12-16</lastmod>
 </url>
@@ -26,54 +26,86 @@
 </url>
 <url><loc>https://vingpt.no/sv/villkor/</loc><lastmod>2026-12-16</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/nyar/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/nyar/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/julbord/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/julbord/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/vin-till-lax/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-lax/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/vin-till-alg/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-alg/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/basta-roda-vinet-under-150/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/basta-roda-vinet-under-150/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/basta-vita-vinet-under-150/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/basta-vita-vinet-under-150/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-julemat/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-kraftskiva/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-ribbe/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-midsommar/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-pinnekjott/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-pasta/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-lam/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-ost/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-torsk-og-fisk/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-grillat/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/bobler-til-nyttarsaften/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-kyckling/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/best-vurderte-rodvin-under-200/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-skaldjur/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/best-vurderte-hvitvin-under-200/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-tacos/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-laks/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/sv/vin-till-lamm/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-elg-og-vilt/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/vin-til-julemat/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-biff-og-storfe/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/vin-til-ribbe/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-skalldyr-og-reker/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/vin-til-pinnekjott/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-kylling-og-kalkun/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/vin-til-lam/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-taco/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/vin-til-torsk-og-fisk/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-pizza/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/bobler-til-nyttarsaften/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-sushi/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/best-vurderte-rodvin-under-200/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-burger/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/best-vurderte-hvitvin-under-200/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-krydret-mat/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/vin-til-laks/</loc><lastmod>2026-12-18</lastmod>
 </url>
-<url><loc>https://vingpt.no/vin-til-tapas/</loc><lastmod>2026-12-17</lastmod>
+<url><loc>https://vingpt.no/vin-til-elg-og-vilt/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-biff-og-storfe/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-skalldyr-og-reker/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-kylling-og-kalkun/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-taco/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-pizza/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-sushi/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-burger/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-krydret-mat/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-tapas/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-pasta/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-ost/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-farikal/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-grillmat/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-svinekjott/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-lutefisk/</loc><lastmod>2026-12-18</lastmod>
+</url>
+<url><loc>https://vingpt.no/vin-til-vegetar/</loc><lastmod>2026-12-18</lastmod>
 </url>
 </urlset>
