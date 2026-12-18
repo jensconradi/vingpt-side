@@ -1,7 +1,9 @@
 /* Besøkstelling for vingpt.no (22.11.2026). Én anonym teller per sidevisning til VinGPTs egen
    server: hvilken side, hvor besøket kom fra (søkemotor, KI-assistent, App Store …), mobil eller pc.
    Ingen informasjonskapsler, ingen id, ingen IP lagres. «Do Not Track» respekteres.
-   Se personvern/ og sv/integritet/. Mottaker: cache/worker.js, seksjonen BESØK. */
+   Se personvern/ og sv/integritet/.
+   18.12.2026: teller også trykk på App Store-/Google Play-knappene ({s: side, t: appstore|play}) — kun
+   hvilken side og hvilken butikk, ingenting annet. Mottaker: cache/worker.js, seksjonen BESØK. */
 (function () {
   try {
     if (location.hostname !== "vingpt.no" || navigator.doNotTrack === "1" || !navigator.sendBeacon) return;
@@ -26,6 +28,16 @@
       else k = "annen";
     }
     var e = window.matchMedia && matchMedia("(pointer: coarse)").matches ? "mobil" : "pc";
-    navigator.sendBeacon("https://vingpt-cache.jensconradi.workers.dev/web", JSON.stringify({ s: s, k: k, e: e }));
+    var mål = "https://vingpt-cache.jensconradi.workers.dev/web";
+    navigator.sendBeacon(mål, JSON.stringify({ s: s, k: k, e: e }));
+    document.addEventListener("click", function (ev) {
+      try {
+        var a = ev.target && ev.target.closest && ev.target.closest("a[href]");
+        if (!a) return;
+        var u = new URL(a.href, location.href);
+        var t = u.hostname === "apps.apple.com" ? "appstore" : u.hostname === "play.google.com" ? "play" : "";
+        if (t) navigator.sendBeacon(mål, JSON.stringify({ s: s, t: t }));
+      } catch (e) {}
+    }, true);
   } catch (e) {}
 })();
