@@ -103,7 +103,7 @@ SIDER = {
 "sv": dict(
   sti="sv/", lang="sv", locale="sv_SE", app=SE_APP, play=SE_PLAY, knapp_play="Hämta på Google Play", appid="6821568888", bilder="../bilder/sv", skjermer=SV_SKJERM, hjem="./",
   tittel="VinGPT – vinappen som rankar vinerna på Systembolaget",
-  beskrivelse="Se vilka viner din Systembolagsbutik har i lager, rankade efter betyg från tusentals vinälskare. Fråga sommeliern och få besked när ett vin sänks i pris. iPhone och Android.",
+  beskrivelse="Se vilka viner din Systembolagsbutik har i lager, rankade efter betyg från tusentals vinälskare. Fråga sommeliern om vin till maten. iPhone och Android.",
   og_tittel="VinGPT — vilket är det bästa vinet i lager på ditt Systembolag?",
   og_beskrivelse="Det som finns i lager i din butik, sorterat efter vad tusentals människor faktiskt tycker. Fråga: ”rött vin till lamm under 150 kr”.",
   og_bilde="/bilder/sv/kort.jpg",
