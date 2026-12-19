@@ -64,6 +64,7 @@ h2.seksjon { font-size:clamp(1.6rem,3vw,2.1rem); color:#fff; text-align:center; 
 .ingress { text-align:center; color:var(--dempet); margin:0 auto 2em; max-width:40em; }
 section { margin-bottom:80px; }
 .kort { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.kort > div:nth-child(10):last-child { grid-column:1 / -1; }  /* tiende kort (grensebutikkene, 1.5.0) over hele bredden */
 .kort > div { background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02)); border:1px solid var(--kant); border-radius:20px; padding:22px 22px 20px; }
 .kort svg { width:30px; height:30px; color:var(--gull); margin-bottom:12px; }
 .kort h3 { color:#fff; font-size:1.1rem; margin:0 0 .35em; font-weight:600; }

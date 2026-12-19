@@ -58,7 +58,8 @@ SIDER = {
         ("Favoritter uten konto", A("Merk viner du vil huske. De følger med til neste telefon via din iCloud eller Google-sikkerhetskopi, uten innlogging.", "Merk viner du vil huske. De følger din egen iCloud til neste telefon, uten innlogging.")),
         ("Varsle meg og Nytt i butikken", "Trykk «Varsle meg» på en vin, så får du beskjed når den står i hylla i butikken din. «Nytt i butikken» viser hva som har kommet de siste to ukene. Varslene slår du på selv."),
         ("Ned i pris", "Viner som er satt ned i pris, og beskjed når godt vurderte viner og favorittene dine går ned. Listen kan begrenses til det som står i hylla i din butikk."),
-        ("Overrask meg og Sammenlign", "Ett trykk gir en høyt vurdert vin fra hylla innenfor budsjettet. Hold inne to eller tre viner og se vurdering, pris, lager og smaksprofil side om side.")],
+        ("Overrask meg og Sammenlign", "Ett trykk gir en høyt vurdert vin fra hylla innenfor budsjettet. Hold inne to eller tre viner og se vurdering, pris, lager og smaksprofil side om side."),
+        ("Systembolaget ved grensen", "Skal du handle i Sverige? Velg en av Systembolagets 14 butikker ved grensen, fra Strömstad til Hemavan, og se de best vurderte vinene der, med svenske priser. Med VinGPT+, på iPhone.")],
   pris_h="Gratis og VinGPT+", pris_i="Mye av appen er gratis. VinGPT+ gir hele listen og dybden. Har du brukt VinGPT på iPhone før versjon 1.4.0, beholder du alt uten abonnement.",
   gratis_h="Uten abonnement",
   gratis=["Søk og filtre, og Avansert søk", "De ti best vurderte vinene i din butikk", "På lager eller ikke, med alderen på opplysningen", "Sommelierens beste valg og det beste valget på et skannet vinkart", "Overrask meg og Sammenlign", "«Varsle meg» på én vin om gangen og varsel ved prisfall", "Favoritter og deling"],
@@ -189,7 +190,8 @@ SIDER = {
         ("Favourites without an account", "Mark wines you want to remember. They follow you to your next phone through your iCloud or Google backup, no sign-in."),
         ("Tell me and New in your store", "Tap “Tell me” on a wine and you get a message when it is on the shelf in your store. “New in your store” shows what has arrived in the last two weeks. You switch alerts on yourself."),
         ("Price drops", "Wines whose price has come down, and an alert when well-rated wines and your favourites come down. The list can be limited to what is on the shelf in your store."),
-        ("Surprise me and Compare", "One tap gives a highly rated wine from the shelf within your budget. Long-press two or three wines to see rating, price, stock and taste profile side by side.")],
+        ("Surprise me and Compare", "One tap gives a highly rated wine from the shelf within your budget. Long-press two or three wines to see rating, price, stock and taste profile side by side."),
+        ("Systembolaget by the border", "Shopping in Sweden? Pick one of Systembolaget's 14 shops along the Norwegian border, from Strömstad to Hemavan, and see the best-rated wines there, with Swedish prices. With VinGPT+, in the Norwegian iPhone app.")],
   pris_h="Free and VinGPT+", pris_i="Much of the app is free. VinGPT+ adds the whole list and the depth. If you used VinGPT on iPhone before version 1.4.0, you keep everything without a subscription.",
   gratis_h="Without a subscription",
   gratis=["Search and filters, and Advanced search", "The ten top-rated wines in your store", "In stock or not, with how old the information is", "The sommelier's best pick and the best pick on a scanned wine list", "Surprise me and Compare", "“Tell me” on one wine at a time, and alerts on price drops", "Favourites and sharing"],
@@ -324,7 +326,7 @@ def guider_html(kode):
 def bygg(kode):
     d = SIDER[kode]
     sti = d["sti"]
-    css = ("../" if sti else "") + "felles.css?v=20261218"
+    css = ("../" if sti else "") + "felles.css?v=20261219"
     url = f"{DOM}/{sti}"
     hreflang = "".join(f'<link rel="alternate" hreflang="{SIDER[k]["lang"]}" href="{DOM}/{SIDER[k]["sti"]}">\n' for k in SIDER)
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{DOM}/en/">\n'
