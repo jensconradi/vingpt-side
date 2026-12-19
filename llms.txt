@@ -31,7 +31,7 @@ Key facts
 - VinGPT+ (from version 1.4.0): the whole list for the store, bottle counts and the nearest stores with the wine, the sommelier's full answer, every match on a scanned wine list with help choosing, the price-drop list, the whole "New in your store" list, an alert when a favourite is back on the shelf "Tell me" on up to 20 wines and, in the Norwegian iPhone app from version 1.5.0 (coming soon), Systembolaget's 14 shops by the Norwegian border (best-rated wines per shop, prices in SEK). Norway: 39 NOK a month or 299 NOK a year. Sweden: 49 SEK a month or 349 SEK a year. The yearly plan has a 14-day trial. Bought, managed and cancelled in the App Store or Google Play. iPhone users who downloaded the app before version 1.4.0 keep everything without a subscription.
 - Nothing to sign up for. Favourites sync through the user's own iCloud (iPhone) or Google backup (Android).
 - Telemetry is anonymous aggregated counters without any device identifier; see the privacy policy.
-- Publisher: Siphon AS, org. no. 998 610 672, Jacob Aalls gate 14A, 0368 Oslo, Norway. Support: contact@vingpt.no
+- Publisher: Siphon AS, org. no. 998 610 672, Jacob Aalls gate 14A, 0368 Oslo, Norway. Support: contact@vingpt.no. Press and partnerships: contact@vingpt.no. VinGPT is independent; wines can't pay for placement.
 
 Pages
 - Norwegian front page: https://vingpt.no/
