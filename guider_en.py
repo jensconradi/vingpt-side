@@ -176,24 +176,28 @@ EN["alkoholfri-vin"] = dict(
 
 EN["best-vurderte-rodvin-under-200"] = dict(
     slug="best-red-wine-under-200-nok", kort="Red wine under NOK 200",
-    tittel="Best red wine under 200 NOK at Vinmonopolet – top rated",
-    beskr="The red wines under NOK 200 in Vinmonopolet's core range with the highest ratings from thousands of wine lovers. Updated weekly, with price and ratings.",
-    h1="Best red wine under 200 NOK",
-    ingress="The red wines under NOK 200 in Vinmonopolet's core range, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
-    sek=["Red wine under NOK 200"],
+    tittel="Best red wine under 200 NOK, and up to 500 NOK, at Vinmonopolet – top rated",
+    beskr="The red wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range with the highest ratings from thousands of wine lovers. Updated weekly, with price and ratings.",
+    h1="Best red wine under 200 NOK and up to 500 NOK",
+    ingress="The red wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, the six highest rated in each price band, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
+    sek=["Red wine under NOK 200", "Red wine from NOK 200 to 500"],
     faq=[("Which red wine under NOK 200 has the highest rating?",
           "In the core range, {topp:Red wine under NOK 200} has the highest rating right now. The list above shows more."),
+         ("Which red wine from NOK 200 to 500 has the highest rating?",
+          "In the NOK 200 to 500 band, {topp:Red wine from NOK 200 to 500} has the highest rating right now. The list above shows more."),
          BUTIKK])
 
 EN["best-vurderte-hvitvin-under-200"] = dict(
     slug="best-white-wine-under-200-nok", kort="White wine under NOK 200",
-    tittel="Best white wine under 200 NOK at Vinmonopolet – top rated",
-    beskr="The white wines under NOK 200 in Vinmonopolet's core range with the highest ratings from thousands of wine lovers. Updated weekly, with price and ratings.",
-    h1="Best white wine under 200 NOK",
-    ingress="The white wines under NOK 200 in Vinmonopolet's core range, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
-    sek=["White wine under NOK 200"],
+    tittel="Best white wine under 200 NOK, and up to 500 NOK, at Vinmonopolet – top rated",
+    beskr="The white wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range with the highest ratings from thousands of wine lovers. Updated weekly, with price and ratings.",
+    h1="Best white wine under 200 NOK and up to 500 NOK",
+    ingress="The white wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, the six highest rated in each price band, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
+    sek=["White wine under NOK 200", "White wine from NOK 200 to 500"],
     faq=[("Which white wine under NOK 200 has the highest rating?",
           "In the core range, {topp:White wine under NOK 200} has the highest rating right now. The list above shows more."),
+         ("Which white wine from NOK 200 to 500 has the highest rating?",
+          "In the NOK 200 to 500 band, {topp:White wine from NOK 200 to 500} has the highest rating right now. The list above shows more."),
          BUTIKK])
 
 EN["vin-til-laks"] = dict(
