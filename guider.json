@@ -13,6 +13,18 @@
  },
  {
   "marked": "sv",
+  "sti": "sv/nyheter-pa-systembolaget/",
+  "kort": "Nyheter på Systembolaget",
+  "tittel": "Nyheter på Systembolaget – december 2026"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/glogg/",
+  "kort": "Glögg på Systembolaget",
+  "tittel": "Glögg på Systembolaget – sortiment och rött vin till glögg"
+ },
+ {
+  "marked": "sv",
   "sti": "sv/alkoholfritt-vin/",
   "kort": "Alkoholfritt vin",
   "tittel": "Bästa alkoholfria vin på Systembolaget – rankat efter betyg"
@@ -112,6 +124,18 @@
   "sti": "vin-til-ribbe/",
   "kort": "Vin til ribbe",
   "tittel": "Vin til ribbe – best vurderte i Vinmonopolets basisutvalg"
+ },
+ {
+  "marked": "no",
+  "sti": "nytt-pa-vinmonopolet/",
+  "kort": "Nytt på Vinmonopolet",
+  "tittel": "Nye viner på Vinmonopolet – desember 2026"
+ },
+ {
+  "marked": "no",
+  "sti": "glogg/",
+  "kort": "Gløgg fra Vinmonopolet",
+  "tittel": "Gløgg fra Vinmonopolet – ferdig gløgg og rødvin å lage selv"
  },
  {
   "marked": "no",
@@ -288,6 +312,20 @@
   "kort": "Wine with ribbe",
   "tittel": "Wine with ribbe – best rated at Vinmonopolet",
   "no_sti": "vin-til-ribbe/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/new-at-vinmonopolet/",
+  "kort": "New at Vinmonopolet",
+  "tittel": "New at Vinmonopolet – December 2026",
+  "no_sti": "nytt-pa-vinmonopolet/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/mulled-wine-gloegg/",
+  "kort": "Mulled wine (gløgg) at Vinmonopolet",
+  "tittel": "Mulled wine (gløgg) at Vinmonopolet – ready-made and DIY",
+  "no_sti": "glogg/"
  },
  {
   "marked": "en",

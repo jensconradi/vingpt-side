@@ -32,6 +32,10 @@
 </url>
 <url><loc>https://vingpt.no/sv/champagne/</loc><lastmod>2026-12-19</lastmod>
 </url>
+<url><loc>https://vingpt.no/sv/nyheter-pa-systembolaget/</loc><lastmod>2026-12-19</lastmod>
+</url>
+<url><loc>https://vingpt.no/sv/glogg/</loc><lastmod>2026-12-19</lastmod>
+</url>
 <url><loc>https://vingpt.no/sv/alkoholfritt-vin/</loc><lastmod>2026-12-19</lastmod>
 </url>
 <url><loc>https://vingpt.no/sv/julbord/</loc><lastmod>2026-12-19</lastmod>
@@ -71,6 +75,16 @@
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/vin-til-ribbe/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/wine-with-ribbe/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/vin-til-ribbe/"/>
+</url>
+<url><loc>https://vingpt.no/nytt-pa-vinmonopolet/</loc><lastmod>2026-12-19</lastmod>
+<xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/nytt-pa-vinmonopolet/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/new-at-vinmonopolet/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/nytt-pa-vinmonopolet/"/>
+</url>
+<url><loc>https://vingpt.no/glogg/</loc><lastmod>2026-12-19</lastmod>
+<xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/glogg/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/mulled-wine-gloegg/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/glogg/"/>
 </url>
 <url><loc>https://vingpt.no/vin-til-pinnekjott/</loc><lastmod>2026-12-19</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/vin-til-pinnekjott/"/>
@@ -216,6 +230,16 @@
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/vin-til-ribbe/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/wine-with-ribbe/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/vin-til-ribbe/"/>
+</url>
+<url><loc>https://vingpt.no/en/new-at-vinmonopolet/</loc><lastmod>2026-12-19</lastmod>
+<xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/nytt-pa-vinmonopolet/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/new-at-vinmonopolet/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/nytt-pa-vinmonopolet/"/>
+</url>
+<url><loc>https://vingpt.no/en/mulled-wine-gloegg/</loc><lastmod>2026-12-19</lastmod>
+<xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/glogg/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/mulled-wine-gloegg/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/glogg/"/>
 </url>
 <url><loc>https://vingpt.no/en/wine-with-pinnekjott/</loc><lastmod>2026-12-19</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/vin-til-pinnekjott/"/>

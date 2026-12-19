@@ -15,6 +15,12 @@ Regler: katalogen åpnes KUN lesende. Kilden til betygene navngis aldri («tusen
 Bare fast sortiment (Sverige: «Fast sortiment»; Norge: «Basisutvalget», som polet har i de fleste
 butikker eller kan bestille dit). Minst 300 vurderinger. Måtehold: ingen oppfordring til å drikke mer,
 ingen «billigst per liter»; på norsk heller ingen «tilbud/kupp/billig» (alkoholreklameforbudet).
+Nyhetssidene (nytt-pa-vinmonopolet, sv/nyheter-pa-systembolaget, en/new-at-vinmonopolet, 19.12.2026) og gløggsidene
+(glogg, sv/glogg, en/mulled-wine-gloegg) er DYNAMISKE (`dynamisk=` i guidedefinisjonen, `fyll_dynamisk`). «Ny» = først kjøpbar
+innenfor måneden (siste 30 dager når under NY_MIN), lest fra registeret `pipeline/.endringer/<marked>.json` i hovedrepoet på
+mini 1 (det samme som appens endringsfil bygger på; katalogen har ingen «først sett»-kolonne). Mangler registeret, beholdes
+forrige side. Gløggsidene har uvurderte lister (`liste=True`): utvalg, så pris; vurdering vises bare fra 300 vurderinger.
+Ukekjøringen (pipeline/oppdater_guider.sh i hovedrepoet) bygger dem uten endring, siden den kjører guider.py og bygg.py.
 Oppfriskning: se docs i hovedrepoet (ukentlig kjøring etter katalogbyggene er IKKE koblet på ennå).
 """
 import datetime as dt, html, json, re, sqlite3, sys
@@ -30,12 +36,13 @@ MIN_ANTALL = 300
 MARKED = {
   "sv": dict(
     kat="/Applications/vingpt/VinGPT/Resources-SE/catalog.sqlite", pre="sv/", lang="sv", locale="sv_SE", css="../../felles.css?v=20261218",
+    reg="/Applications/vingpt/pipeline/.endringer/se.json",
     grunn="buyable=1 AND selection='Fast sortiment' AND vivino_rating IS NOT NULL AND vivino_count >= ? AND volume_cl = 75",
     app="https://apps.apple.com/se/app/id6821568888?pt=129246957&ct=guide-{slug}&mt=8", appid="6821568888",
     play="https://play.google.com/store/apps/details?id=se.vingpt.app&referrer=utm_source%3Dguide-{slug}",
     og="/bilder/sv/kort.jpg", appnode="/sv/#app", rot="/sv/", personvern=("integritet", "Integritetspolicy"),
     måneder=["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
-    dato="{d} {m} {y}", vurd="betyg", krone="sv", urlpre="", utvalgsnavn={"Ordervaror": "Beställningssortiment", "Tillfälligt sortiment": "Tillfälligt sortiment"},
+    dato="{d} {m} {y}", vurd="betyg", krone="sv", urlpre="", utvalgsnavn={"Ordervaror": "Beställningssortiment", "Tillfälligt sortiment": "Tillfälligt sortiment", "Lokalt & Småskaligt": "Lokalt och småskaligt", "Säsong": "Säsongssortiment", "Webblanseringar": "Weblansering"},
     kilde="Alla viner på sidan kommer från Systembolagets fasta sortiment – vinerna Systembolaget har i sortimentet året runt och som du kan köpa i butik eller beställa till din butik.",
     om="Om appen", krav="Priser och betyg uppdaterade {dato}. Minst {min} betyg per vin. Alle viner i 75 cl.".replace("Alle", "Alla"),
     tilapp="Se vilka av vinerna din egen butik har i lager →",
@@ -51,6 +58,7 @@ MARKED = {
     mer="", guider=None),
   "no": dict(
     kat="/Applications/vingpt/VinGPT/Resources/catalog.sqlite", pre="", lang="nb", locale="nb_NO", css="../felles.css?v=20261218",
+    reg="/Applications/vingpt/pipeline/.endringer/no.json",
     grunn="buyable=1 AND selection='Basisutvalget' AND vivino_rating IS NOT NULL AND vivino_count >= ? AND volume_cl = 75",
     app="https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=guide-{slug}&mt=8", appid="6796675360",
     play="https://play.google.com/store/apps/details?id=no.vingpt.app&referrer=utm_source%3Dguide-{slug}",
@@ -74,13 +82,14 @@ MARKED = {
   # (guider_en.py). Priser i NOK, vinene lenker til polet.no, appknappene til den norske appen.
   "en": dict(
     kat="/Applications/vingpt/VinGPT/Resources/catalog.sqlite", pre="en/", lang="en", locale="en_GB", css="../../felles.css?v=20261218",
+    reg="/Applications/vingpt/pipeline/.endringer/no.json",
     grunn="buyable=1 AND selection='Basisutvalget' AND vivino_rating IS NOT NULL AND vivino_count >= ? AND volume_cl = 75",
     app="https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=guide-en-{slug}&mt=8", appid="6796675360",
     play="https://play.google.com/store/apps/details?id=no.vingpt.app&referrer=utm_source%3Dguide-en-{slug}",
     og="/godvin/kort.jpg", appnode="/#app", rot="/en/", personvern=("personvern", "Privacy policy (Norwegian)"), pvhref="../../personvern/",
     måneder=["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     dato="{d} {m} {y}", vurd="ratings", krone="en", urlpre="https://www.vinmonopolet.no", polet=True, ktall="en",
-    utvalgsnavn={"Bestillingsutvalget": "Order range", "Tilleggsutvalget": "Extended range", "Spesialutvalg": "Special selection"},
+    utvalgsnavn={"Basisutvalget": "Core range", "Bestillingsutvalget": "Order range", "Tilleggsutvalget": "Extended range", "Spesialutvalg": "Special selection"},
     kilde="All wines on this page are from Vinmonopolet's core range (basisutvalget): the wines the state-owned wine shop stocks all year, which you can buy in store or order in to your store. Vinmonopolet, often just called «polet», is the only place in Norway where you can buy wine to take home.",
     om="About the app", se_hele="See the full guide", krav="Last updated {dato}. At least {min} ratings per wine. All wines in 75 cl.",
     tilapp="See what is on the shelf in your store in VinGPT →",
@@ -728,9 +737,125 @@ GUIDER_SV += [
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och slår på Alkoholfritt i avancerad sökning. Då ser du vilka alkoholfria viner som finns i lager där, rankade efter betyg, även de som inte är med i den här listan.")]),
 ]
 
+# Nyhets- og gløggsidene (19.12.2026, Jens). `dynamisk`: teksten fylles av fyll_dynamisk (tokens {mnd} {aar} {antall} …).
+# «Nytt» bygger på registeret over «først kjøpbar» (pipeline/.endringer/<marked>.json på mini 1; samme som appens «Nytt i butikken»
+# bygger på for varsler): katalogen har ingen «først sett»-kolonne. Alle utvalg tas med (nye viner kommer mest i tillegg-, spesial-
+# og bestillingsutvalget), utvalget står ved hver vin.
+GLOGG_NO = "(name LIKE '%gløgg%' OR name LIKE '%glögg%' OR name LIKE '%glühwein%' OR name LIKE '%mulled wine%') AND category IN ('aromatisert_vin','sterkvin')"
+UTV_NO = ["Basisutvalget", "Tilleggsutvalget", "Tilleggsutvalget - Spesialbutikk", "Spesialutvalg", "Bestillingsutvalget"]
+GLOGG_SV = "sub_category='Glögg och Glühwein'"
+UTV_SV = ["Fast sortiment", "Säsong", "Tillfälligt sortiment", "Lokalt & Småskaligt", "Ordervaror"]
+RODGLOGG_NO = "category='rødvin' AND price <= 200 AND garvestoffer BETWEEN 1 AND 6 AND fylde BETWEEN 3 AND 8 AND taste LIKE '%frukt%'"
+RODGLOGG_SV = "category='rødvin' AND price <= 150 AND garvestoffer BETWEEN 1 AND 6 AND fylde BETWEEN 3 AND 8 AND taste LIKE '%frukt%'"
+NYE_K = "@NYE@ AND "
+
+GUIDER_NO += [
+  dict(slug="nytt-pa-vinmonopolet", kort="Nytt på Vinmonopolet", dynamisk="nytt", ogsub="Nye viner, best vurdert først",
+       tittel="Nye viner på Vinmonopolet – {mnd} {aar}",
+       beskr="Nye viner hos Vinmonopolet i {mnd} {aar}: de best vurderte røde, hvite og musserende vinene, rangert etter vurderinger fra vinelskere.",
+       h1="Nye viner på Vinmonopolet – {mnd} {aar}",
+       vindutekst=("denne måneden", "de siste 30 dagene"),
+       basisbit=("{basis} av dem er i basisutvalget, som de fleste butikker har.",
+                 "Ingen av dem er i basisutvalget: nye viner kommer oftest inn i tilleggsutvalget, spesialutvalget eller bestillingsutvalget."),
+       kilde="Vinene på siden er nye i Vinmonopolets vareutvalg {vindu}. Utvalget står ved hver vin: basisutvalget har de fleste butikker, de andre utvalgene finnes i utvalgte butikker eller bestilles til butikken din.",
+       ingress="{antall} nye viner {vindu}: så mange har dukket opp som kjøpbare i Vinmonopolets vareutvalg siden {fra} (oppdatert {til}). {godt} av dem er i 75 cl og har minst 300 vurderinger, og står på listene under, delt i rødvin, hvitvin og musserende vin og rangert etter vurderinger fra tusenvis av vinelskere. {basisbit} Nye viner med få vurderinger kommer med etter hvert som flere har vurdert dem. Siden oppdateres hver uke og har alltid samme adresse, og ved månedsskiftet begynner listene på nytt.",
+       tilapp="I appen ser du hva som er nytt i din butikk →",
+       boks_h="Se hva som er nytt i din butikk",
+       boks_p="Listene gjelder hele Vinmonopolets vareutvalg. I appen VinGPT velger du din egen Vinmonopol-butikk og ser hva som er nytt på hylla akkurat der, rangert etter vurdering. Du kan også spørre sommelieren, for eksempel «rødvin til lam under 300 kr».",
+       seksjoner=[("Nye rødviner", NYE_K + "category='rødvin'", 8, dict(utvalg="alle")),
+                  ("Nye hvitviner", NYE_K + "category='hvitvin'", 8, dict(utvalg="alle")),
+                  ("Nye musserende viner", NYE_K + "category IN ('musserende_vin','perlende_vin')", 8, dict(utvalg="alle")),
+                  ("Nye i basisutvalget", NYE_K + "category IN ('rødvin','hvitvin','rosévin','musserende_vin')", 8)],
+       faq=[("Hva er nytt på Vinmonopolet i {mnd}?", "{antall} nye viner har kommet inn {vindu}. Høyest vurdert av de nye rødvinene akkurat nå er {topp:Nye rødviner}, og blant hvitvinene {topp:Nye hvitviner}. Listene over viser flere, med pris, utvalg og antall vurderinger."),
+            ("Hvordan vet dere hva som er nytt?", "VinGPT sammenligner Vinmonopolets vareutvalg fra uke til uke. En vin regnes som ny uka den første gang dukker opp som kjøpbar, og står som ny ut måneden. Datoen er ukas oppdatering, ikke vinens lanseringsdato, så en vin kan ha vært ute noen dager før den står her."),
+            ("Hvor ofte oppdateres siden?", "Hver uke, etter at katalogen er oppdatert. Adressen er den samme hele tiden, og overskriften følger måneden. Når en ny måned begynner, starter listene på nytt."),
+            ("Hva betyr tilleggsutvalget, spesialutvalget og bestillingsutvalget?", "Basisutvalget er vinene de fleste Vinmonopol-butikker har på hylla eller kan bestille. De andre utvalgene er mindre og varierer fra butikk til butikk: tilleggsutvalget og spesialutvalget finnes i utvalgte butikker, og bestillingsutvalget bestiller du til din butikk. De fleste nye viner kommer inn her. Sjekk derfor alltid om din butikk har vinen."),
+            ("Hvorfor er ikke alle de nye vinene med?", "Listene tar bare med viner i 75 cl som minst 300 har vurdert, så vurderingen er til å stole på. Nye viner har ofte få vurderinger og kommer med først når nok har vurdert dem."),
+            ("Hvordan ser jeg hva som er nytt i min butikk?", "I appen VinGPT velger du din egen Vinmonopol-butikk og ser hva som er nytt på hylla der, rangert etter vurdering.")]),
+  dict(slug="glogg", kort="Gløgg fra Vinmonopolet", dynamisk="gloegg", ogsub="Rødvin til gløgg, best vurdert",
+       tok_sql={"antall": GLOGG_NO, "best": GLOGG_NO + " AND selection='Bestillingsutvalget'"},
+       tittel="Gløgg fra Vinmonopolet – ferdig gløgg og rødvin å lage selv",
+       beskr="Ferdig gløgg hos Vinmonopolet med pris og utvalg, og de best vurderte rødvinene å lage gløgg av selv. Enkel oppskrift og svar på vanlige spørsmål.",
+       h1="Gløgg fra Vinmonopolet",
+       krav="Sist oppdatert {dato}. Ferdig gløgg vises uten krav til vurderinger. Rødvinene har minst {min} vurderinger og er i 75 cl.",
+       boks_p="Listene gjelder Vinmonopolets utvalg. I appen VinGPT velger du din egen Vinmonopol-butikk og ser vinene som står på hylla akkurat der, rangert etter vurdering. Du kan også spørre sommelieren, for eksempel «rødvin til lam under 300 kr».",
+       kilde="Gløggen på siden er fra Vinmonopolets vareutvalg. Rødvinene å lage gløgg av er fra basisutvalget, vinene polet fører fast, og som du kan kjøpe i butikk eller bestille til din butikk.",
+       ingress="Gløgg er varm, krydret vin, og desember er sesongen for den. Her er to ting: den ferdige gløggen Vinmonopolet har i utvalget, og rødvinene som passer til å lage gløgg selv. Vinmonopolet har {antall} ferdige gløgger, {best} av dem i bestillingsutvalget, som du bestiller til din butikk. Ferdig gløgg har for få vurderinger til å rangeres, så den står sortert etter utvalg og deretter pris, og en vurdering vises bare når en gløgg har minst 300. Rødvinene til å lage gløgg selv er rangert etter vurderinger fra tusenvis av vinelskere.",
+       oppskrift=("Slik lager du gløgg selv",
+                  ["Til seks til åtte små kopper: varm opp en flaske (75 cl) fruktig rødvin langsomt i en kjele sammen med en kanelstang, fire til fem hele nellikspiker, noen kardemommekapsler, en skive frisk ingefær og et par strimler appelsinskall. Tilsett 50 til 100 gram sukker eller honning, etter smak og etter hvor søt vinen er fra før.",
+                   "La det trekke ved lav varme i 20 til 30 minutter uten å koke, sil fra krydderne og server varmt i små kopper, gjerne med rosiner og hakkede mandler. Krydderne gir mye av smaken, så vinen trenger ikke være dyr: velg en fruktig og myk rødvin med lite garvestoffer, slik som i listen over."]),
+       seksjoner=[("Ferdig gløgg på vin", GLOGG_NO + " AND category='aromatisert_vin'", 40,
+                   dict(liste=True, ingen_tak=True, rekkefolge=UTV_NO, notat="Ikke vurdert: de fleste har for få vurderinger. Sortert etter utvalg, deretter pris.")),
+                  ("Ferdig sterkvinsgløgg", GLOGG_NO + " AND category='sterkvin'", 20,
+                   dict(liste=True, ingen_tak=True, rekkefolge=UTV_NO, notat="Lages på sterkvin og er sterkere enn gløgg på vin. Sortert etter utvalg, deretter pris.")),
+                  ("Rødvin til å lage gløgg selv", RODGLOGG_NO, 8,
+                   dict(notat="Fruktige, myke rødviner med lite garvestoffer og middels fylde, opptil 200 kr, fra basisutvalget."))],
+       faq=[("Hva slags vin passer til gløgg?", "En fruktig, myk rødvin med lite garvestoffer og middels fylde. Krydderne og sukkeret gir mye av smaken, og garvestoffene kan oppleves strenge i en varm drikke, så vinen trenger ikke være dyr. Høyest vurdert i listen over er {topp:Rødvin til å lage gløgg selv}."),
+            ("Har Vinmonopolet ferdig gløgg?", "Ja, akkurat nå {antall} ferdige gløgger: gløgg på vin og sterkvinsgløgg. {best} av dem er i bestillingsutvalget, så du bestiller dem til din butikk i stedet for å finne dem på hylla. Prisen og utvalget står ved hver gløgg i listene over."),
+            ("Er ferdig gløgg vurdert?", "Nesten ikke. De fleste ferdige gløgger har for få vurderinger til at et snitt sier noe, så listene er sortert etter utvalg og pris. Vi viser en vurdering bare for gløgg som minst 300 har vurdert."),
+            ("Hva er forskjellen på gløgg på vin og sterkvinsgløgg?", "Gløgg på vin lages på vanlig vin, sterkvinsgløgg på sterkvin og har ofte rundt 15 prosent alkohol. Alkoholprosenten og flaskestørrelsen står ved hver gløgg."),
+            ("Hvordan lager jeg gløgg av rødvin?", "Varm en flaske fruktig rødvin langsomt med kanel, nellik, kardemomme, ingefær, appelsinskall og litt sukker i 20 til 30 minutter uten å koke, sil fra krydderne og server varmt. Hele oppskriften står over listene."),
+            ("Finnes det alkoholfri gløgg på Vinmonopolet?", "Alkoholfri gløgg selges i dagligvarebutikker, ikke hos Vinmonopolet. Vinmonopolet har alkoholfri vin, men ikke ferdig alkoholfri gløgg. Se alkoholfri vin her: [[alkoholfri-vin|Beste alkoholfrie vin på Vinmonopolet]]."),
+            BUTIKK_FAQ_NO]),
+]
+
+GUIDER_SV += [
+  dict(slug="nyheter-pa-systembolaget", kort="Nyheter på Systembolaget", dynamisk="nytt", ogsub="Nya viner, högst betyg först",
+       tittel="Nyheter på Systembolaget – {mnd} {aar}",
+       beskr="Nya viner på Systembolaget i {mnd} {aar}: de högst betygsatta röda, vita och mousserande vinerna, rankade efter betyg från tusentals vindrickare.",
+       h1="Nyheter på Systembolaget – {mnd} {aar}",
+       vindutekst=("den här månaden", "de senaste 30 dagarna"),
+       basisbit=("{basis} av dem finns i fasta sortimentet, som finns i många butiker.",
+                 "Inget av dem finns i fasta sortimentet: nya viner kommer oftast som beställningsvaror, tillfälliga lanseringar eller lokalt och småskaligt."),
+       kilde="Vinerna på sidan är nya i Systembolagets sortiment {vindu}. Sortimentet står vid varje vin: fasta sortimentet finns i många butiker, övriga sortiment finns i utvalda butiker eller beställs till din butik.",
+       ingress="{antal} nya viner {vindu}: så många har dykt upp som köpbara i Systembolagets sortiment sedan {fra} (uppdaterat {til}). {godt} av dem finns i 75 cl och har minst 300 betyg, och står på listorna nedan, delade i rött, vitt och mousserande och rankade efter betyg från tusentals vindrickare. {basisbit} Nya viner med få betyg kommer med efter hand när fler har betygsatt dem. Sidan uppdateras varje vecka och har alltid samma adress, och vid månadsskiftet börjar listorna om.".replace("{antal}", "{antall}"),
+       tilapp="I appen ser du vad som är nytt i din butik →",
+       boks_h="Se vad som är nytt i din butik",
+       boks_p="Listorna gäller hela Systembolagets sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vad som är nytt i hyllan just där, rankat efter betyg. Du kan också fråga sommeliern, till exempel ”rött till lamm under 150 kr”.",
+       seksjoner=[("Nya röda viner", NYE_K + "category='rødvin'", 8, dict(utvalg="alle")),
+                  ("Nya vita viner", NYE_K + "category='hvitvin'", 8, dict(utvalg="alle")),
+                  ("Nya mousserande viner", NYE_K + "category IN ('musserende_vin','perlende_vin')", 8, dict(utvalg="alle")),
+                  ("Nya i fasta sortimentet", NYE_K + "category IN ('rødvin','hvitvin','rosévin','musserende_vin')", 8)],
+       faq=[("Vad är nytt på Systembolaget i {mnd}?", "{antall} nya viner har kommit in {vindu}. Högst betyg av de nya röda vinerna just nu har {topp:Nya röda viner}, och bland de vita {topp:Nya vita viner}. Listorna ovan visar fler, med pris, sortiment och antal betyg."),
+            ("Hur vet ni vad som är nytt?", "VinGPT jämför Systembolagets sortiment från vecka till vecka. Ett vin räknas som nytt veckan det först dyker upp som köpbart, och står kvar som nytt månaden ut. Datumet är veckans uppdatering, inte vinets lanseringsdatum, så ett vin kan ha funnits några dagar innan det står här."),
+            ("Hur ofta uppdateras sidan?", "Varje vecka, efter att katalogen har uppdaterats. Adressen är alltid densamma och rubriken följer månaden. När en ny månad börjar startar listorna om."),
+            ("Vad är skillnaden mellan fasta sortimentet, tillfälligt sortiment och beställningssortimentet?", "Fasta sortimentet är vinerna som finns i många butiker året runt. Tillfälligt sortiment är lanseringar som kommer och går, och beställningssortimentet beställer du hem till din butik. De flesta nya viner kommer in här, så kolla alltid om din butik har vinet."),
+            ("Varför är inte alla nya viner med?", "Listorna tar bara med viner i 75 cl som minst 300 har betygsatt, så betyget går att lita på. Nya viner har ofta få betyg och kommer med först när tillräckligt många har betygsatt dem."),
+            ("Hur ser jag vad som är nytt i min butik?", "I appen VinGPT väljer du din egen Systembolagsbutik och ser vad som är nytt i hyllan där, rankat efter betyg.")]),
+  dict(slug="glogg", kort="Glögg på Systembolaget", dynamisk="gloegg", ogsub="Rött vin till glögg, högst betyg",
+       tok_sql={"antall": GLOGG_SV, "fast": GLOGG_SV + " AND selection='Fast sortiment'", "sasong": GLOGG_SV + " AND selection='Säsong'"},
+       tittel="Glögg på Systembolaget – sortiment och rött vin till glögg",
+       beskr="Glögg i Systembolagets fasta sortiment och säsongssortiment med pris och alkoholhalt, och det högst betygsatta röda vinet att göra glögg på själv.",
+       h1="Glögg på Systembolaget",
+       krav="Priser och betyg uppdaterade {dato}. Färdig glögg visas utan krav på betyg. De röda vinerna har minst {min} betyg och är i 75 cl.",
+       boks_p="Listorna gäller Systembolagets sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vinerna som finns i lager just där, rankade efter betyg. Du kan också fråga sommeliern, till exempel ”rött till lamm under 150 kr”.",
+       kilde="Glöggen på sidan finns i Systembolagets sortiment. De röda vinerna att göra glögg på kommer från fasta sortimentet, vinerna Systembolaget har året runt och som du kan köpa i butik eller beställa till din butik.",
+       ingress="Glögg är varmt, kryddat vin, och december är säsongen. Systembolaget har {antall} glöggar i sortimentet just nu: {fast} i fasta sortimentet, {sasong} i säsongssortimentet och resten som beställningsvaror eller lokalt och småskaligt. De flesta har för få betyg för att rankas, så glöggarna står sorterade efter sortiment och pris, och ett betyg visas bara för glögg med minst 300 betyg. Röda viner att göra glögg på själv är rankade efter betyg från tusentals vindrickare.",
+       oppskrift=("Så gör du glögg själv",
+                  ["Till sex till åtta små koppar: värm en flaska (75 cl) fruktigt rött vin sakta i en kastrull tillsammans med en kanelstång, fyra till fem hela kryddnejlikor, några kardemummakapslar, en skiva färsk ingefära och ett par remsor apelsinskal. Tillsätt 50 till 100 gram socker eller honung, efter smak och efter hur sött vinet är från början.",
+                   "Låt det dra på svag värme i 20 till 30 minuter utan att koka, sila bort kryddorna och servera varmt i små koppar, gärna med russin och hackad mandel. Kryddorna ger mycket av smaken, så vinet behöver inte vara dyrt: välj ett fruktigt och mjukt rött vin med lite garvsyra, som i listan ovan."]),
+       seksjoner=[("Glögg i fasta sortimentet", GLOGG_SV + " AND selection='Fast sortiment'", 10,
+                   dict(liste=True, ingen_tak=True, minvis=1, rekkefolge=UTV_SV, notat="Sorterad efter pris. Betyg visas för glögg med minst 300 betyg.")),
+                  ("Glögg i säsongssortimentet", GLOGG_SV + " AND selection='Säsong'", 40,
+                   dict(liste=True, ingen_tak=True, rekkefolge=UTV_SV, notat="Säsongssortimentet finns i butik en begränsad tid och i utvalda butiker. Kolla lager i appen. Sorterad efter pris.")),
+                  ("Rött vin att göra glögg på", RODGLOGG_SV, 8,
+                   dict(notat="Fruktiga, mjuka röda viner med lite garvsyra och medelfyllighet, upp till 150 kr, från fasta sortimentet."))],
+       faq=[("Vilket vin passar till glögg?", "Ett fruktigt, mjukt rött vin med lite garvsyra och medelfyllighet. Kryddorna och sockret ger mycket av smaken, och garvsyran kan upplevas sträv i en varm dryck, så vinet behöver inte vara dyrt. Högst betyg i listan ovan har {topp:Rött vin att göra glögg på}."),
+            ("Har Systembolaget färdig glögg?", "Ja, just nu {antall} glöggar: {fast} i fasta sortimentet, {sasong} i säsongssortimentet och resten som beställningsvaror eller lokalt och småskaligt. Pris, alkoholhalt och sortiment står vid varje glögg i listorna ovan."),
+            ("Är färdig glögg betygsatt?", "Nästan inte. De flesta färdiga glöggar har för få betyg för att ett snitt ska säga något, så listorna är sorterade efter sortiment och pris. Vi visar ett betyg bara för glögg som minst 300 har betygsatt."),
+            ("Vad är skillnaden mellan vinglögg och starkvinsglögg?", "Vinglögg görs på vanligt vin, starkvinsglögg på starkvin och har ofta runt 15 procent alkohol. Alkoholhalt och flaskstorlek står vid varje glögg."),
+            ("Hur gör jag glögg på rött vin?", "Värm en flaska fruktigt rött vin sakta med kanel, kryddnejlikor, kardemumma, ingefära, apelsinskal och lite socker i 20 till 30 minuter utan att koka, sila bort kryddorna och servera varmt. Hela receptet står ovanför listorna."),
+            ("Finns det alkoholfri glögg på Systembolaget?", "Alkoholfri glögg säljs i vanliga livsmedelsbutiker, inte på Systembolaget. Systembolaget har alkoholfritt vin, men inte färdig alkoholfri glögg. Se alkoholfritt vin här: [[alkoholfritt-vin|Bästa alkoholfria vin på Systembolaget]]."),
+            BUTIKK_FAQ_SV]),
+]
+
+
 GUIDER_NO.insert(0, GUIDER_NO.pop(next(i for i, g in enumerate(GUIDER_NO) if g["slug"] == "vin-til-julemat")))   # oversikten først
 for _liste, _etter, _slug in ((GUIDER_NO, "cremant-cava-prosecco", "alkoholfri-vin"), (GUIDER_SV, "champagne", "alkoholfritt-vin")):
     _liste.insert(1 + next(i for i, g in enumerate(_liste) if g["slug"] == _etter), _liste.pop(next(i for i, g in enumerate(_liste) if g["slug"] == _slug)))
+for _liste, _slugs in ((GUIDER_NO, ("nytt-pa-vinmonopolet", "glogg")), (GUIDER_SV, ("nyheter-pa-systembolaget", "glogg"))):      # nye guider tidlig i listene (og dermed i «Flere guider»)
+    for _i, _slug in enumerate(_slugs):
+        _liste.insert(2 + _i, _liste.pop(next(i for i, x in enumerate(_liste) if x["slug"] == _slug)))
 MARKED["sv"]["guider"] = GUIDER_SV
 MARKED["no"]["guider"] = GUIDER_NO
 
@@ -749,8 +874,9 @@ def _bygg_en(guider_no):
                  seksjoner=[(h, *s[1:3], *([{**s[3], **({"notat": e["notater"][i]} if i in e.get("notater", {}) else {})}] if len(s) > 3 else []))
                             for i, (h, s) in enumerate(zip(e["sek"], g["seksjoner"]))],
                  faq=[(q, glink.sub(lambda mm: "[[" + EN[mm.group(1)]["slug"] + "|", a)) for q, a in e["faq"]], no_slug=g["slug"])
-        if "krav" in e:
-            n["krav"] = e["krav"]
+        for nøkkel in ("krav", "kilde", "boks_h", "boks_p", "tilapp", "oppskrift", "ogsub", "basisbit", "vindutekst"):      # engelsk overstyring
+            if nøkkel in e:
+                n[nøkkel] = e[nøkkel]
         if g.get("lenker"):     # {norsk overskrift: norsk slug} → {engelsk overskrift: engelsk slug}
             ov = dict(zip((s[0] for s in g["seksjoner"]), e["sek"]))
             n["lenker"] = {ov[k]: EN[v]["slug"] for k, v in g["lenker"].items()}
@@ -777,12 +903,14 @@ GRUPPER = {
          "vin-til-sushi": ["fisk", "hverdag"], "vin-til-taco": ["hverdag"], "vin-til-pizza": ["hverdag"],
          "vin-til-burger": ["hverdag", "kjøtt"], "vin-til-krydret-mat": ["hverdag"], "vin-til-pasta": ["hverdag"],
          "vin-til-vegetar": ["hverdag"], "vin-til-tapas": ["fest", "hverdag"], "vin-til-ost": ["fest"],
-         "best-vurderte-rodvin-under-200": ["pris", "hverdag"], "best-vurderte-hvitvin-under-200": ["pris", "hverdag"]},
+         "best-vurderte-rodvin-under-200": ["pris", "hverdag"], "best-vurderte-hvitvin-under-200": ["pris", "hverdag"],
+         "nytt-pa-vinmonopolet": ["fest", "nyttår", "pris"], "glogg": ["jul", "fest"]},
   "sv": {"julbord": ["jul", "fest"], "nyar": ["fest", "jul", "nyttår"], "champagne": ["fest", "jul", "nyttår"], "alkoholfritt-vin": ["nyttår", "fest"], "vin-till-kraftskiva": ["fest", "fisk"], "vin-till-midsommar": ["fest", "fisk"],
          "vin-till-lax": ["fisk"], "vin-till-skaldjur": ["fisk", "fest"], "vin-till-alg": ["kjøtt"], "vin-till-lamm": ["kjøtt"],
          "vin-till-kyckling": ["kjøtt", "hverdag"], "vin-till-grillat": ["kjøtt", "fest"], "vin-till-pasta": ["hverdag"],
          "vin-till-tacos": ["hverdag"], "vin-till-ost": ["fest"],
-         "basta-roda-vinet-under-150": ["pris", "hverdag"], "basta-vita-vinet-under-150": ["pris", "hverdag"]},
+         "basta-roda-vinet-under-150": ["pris", "hverdag"], "basta-vita-vinet-under-150": ["pris", "hverdag"],
+         "nyheter-pa-systembolaget": ["fest", "nyttår", "pris"], "glogg": ["jul", "fest"]},
 }
 
 
@@ -827,7 +955,7 @@ def lag_og(g, data, m, kode):
     ut = ROT / rel
     try:
         from PIL import Image, ImageDraw, ImageFont
-        viner = next((data[s[0]] for s in g["seksjoner"] if len(data.get(s[0]) or []) >= 3), None)
+        viner = next((data[s[0]] for s in g["seksjoner"] if len(data.get(s[0]) or []) >= 3 and all(v[6] is not None for v in data[s[0]][:3])), None)
         if not viner:
             raise RuntimeError("ingen liste med minst tre viner")
         B, H = 1200, 630
@@ -867,7 +995,7 @@ def lag_og(g, data, m, kode):
         for l in linjer:
             d.text((x0, y), l, font=f, fill=cream)
             y += round(st * 1.1)
-        d.text((x0, y + 4), m["ogsub"], font=_skrift(ImageFont, False, 28), fill=gull)
+        d.text((x0, y + 4), g.get("ogsub", m["ogsub"]), font=_skrift(ImageFont, False, 28), fill=gull)
         # topp tre
         y = 330 if len(linjer) == 1 else 360
         rad_h = (H - 70 - y) // 3
@@ -912,6 +1040,10 @@ DISTRIKT_EN = {"Toscana": "Tuscany", "Piemonte": "Piedmont", "Sicilia": "Sicily"
 def _utvalg_grunn(grunn, utvalg):
     """Bytter markedets faste utvalgsvilkår (selection='…') med en liste av utvalg. Brukes av seksjoner som med vilje
     henter fra andre utvalg enn basisutvalget/fast sortiment (4. element i seksjonen, nøkkel «utvalg»)."""
+    if utvalg == "alle":      # nyhetssidene: alle utvalg (nye viner kommer mest i tillegg/spesial/bestilling)
+        ny, n = re.subn(r"selection='[^']*' AND ", "", grunn)
+        assert n == 1, grunn
+        return ny
     liste = ", ".join("'" + u.replace("'", "''") + "'" for u in utvalg)
     ny, n = re.subn(r"selection='[^']*'", f"selection IN ({liste})", grunn)
     assert n == 1, grunn
@@ -925,6 +1057,8 @@ def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None, opt=None):
     g = g or {}
     opt = opt or {}      # per-seksjon: utvalg (annet enn basisen), min (antall vurderinger), unik (én rad per cuvée)
     alk = bool(g.get("alkoholfri"))      # alkoholfrie guider: alle flaskestørrelser, egen terskel, samme vin slås sammen
+    if opt.get("liste"):      # uvurderte lister (ferdig gløgg): egen henting
+        return hent_liste(db, m, vilkår, maks, opt)
     minst = opt.get("min", g.get("minst", minst))
     grunn = m["grunn"].replace(" AND volume_cl = 75", "") if alk else m["grunn"]
     if opt.get("utvalg"):
@@ -965,6 +1099,54 @@ def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None, opt=None):
     return ut
 
 
+GLOGG_TYPE = {   # navnebaserte typer; ingen type når navnet ikke sier det (vi gjetter ikke)
+    "no": dict(sterk="sterkvin", eple="eple", hvit="hvitvin", rose="rosé", rod="rødvin"),
+    "en": dict(sterk="fortified wine", eple="apple", hvit="white wine", rose="rosé", rod="red wine"),
+    "sv": dict(sterk="starkvin", eple="äpple", hvit="vitvin", rose="rosé", rod="rödvin"),
+}
+
+
+def glogg_type(navn, kat, språk):
+    n = navn.lower()
+    t = GLOGG_TYPE[språk]
+    if kat == "sterkvin" or "sterkvin" in n or "starkvin" in n:
+        return t["sterk"]
+    if re.search(r"eple|äpple|apple|cider", n):
+        return t["eple"]
+    if re.search(r"\b(white|weiss|hvit|hvitvin|vit|vitvin\w*)\b", n):
+        return t["hvit"]
+    if re.search(r"ros[eé]", n):
+        return t["rose"]
+    if re.search(r"\b(rot|rød|röd|red)\b", n):
+        return t["rod"]
+    return ""
+
+
+def tall_m(x, m):
+    t = f"{x:g}"
+    return t if m.get("ktall") == "en" else t.replace(".", ",")
+
+
+def hent_liste(db, m, vilkår, maks, opt):
+    """Lister UTEN krav til vurderinger (ferdig gløgg). Rekkefølge: utvalg (opt['rekkefolge']), så pris, så navn.
+    Vurdering vises bare når varen har minst MIN_ANTALL vurderinger (samme regel som resten av nettsida).
+    Returnerer de vanlige 12 feltene + en 13. tekst (type · størrelse · alkohol) til linja under navnet."""
+    vis = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_rating ELSE vivino_rating END"
+    ant = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_antall ELSE vivino_count END"
+    språk = m["lang"] if m["lang"] in ("en", "sv") else "no"
+    rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category, volume_cl, selection, alkohol, code
+        FROM products WHERE buyable=1 AND {vilkår}""").fetchall()
+    rek = {u: i for i, u in enumerate(opt.get("rekkefolge", []))}
+    rader.sort(key=lambda r: (rek.get(r[11], 99), r[2], r[0], r[13]))
+    ut = []
+    for r in rader[:maks]:
+        navn, prod, pris, år, land, distr, b, a, lenke, kat, vol, utv, alk, _kode = r
+        gode = b is not None and (a or 0) >= MIN_ANTALL
+        deler = [x for x in (glogg_type(navn, kat, språk), f"{tall_m(vol, m)} cl", f"{tall_m(alk, m)} %" if alk else "") if x]
+        ut.append((navn, prod, pris, None, None, None, b if gode else None, a if gode else None, lenke, kat, vol, utv, " · ".join(deler)))
+    return ut
+
+
 def kr(p, m):
     if m["krone"] == "en":      # «NOK 189.90»
         return f"NOK {p:.2f}"
@@ -996,24 +1178,27 @@ def side(g, data, dato, m, alle, kode, og=None):
     for navn, _sql, _n, *_rest in g["seksjoner"]:
         opt = _rest[0] if _rest else {}
         viner = data.get(navn) or []
-        if len(viner) < 3:      # for tynt til en liste; kan fortsatt nevnes i et svar ({topp:…})
+        if len(viner) < opt.get("minvis", 3):      # for tynt til en liste; kan fortsatt nevnes i et svar ({topp:…})
             continue
         rader = []
-        for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat, vol, utv) in enumerate(viner, 1):
+        for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat, vol, utv, *ekstra) in enumerate(viner, 1):
+            ekstra = ekstra[0] if ekstra else ""
             opphav = ", ".join(x for x in ((LAND_EN.get(land, land), DISTRIKT_EN.get(distr, distr)) if en else (land, distr)) if x)
             årtekst = f" {år}" if år and not ((m["lang"] == "nb" or m.get("polet")) and str(år) in n) else ""   # polet har årgangen i navnet
-            antall = f"{ant:,}" if en else f"{ant:,}".replace(",", " ")
+            antall = (f"{ant:,}" if en else f"{ant:,}".replace(",", " ")) if ant else ""
             utvnavn = m.get("utvalgsnavn", {}).get(utv, utv) if opt.get("utvalg") else ""      # vises bare på lister utenfor basisen
-            under = " · ".join(x for x in (opphav, utvnavn, volum(vol) if g.get("alkoholfri") else "", f"{antall} {m['vurd']}") if x)
+            under = " · ".join(x for x in (opphav, ekstra, utvnavn, volum(vol) if g.get("alkoholfri") else "", f"{antall} {m['vurd']}" if antall else "") if x)
             lenke = m["urlpre"] + lenke if lenke and lenke.startswith("/") else lenke
             tk, tnavn = m["typer"].get(kat, ("x", ""))
             prikk = f'<i class="prikk {tk}" role="img" aria-label="{e(tnavn)}" title="{e(tnavn)}"></i>' if tnavn else ""
-            bredde = max(6, min(100, round((b - 3.5) * 100)))      # 3,5 → 0 %, 4,5 → 100 %
-            liklasse = ' class="forst"' if i == 1 else ""
-            forst = f'<span class="best">{e(m["best"])}</span>' if i == 1 else ""
-            rader.append(f'<li{liklasse}><span class="nr">{i}</span><div>{forst}{prikk}<a href="{e(lenke)}" rel="nofollow">{e(n)}</a>{e(årtekst)}'
+            vurdert = b is not None
+            bredde = max(6, min(100, round((b - 3.5) * 100))) if vurdert else 0      # 3,5 → 0 %, 4,5 → 100 %
+            liklasse = ' class="forst"' if i == 1 and vurdert and not opt.get("liste") else ""
+            forst = f'<span class="best">{e(m["best"])}</span>' if i == 1 and vurdert and not opt.get("liste") else ""
+            sc = (f'<span class="sc"><span class="stolpe" aria-hidden="true"><i style="width:{bredde}%"></i></span><b>{betyg(b, m)}</b></span>') if vurdert else ""
+            rader.append(f'<li{liklasse}><span class="nr">{"·" if opt.get("liste") else i}</span><div>{forst}{prikk}<a href="{e(lenke)}" rel="nofollow">{e(n)}</a>{e(årtekst)}'
                          f'<small>{e(under)}</small></div>'
-                         f'<span class="tall"><span class="sc"><span class="stolpe" aria-hidden="true"><i style="width:{bredde}%"></i></span><b>{betyg(b, m)}</b></span>'
+                         f'<span class="tall">{sc}'
                          f'<span class="pris">{kr(pris, m)}</span></span></li>')
             liste.append({"@type": "ListItem", "position": len(liste) + 1, "name": n + årtekst, "url": lenke})
         mer = ""
@@ -1051,6 +1236,10 @@ def side(g, data, dato, m, alle, kode, og=None):
                     f'<link rel="alternate" hreflang="x-default" href="{no_u}">\n')
     else:
         hreflang = ""
+    oppskrift = ""
+    if g.get("oppskrift"):      # fri tekstseksjon etter listene: (overskrift, [avsnitt])
+        oh, oa = g["oppskrift"]
+        oppskrift = f"\n<h2>{e(oh)}</h2>\n" + "\n".join(f"<p>{e(x)}</p>" for x in oa) + "\n"
     mercss = ".guide .mer { margin:-1.2em 0 2em; }\n" if g.get("lenker") else ""
     if any(len(s) > 3 and s[3].get("notat") for s in g["seksjoner"]):
         mercss += ".guide .notat { margin:-.3em 0 1em; color:var(--dempet); font-size:.9rem; }\n"
@@ -1128,17 +1317,17 @@ def side(g, data, dato, m, alle, kode, og=None):
 </div>
 
 <h1>{e(g['h1'])}</h1>
-<p class="kilde">{e(m['kilde'])}</p>
+<p class="kilde">{e(g.get('kilde', m['kilde']))}</p>
 <p class="ingress">{e(g['ingress'])}</p>
 <p class="krav">{krav}</p>
-<p class="tilapp"><a href="#app">{m['tilapp']}</a></p>
+<p class="tilapp"><a href="#app">{g.get('tilapp', m['tilapp'])}</a></p>
 
 {chr(10).join(deler)}
-
+{oppskrift}
 <div class="ruta" id="app">
 <div class="ruta-tekst">
-<h2>{m['boks_h']}</h2>
-<p>{m['boks_p']}</p>
+<h2>{g.get('boks_h', m['boks_h'])}</h2>
+<p>{g.get('boks_p', m['boks_p'])}</p>
 <div class="knapper"><a class="appstore" href="{e(app)}">{m['appknapp']}</a><a class="appstore play" href="{e(play)}">{m['playknapp']}</a></div>
 </div>
 <figure class="ruta-bilde"><img src="{m['skjerm']}" width="440" height="956" alt="{e(m['skjerm_alt'])}" loading="lazy" decoding="async"></figure>
@@ -1160,15 +1349,113 @@ def side(g, data, dato, m, alle, kode, og=None):
 """
 
 
+# --- Dynamiske guider (nyhetssida og gløggsida, 19.12.2026) -------------------------------------------
+# Tekst og utvalg avhenger av katalogen den ukentlige kjøringen bygger fra. `fyll_dynamisk` returnerer en fylt kopi,
+# eller None når siden ikke kan bygges ærlig (registeret over «først sett» mangler eller er foreldet): da beholdes siden.
+NY_MIN = 40        # færre nye viner enn dette hittil i måneden: ta de siste 30 dagene i stedet
+
+
+def _reg_sti(m):
+    import os
+    mappe = os.environ.get("VINGPT_ENDRINGER")
+    return Path(mappe) / Path(m["reg"]).name if mappe else Path(m["reg"])
+
+
+def _bytt(g, tok):
+    def f(t):
+        for k, v in tok.items():
+            t = t.replace("{" + k + "}", str(v))
+        return t
+    n = dict(g)
+    for k in ("tittel", "beskr", "h1", "ingress", "kilde", "tilapp", "boks_h", "boks_p"):
+        if k in n:
+            n[k] = f(n[k])
+    n["faq"] = [(f(q), f(a)) for q, a in g["faq"]]
+    n["seksjoner"] = [(f(h), f(sql), mx, *rest) for h, sql, mx, *rest in g["seksjoner"]]
+    if n.get("oppskrift"):
+        n["oppskrift"] = (f(n["oppskrift"][0]), [f(x) for x in n["oppskrift"][1]])
+    return n
+
+
+def _kontroller(g):
+    assert len(g["tittel"]) <= 60, ("tittel for lang", len(g["tittel"]), g["tittel"])
+    assert len(g["beskr"]) <= 155, ("beskrivelse for lang", len(g["beskr"]), g["beskr"])
+    for felt in ("tittel", "beskr", "h1", "ingress", "kilde", "boks_p"):
+        assert "{" not in g.get(felt, ""), (felt, g.get(felt))
+    for q, a in g["faq"]:
+        assert not re.search(r"\{(?!topp:)", q + a), (q, a)
+
+
+def fyll_dynamisk(g, db, m, dato):
+    ant = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_antall ELSE vivino_count END"
+    tok = {}
+    if g["dynamisk"] == "nytt":
+        sti = _reg_sti(m)
+        try:
+            reg = json.loads(sti.read_text())
+            varer = reg["varer"]
+            assert reg.get("versjon") == 1 and isinstance(varer, dict)
+        except (OSError, ValueError, KeyError, AssertionError) as ex:
+            print(f"ADVARSEL: registeret {sti} kan ikke leses ({type(ex).__name__})")
+            return None
+        if reg.get("sist", "") < (dato - dt.timedelta(days=8)).isoformat():
+            print(f"ADVARSEL: registeret er ført til {reg.get('sist')}, katalogen er fra {dato}")
+            return None
+        kjopbare = {r[0]: r[1] for r in db.execute("SELECT code, selection FROM products WHERE buyable=1")}
+        def siden(d):
+            return [c for c, v in varer.items() if v.get("f") and v["f"] >= d.isoformat() and c in kjopbare]
+        nye = siden(dato.replace(day=1))
+        maned = len(nye) >= NY_MIN
+        fra = dato.replace(day=1) if maned else dato - dt.timedelta(days=30)
+        if not maned:
+            nye = siden(fra)
+        if not nye:
+            return None
+        basisutv = re.search(r"selection='([^']*)'", m["grunn"]).group(1)
+        basis = sum(1 for c in nye if kjopbare[c] == basisutv)
+        liste = ",".join("'" + c.replace("'", "") + "'" for c in nye)
+        godt = db.execute(f"""SELECT count(*) FROM products WHERE code IN ({liste}) AND volume_cl=75
+            AND category IN ('rødvin','hvitvin','rosévin','musserende_vin','perlende_vin') AND {ant} >= ?
+            AND vivino_rating IS NOT NULL""", (MIN_ANTALL,)).fetchone()[0]
+        tok = dict(mnd=m["måneder"][dato.month - 1], aar=dato.year, antall=len(nye), godt=godt, basis=basis,
+                   vindu=g["vindutekst"][0 if maned else 1], fra=m["dato"].format(d=fra.day, m=m["måneder"][fra.month - 1], y=fra.year),
+                   til=m["dato"].format(d=dato.day, m=m["måneder"][dato.month - 1], y=dato.year),
+                   basisbit=(g["basisbit"][0] if basis else g["basisbit"][1]).replace("{basis}", str(basis)))
+        g = _bytt(g, tok)
+        g["seksjoner"] = [(h, sql.replace("@NYE@", f"code IN ({liste})"), mx, *rest) for h, sql, mx, *rest in g["seksjoner"]]
+        g["ant_nye"], g["maned"] = len(nye), maned
+    else:      # gløgg: antall hentes med egne vilkår (g['tok_sql'] = {token: WHERE-vilkår})
+        for navn, vilkår in g["tok_sql"].items():
+            tok[navn] = db.execute(f"SELECT count(*) FROM products WHERE buyable=1 AND {vilkår}").fetchone()[0]
+        if not tok.get("antall"):
+            return None
+        g = _bytt(g, tok)
+    _kontroller(g)
+    return g
+
+
 def bygg_marked(kode, kat):
     m = MARKED[kode]
     db = sqlite3.connect(f"file:{Path(kat or m['kat']).resolve()}?mode=ro", uri=True)
     bygget = (db.execute("SELECT value FROM meta WHERE key='built_at'").fetchone() or [None])[0]
     dato = dt.date.fromisoformat(bygget[:10]) if bygget else dt.date.today()
     oversikt = []
+    gammel = {x["sti"]: x for x in json.loads((ROT / "guider.json").read_text())} if (ROT / "guider.json").exists() else {}
     for g in m["guider"]:
+        if g.get("dynamisk"):      # nyhets- og gløggsida: tekst og utvalg fylles fra katalogen og registeret
+            sti0 = f"{m['pre']}{g['slug']}/"
+            try:
+                g = fyll_dynamisk(g, db, m, dato)
+            except Exception as ex:      # en feil her skal aldri stoppe de andre guidene i ukekjøringen
+                print(f"ADVARSEL: {sti0} kunne ikke fylles ({type(ex).__name__}: {ex})")
+                g = None
+            if g is None:      # registeret mangler: behold siden og oppføringen som de er
+                print(f"ADVARSEL: {sti0} hoppet over (ingen register eller ingen nye viner), beholder forrige side")
+                if sti0 in gammel:
+                    oversikt.append(gammel[sti0])
+                continue
         tak = 8 if len(g["seksjoner"]) == 1 else 6      # 19.12: maks 8 viner per liste, 6 per liste når siden har flere
-        data = {s[0]: hent(db, m, s[1], min(s[2], tak), g=g, opt=(s[3] if len(s) > 3 else None)) for s in g["seksjoner"]}
+        data = {s[0]: hent(db, m, s[1], s[2] if (len(s) > 3 and s[3].get("ingen_tak")) else min(s[2], tak), g=g, opt=(s[3] if len(s) > 3 else None)) for s in g["seksjoner"]}
         ut = ROT / m["pre"] / g["slug"] / "index.html"
         ut.parent.mkdir(parents=True, exist_ok=True)
         og = lag_og(g, data, m, kode)

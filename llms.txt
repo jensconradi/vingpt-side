@@ -44,6 +44,8 @@ Pages
 - Norwegian page, how to search Vinmonopolet's wine range and see what is on the shelf in your store: https://vingpt.no/sok-i-vinmonopolets-varer/
 - Swedish guide, Bästa bubbel till nyår på Systembolaget – rankat efter betyg: https://vingpt.no/sv/nyar/
 - Swedish guide, Bästa champagne på Systembolaget – rankat efter betyg: https://vingpt.no/sv/champagne/
+- Swedish guide, Nyheter på Systembolaget – december 2026: https://vingpt.no/sv/nyheter-pa-systembolaget/
+- Swedish guide, Glögg på Systembolaget – sortiment och rött vin till glögg: https://vingpt.no/sv/glogg/
 - Swedish guide, Bästa alkoholfria vin på Systembolaget – rankat efter betyg: https://vingpt.no/sv/alkoholfritt-vin/
 - Swedish guide, Vin till julbord och julskinka – bäst betyg på Systembolaget: https://vingpt.no/sv/julbord/
 - Swedish guide, Vin till lax och fisk – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-lax/
@@ -61,6 +63,8 @@ Pages
 - Swedish guide, Vin till lamm och påsklamm – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-lamm/
 - Norwegian guide, Vin til julemat: ribbe, pinnekjøtt, fisk og kalkun: https://vingpt.no/vin-til-julemat/
 - Norwegian guide, Vin til ribbe – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-ribbe/
+- Norwegian guide, Nye viner på Vinmonopolet – desember 2026: https://vingpt.no/nytt-pa-vinmonopolet/
+- Norwegian guide, Gløgg fra Vinmonopolet – ferdig gløgg og rødvin å lage selv: https://vingpt.no/glogg/
 - Norwegian guide, Vin til pinnekjøtt – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-pinnekjott/
 - Norwegian guide, Vin til lam – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-lam/
 - Norwegian guide, Vin til torsk og fisk – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-torsk-og-fisk/
@@ -90,6 +94,8 @@ Pages
 - Norwegian guide, Vin til vegetarmat – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-vegetar/
 - English guide (Vinmonopolet, Norway), Christmas wine in Norway: ribbe, pinnekjøtt, cod, turkey: https://vingpt.no/en/christmas-wine-norway/
 - English guide (Vinmonopolet, Norway), Wine with ribbe – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-ribbe/
+- English guide (Vinmonopolet, Norway), New at Vinmonopolet – December 2026: https://vingpt.no/en/new-at-vinmonopolet/
+- English guide (Vinmonopolet, Norway), Mulled wine (gløgg) at Vinmonopolet – ready-made and DIY: https://vingpt.no/en/mulled-wine-gloegg/
 - English guide (Vinmonopolet, Norway), Wine with pinnekjøtt – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-pinnekjott/
 - English guide (Vinmonopolet, Norway), Wine with lamb – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-lamb/
 - English guide (Vinmonopolet, Norway), Wine with cod and fish – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-cod-and-fish/
