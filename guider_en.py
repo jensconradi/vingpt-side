@@ -105,6 +105,10 @@ EN["bobler-til-nyttarsaften"] = dict(
           "Kransekake is sweet, and the marzipan needs a wine with some sweetness to balance it. Choose demi-sec, semi seco, Asti or moscato rather than a completely dry brut, which can taste sour next to something sweet. The highest rated of the sweeter sparkling wines in the core range right now is {topp:Sparkling wine with sweetness for kransekake and dessert}."),
          ("What temperature and glass suit sparkling wine?",
           "Serve sparkling wine well chilled, around 6 to 8 degrees Celsius. That takes a few hours in the fridge, or about half an hour in a bucket of ice and water. A tulip-shaped glass or a narrow white wine glass gives better aroma than a flat coupe, and keeps the bubbles longer."),
+         ("Which wine goes with New Year's Eve dinner in Norway?",
+          "It depends on what is on the table. Turkey is the most common New Year's Eve dinner in Norway, usually with cream sauce and Waldorf salad; a full white such as chardonnay or a light, fruity red such as pinot noir suits it: [[vin-til-kylling-og-kalkun|Wine with chicken and turkey]]. For lobster and other shellfish, champagne or a fresh white: [[vin-til-skalldyr-og-reker|Wine with shellfish and shrimp]]. For beef tenderloin, a fuller red: [[vin-til-biff-og-storfe|Wine with steak and beef]]. For venison and other game: [[vin-til-elg-og-vilt|Wine with moose and game]]."),
+         ("Can I drink sparkling wine with the turkey?",
+          "Yes. A dry champagne or crémant has enough acidity for the cream sauce and enough body for the white meat, so it can follow the whole meal. Choose brut rather than the sweeter styles for the main course, and keep a wine with some sweetness for the kransekake."),
          ("Is there alcohol-free sparkling wine?",
           "Yes. We have a separate list of alcohol-free sparkling wines in the core range, ranked by rating: [[alkoholfri-vin|Best alcohol-free wine at Vinmonopolet]]. The bottle size is shown next to each wine, since some are small bottles."),
          BUTIKK])
@@ -255,6 +259,10 @@ EN["vin-til-kylling-og-kalkun"] = dict(
     sek=["Red wine for chicken and turkey under NOK 250", "White wine for chicken and turkey under NOK 250"],
     faq=[("Which wine goes with chicken?",
           "A round white wine such as chardonnay, or a light red such as pinot noir, suits most chicken dishes. Among the wines Vinmonopolet lists for white meat, {topp:White wine for chicken and turkey under NOK 250} (white) and {topp:Red wine for chicken and turkey under NOK 250} (red) have the highest ratings under NOK 250."),
+         ("Which wine goes with turkey on New Year's Eve?",
+          "In Norway the New Year's Eve turkey usually comes with cream sauce, Waldorf salad, Brussels sprouts and lingonberries or rowanberry jelly. The sauce and the trimmings decide the wine. A full white such as chardonnay stands up to the cream sauce. If you prefer red, choose a light, fruity red with soft tannins, such as pinot noir or gamay from Beaujolais, which goes well with the sweet and sharp trimmings. Powerful, tannic reds can drown out the white meat. The lists above show the best rated in both colours."),
+         ("Does champagne go with turkey?",
+          "Yes. A dry champagne or crémant has enough acidity for the cream sauce and can follow the whole meal. See [[bobler-til-nyttarsaften|Sparkling wine for New Year's Eve]] for the best rated."),
          ("What are the lists based on?",
           "Vinmonopolet states which dishes each wine suits. The food code covers chicken, turkey and other white meat. The lists show the wines with that category, from the core range, in 75 cl and with at least 300 ratings, sorted by rating."),
          BUTIKK])
