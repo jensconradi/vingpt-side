@@ -47,7 +47,7 @@ SIDER = {
   nav=[("#funksjoner", "Funksjoner"), ("#pris", "Pris"), ("#faq", "Spørsmål")],
   lofte="Hva er den beste vinen <em>din polbutikk</em> har inne?",
   ingress="VinGPT er en uavhengig vinapp for " + A("iPhone og Android", "iPhone") + " som rangerer vinene i din Vinmonopol-butikk etter vurderinger fra tusenvis av vinelskere. Velg butikken, se hva som står på hylla, spør sommelieren på vanlig norsk («rødvin til lam under 250 kr») og få beskjed når en vin går ned i pris eller er tilbake i hylla. På restauranten: ta bilde av vinkartet.",
-  knapp="Hent i App Store", krav=A("iPhone med iOS 17 eller nyere · Android 8 eller nyere · sommelieren svarer via nett", "iPhone med iOS 17 eller nyere · sommelieren svarer via nett · <a href=\"mailto:support.vingpt@vingpt.no?subject=VinGPT%20p%C3%A5%20Android&amp;body=Si%20ifra%20n%C3%A5r%20VinGPT%20kommer%20p%C3%A5%20Android.\">Android er på vei – si ifra</a>"),
+  knapp="Hent i App Store", krav=A("iPhone med iOS 17 eller nyere · Android 8 eller nyere · sommelieren svarer via nett", "iPhone med iOS 17 eller nyere · sommelieren svarer via nett · <a href=\"mailto:contact@vingpt.no?subject=VinGPT%20p%C3%A5%20Android&amp;body=Si%20ifra%20n%C3%A5r%20VinGPT%20kommer%20p%C3%A5%20Android.\">Android er på vei – si ifra</a>"),
   merker=["Din butikk, rangert", "Lager i din butikk", "Sommelier på norsk", "Uavhengig av Vinmonopolet", "Også i Sverige"],
   funk_h="Hva kan VinGPT hjelpe med?", funk_i="Alle Vinmonopolets butikker i hele Norge – du ser akkurat den du går til, og hva som står der nå.",
   kort=[("Hylla i din butikk, rangert", "Det som står i butikken du går til, sortert etter vurdering: de ti beste først, hele listen med VinGPT+. Søk på navn, eller filtrer på pris, vintype, land, drue, mat og alkohol. Én bryter viser bare det som står i hylla."),
@@ -93,9 +93,9 @@ SIDER = {
        ("Krever appen konto?", A("Nei. Ingen innlogging, ingen registrering, heller ikke for VinGPT+, som kjøpes gjennom App Store eller Google Play. Favoritter følger din egen iCloud (iPhone) eller Google-sikkerhetskopi (Android) automatisk.", "Nei. Ingen innlogging, ingen registrering, heller ikke for VinGPT+, som kjøpes gjennom App Store. Favoritter følger din egen iCloud automatisk.")),
        ("Er VinGPT en del av Vinmonopolet?", "Nei. VinGPT er en uavhengig app uten tilknytning til Vinmonopolet. Appen selger ikke alkohol, og du kan ikke kjøpe vin i den."),
        ("Finnes appen i Sverige?", "Ja, med Systembolagets butikker: <a href=\"sv/\">VinGPT för Sverige</a>."),
-       ("Finnes appen på Android?", A("Ja. <a href=\"" + NO_PLAY + "\">VinGPT på Google Play</a>, for Android 8 eller nyere, med de samme butikkene, vurderingene og sommelieren som på iPhone.", "Snart. Android-appen for Norge er sendt til Google Play og venter på godkjenning. <a href=\"mailto:support.vingpt@vingpt.no?subject=VinGPT%20p%C3%A5%20Android&amp;body=Si%20ifra%20n%C3%A5r%20VinGPT%20kommer%20p%C3%A5%20Android.\">Si ifra på e-post</a>, så får du beskjed når den er ute. Den svenske utgaven er allerede på <a href=\"" + SE_PLAY + "\">Google Play</a>.")),
+       ("Finnes appen på Android?", A("Ja. <a href=\"" + NO_PLAY + "\">VinGPT på Google Play</a>, for Android 8 eller nyere, med de samme butikkene, vurderingene og sommelieren som på iPhone.", "Snart. Android-appen for Norge er sendt til Google Play og venter på godkjenning. <a href=\"mailto:contact@vingpt.no?subject=VinGPT%20p%C3%A5%20Android&amp;body=Si%20ifra%20n%C3%A5r%20VinGPT%20kommer%20p%C3%A5%20Android.\">Si ifra på e-post</a>, så får du beskjed når den er ute. Den svenske utgaven er allerede på <a href=\"" + SE_PLAY + "\">Google Play</a>.")),
        ("Utgiver", "VinGPT utgis av Siphon AS (org.nr. 998 610 672), Jacob Aalls gate 14A, 0368 Oslo."),
-       ("Kontakt", "Tilbakemeldinger og feilrapporter: <a href=\"mailto:support.vingpt@vingpt.no\">support.vingpt@vingpt.no</a><br>(eller bruk «Send tilbakemelding» i appen — da følger versjon og katalogdato med automatisk).")],
+       ("Kontakt", "Tilbakemeldinger og feilrapporter: <a href=\"mailto:contact@vingpt.no\">contact@vingpt.no</a><br>(eller bruk «Send tilbakemelding» i appen — da følger versjon og katalogdato med automatisk).")],
   bunn=[("personvern/", "Personvernerklæring"), ("vilkar/", "Vilkår")], bunn_tekst="VinGPT er uavhengig av Vinmonopolet og selger ikke alkohol.",
   org_navn="VinGPT", land="NO", kategori="LifestyleApplication",
   appnavn="VinGPT: vin på lager nær deg", land_stotte="NO", os=A("iOS 17, Android 8", "iOS 17"), butikker=["https://apps.apple.com/no/app/id6796675360"] + A(["https://play.google.com/store/apps/details?id=no.vingpt.app"], []), valuta="NOK", tilbud=[("VinGPT+ måned", "39"), ("VinGPT+ år", "299")],
@@ -161,7 +161,7 @@ SIDER = {
        ("Finns appen i Norge?", "Ja, med Vinmonopolets butiker: <a href=\"../\">VinGPT for Norge</a>."),
        ("Finns appen för Android?", "Ja. <a href=\"" + SE_PLAY + "\">VinGPT på Google Play</a>, för Android 8 eller senare, med samma butiker, betyg och sommelier som på iPhone."),
        ("Utgivare", "VinGPT ges ut av Siphon AS (org.nr. 998 610 672), Jacob Aalls gate 14A, 0368 Oslo, Norge."),
-       ("Kontakt", "Feedback och felrapporter: <a href=\"mailto:support.vingpt@vingpt.no\">support.vingpt@vingpt.no</a><br>(eller använd ”Skicka feedback” i appen — då följer version och katalogdatum med automatiskt).")],
+       ("Kontakt", "Feedback och felrapporter: <a href=\"mailto:contact@vingpt.no\">contact@vingpt.no</a><br>(eller använd ”Skicka feedback” i appen — då följer version och katalogdatum med automatiskt).")],
   bunn=[("integritet/", "Integritetspolicy"), ("villkor/", "Villkor")], bunn_tekst="VinGPT är oberoende av Systembolaget och säljer inte alkohol.",
   org_navn="VinGPT", land="SE", kategori="LifestyleApplication",
   appnavn="VinGPT: vin i lager nära dig", land_stotte="SE", os="iOS 17, Android 8", butikker=["https://apps.apple.com/se/app/id6821568888", "https://play.google.com/store/apps/details?id=se.vingpt.app"], valuta="SEK", tilbud=[("VinGPT+ månad", "49"), ("VinGPT+ år", "349")],
@@ -223,9 +223,9 @@ SIDER = {
        ("What if the sommelier gives a wrong answer?", "From version 1.3.1 the sommelier answers with the Claude language model through our service, which stores nothing of the conversation; without a connection it answers with the app's own rules on the phone. It can only recommend products that actually exist in the range, and the reasoning next to each wine comes from the monopoly's own descriptions. If an answer is still wrong, tap thumbs down and tell us what was off — it helps a lot."),
        ("Does the app need an account?", "No. No sign-in, no registration, not for VinGPT+ either, which is bought through the App Store or Google Play. Favourites follow your own iCloud (iPhone) or Google backup (Android) automatically."),
        ("Is VinGPT part of Vinmonopolet or Systembolaget?", "No. VinGPT is an independent app with no ties to either monopoly. The app does not sell alcohol, and you cannot buy wine in it."),
-       ("Is there an Android version?", A("Yes, on Google Play for Android 8 or later: <a href=\"" + NO_PLAY + "\">VinGPT for Norway</a> and <a href=\"" + SE_PLAY + "\">VinGPT for Sweden</a>, with the same stores, ratings and sommelier as on iPhone.", "Yes for Sweden: <a href=\"" + SE_PLAY + "\">VinGPT for Sweden on Google Play</a>, for Android 8 or later. The Norwegian Android app has been submitted to Google Play and is awaiting approval. <a href=\"mailto:support.vingpt@vingpt.no?subject=VinGPT%20on%20Android&amp;body=Let%20me%20know%20when%20VinGPT%20comes%20to%20Android.\">Tell us by email</a> and we will let you know when it is out.")),
+       ("Is there an Android version?", A("Yes, on Google Play for Android 8 or later: <a href=\"" + NO_PLAY + "\">VinGPT for Norway</a> and <a href=\"" + SE_PLAY + "\">VinGPT for Sweden</a>, with the same stores, ratings and sommelier as on iPhone.", "Yes for Sweden: <a href=\"" + SE_PLAY + "\">VinGPT for Sweden on Google Play</a>, for Android 8 or later. The Norwegian Android app has been submitted to Google Play and is awaiting approval. <a href=\"mailto:contact@vingpt.no?subject=VinGPT%20on%20Android&amp;body=Let%20me%20know%20when%20VinGPT%20comes%20to%20Android.\">Tell us by email</a> and we will let you know when it is out.")),
        ("Publisher", "VinGPT is published by Siphon AS (Norwegian org. no. 998 610 672), Jacob Aalls gate 14A, 0368 Oslo, Norway."),
-       ("Contact", "Feedback and bug reports: <a href=\"mailto:support.vingpt@vingpt.no\">support.vingpt@vingpt.no</a><br>(or use “Send feedback” in the app — the version and catalogue date come along automatically).")],
+       ("Contact", "Feedback and bug reports: <a href=\"mailto:contact@vingpt.no\">contact@vingpt.no</a><br>(or use “Send feedback” in the app — the version and catalogue date come along automatically).")],
   bunn=[("../personvern/", "Privacy policy (Norwegian)"), ("../sv/integritet/", "Privacy policy (Swedish)"), ("../vilkar/", "Terms (Norwegian)"), ("../sv/villkor/", "Terms (Swedish)")], bunn_tekst="VinGPT is independent of Vinmonopolet and Systembolaget and does not sell alcohol.",
   org_navn="VinGPT", land="NO", kategori="LifestyleApplication",
   appnavn="VinGPT", land_stotte="NO, SE", os="iOS 17, Android 8", butikker=["https://apps.apple.com/no/app/id6796675360", "https://apps.apple.com/se/app/id6821568888", "https://play.google.com/store/apps/details?id=se.vingpt.app"] + A(["https://play.google.com/store/apps/details?id=no.vingpt.app"], []),
@@ -272,7 +272,7 @@ def skjerm_html(d):
 
 IKKE_SPORSMAL = {"Utgiver", "Kontakt", "Utgivare", "Publisher", "Contact"}
 UTGIVER = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{DOM}/#utgiver", "name": "Siphon AS",
-           "url": f"{DOM}/", "logo": f"{DOM}/ikon-512.png", "email": "support.vingpt@vingpt.no",
+           "url": f"{DOM}/", "logo": f"{DOM}/ikon-512.png", "email": "contact@vingpt.no",
            "address": {"@type": "PostalAddress", "streetAddress": "Jacob Aalls gate 14A", "postalCode": "0368", "addressLocality": "Oslo", "addressCountry": "NO"},
            "sameAs": ["https://virksomhet.brreg.no/nb/oppslag/enheter/998610672"]}
 NETTSTED = {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{DOM}/#nettsted", "name": "VinGPT", "url": f"{DOM}/",
@@ -701,7 +701,7 @@ Key facts
 - VinGPT+ (from version 1.4.0): the whole list for the store, bottle counts and the nearest stores with the wine, the sommelier's full answer, every match on a scanned wine list with help choosing, the price-drop list, the whole "New in your store" list, an alert when a favourite is back on the shelf and "Tell me" on up to 20 wines. Norway: 39 NOK a month or 299 NOK a year. Sweden: 49 SEK a month or 349 SEK a year. The yearly plan has a 14-day trial. Bought, managed and cancelled in the App Store or Google Play. iPhone users who downloaded the app before version 1.4.0 keep everything without a subscription.
 - Nothing to sign up for. Favourites sync through the user's own iCloud (iPhone) or Google backup (Android).
 - Telemetry is anonymous aggregated counters without any device identifier; see the privacy policy.
-- Publisher: Siphon AS, org. no. 998 610 672, Jacob Aalls gate 14A, 0368 Oslo, Norway. Support: support.vingpt@vingpt.no
+- Publisher: Siphon AS, org. no. 998 610 672, Jacob Aalls gate 14A, 0368 Oslo, Norway. Support: contact@vingpt.no
 
 Pages
 - Norwegian front page: {DOM}/
