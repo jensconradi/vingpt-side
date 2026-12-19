@@ -1127,7 +1127,8 @@ def bygg_marked(kode, kat):
     dato = dt.date.fromisoformat(bygget[:10]) if bygget else dt.date.today()
     oversikt = []
     for g in m["guider"]:
-        data = {s[0]: hent(db, m, *s[1:], g=g) for s in g["seksjoner"]}
+        tak = 8 if len(g["seksjoner"]) == 1 else 6      # 19.12: maks 8 viner per liste, 6 per liste når siden har flere
+        data = {s[0]: hent(db, m, s[1], min(s[2], tak), g=g) for s in g["seksjoner"]}
         ut = ROT / m["pre"] / g["slug"] / "index.html"
         ut.parent.mkdir(parents=True, exist_ok=True)
         og = lag_og(g, data, m, kode)
