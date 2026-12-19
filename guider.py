@@ -850,6 +850,55 @@ GUIDER_SV += [
 ]
 
 
+# Grensesida (19.12.2026, Jens): norsk veiledning om Systembolagets butikker ved grensen. Svensk katalog (lesende), priser i SEK,
+# bare norsk. Ingen toll-/kvoteinformasjon, ingen prissammenligning mellom landene. Stjernen (*) = «kommer i neste versjon»
+# (samme konvensjon som forsiden); fjern den ved å sette GRENSE_NESTE = False (1.5.0 live), så bygg på nytt.
+GRENSE_NESTE = True
+_GS = "*" if GRENSE_NESTE else ""
+_GNOTAT = " * Kommer i neste versjon av iPhone-appen." if GRENSE_NESTE else ""
+_GFRA = "fra neste versjon av iPhone-appen" if GRENSE_NESTE else "i iPhone-appen"
+GRENSEBUTIKKER = [   # (navn, sted, adresse, breddegrad) fra appens liste (VinGPT/App/Marked/Marked+data.swift), sør til nord
+    ("Grebbestad", "Grebbestad", "Sältevägen 3", 58.692307), ("Ed", "Ed", "Delesgatan 7", 58.912167),
+    ("Strömstad City", "Strömstad", "Oslovägen 7", 58.939976), ("Strömstad Köpcenter", "Strömstad", "Oslovägen 56", 58.947312),
+    ("Bengtsfors", "Bengtsfors", "Berglunds Gränd 1", 59.029293), ("Årjäng", "Årjäng", "Storgatan 47", 59.391698),
+    ("Arvika", "Arvika", "Storgatan 23", 59.654173), ("Charlottenberg", "Charlottenberg", "Helga Görlins gata 1", 59.881414),
+    ("Torsby", "Torsby", "Nya Torget 3", 60.135073), ("Sälen", "Sälen", "Hagvägen 8", 61.155423),
+    ("Idre", "Idre", "HSB vägen 1", 61.858055), ("Funäsdalen", "Funäsdalen", "Sjöängsvägen 2", 62.548502),
+    ("Åre", "Åre", "Årevägen 49", 63.395497), ("Hemavan", "Hemavan", "Blå Vägen 35", 65.818996)]
+assert len(GRENSEBUTIKKER) == 14 and [b[3] for b in GRENSEBUTIKKER] == sorted(b[3] for b in GRENSEBUTIKKER)
+_GLISTE = ('<h2>De 14 butikkene, fra sør til nord</h2>\n<ul class="butikker">\n'
+           + "\n".join(f'<li><span>{html.escape(n)}</span><small>{html.escape(s)} · {html.escape(a)}</small></li>' for n, s, a, _b in GRENSEBUTIKKER) + "\n</ul>\n")
+_GNAVN = ", ".join(n for n, *_ in GRENSEBUTIKKER[:-1]) + " og " + GRENSEBUTIKKER[-1][0]
+
+GUIDER_NO += [
+  dict(slug="systembolaget-ved-grensen", kort="Systembolaget ved grensen", kun_no=True,
+       m_over=dict(kat="/Applications/vingpt/VinGPT/Resources-SE/catalog.sqlite", krone="sek",
+                   grunn="buyable=1 AND selection='Fast sortiment' AND vivino_rating IS NOT NULL AND vivino_count >= ? AND volume_cl = 75",
+                   urlpre="", utvalgsnavn={},
+                   land_om={"Italien": "Italia", "Spanien": "Spania", "Australien": "Australia", "Brasilien": "Brasil", "Grekland": "Hellas", "Kroatien": "Kroatia", "Nya Zeeland": "New Zealand", "Rumänien": "Romania", "Sydafrika": "Sør-Afrika", "Ungern": "Ungarn", "Österrike": "Østerrike", "Georgien": "Georgia", "Libanon": "Libanon", "Moldavien": "Moldova"},
+                   distr_om={"Venetien": "Veneto", "Rhonedalen": "Rhône", "Loiredalen": "Loire", "Sicilien": "Sicilia", "Lombardiet": "Lombardia", "Kampanien": "Campania", "Apulien": "Puglia", "Umbrien": "Umbria", "Latium": "Lazio", "Abruzzerna": "Abruzzo", "Kalifornien": "California", "Galicien": "Galicia", "Katalonien": "Cataluña", "Baskien": "Baskerland", "Balearerna": "Balearene", "Kastilien-León": "Castilla y León", "Kastilien-La Mancha": "Castilla-La Mancha", "Frankrike sydväst": "Sørvest-Frankrike", "Península de Setúbal": "Setúbal", "Région del Sur": "Región del Sur"},
+                   bunn_tekst="VinGPT er uavhengig av Vinmonopolet og Systembolaget og selger ikke alkohol. Vurderingene kommer fra tusenvis av vanlige vinelskere, ikke fra en enkelt anmelder."),
+       tittel="Handle vin på Systembolaget ved grensen – best vurdert",
+       beskr="De 14 Systembolaget-butikkene ved den norske grensen, og de best vurderte vinene i Systembolagets faste sortiment, med priser i SEK.",
+       h1="Handle vin på Systembolaget ved grensen",
+       ingress="Systembolaget er den svenske butikkjeden for vin, øl og brennevin. Langs grensen mot Norge ligger 14 av butikkene, fra Grebbestad og Strömstad i sør til Hemavan i nord. Her er butikkene, og de best vurderte vinene i Systembolagets faste sortiment, vinene som er i sortimentet hele året, delt etter farge. Hva som står på hylla i en bestemt butikk varierer, og er ikke med her. Prisene er i svenske kroner (SEK).",
+       kilde="Alle vinene på siden er fra Systembolagets faste sortiment. Listene gjelder hele sortimentet, ikke lageret i én bestemt butikk. Prisene er i SEK.",
+       krav="Priser og vurderinger oppdatert {dato}. Minst {min} vurderinger per vin. Alle viner i 75 cl.",
+       tilapp="Se hvordan du velger en grensebutikk i VinGPT+ →",
+       fore=_GLISTE,
+       seksjoner=[("Rødvin", "category='rødvin'", 6), ("Hvitvin", "category='hvitvin'", 6),
+                  ("Musserende vin", "category='musserende_vin'", 6), ("Rosévin", "category='rosévin'", 6)],
+       oppskrift=("Slik hjelper VinGPT+ deg ved grensen" + _GS,
+                  ["I iPhone-appen velger du butikk under «Systembolaget ved grensen» i butikkvelgeren. Der ser du de best vurderte vinene i den butikken, med svenske priser i SEK, rangert på samme måte som listene her. Med ett trykk er du tilbake i din norske Vinmonopol-butikk. Funksjonen er en del av VinGPT+." + _GNOTAT]),
+       boks_h="Se vinene i grensebutikken før du kjører" + _GS,
+       boks_p="Listene her gjelder Systembolagets hele faste sortiment. Med VinGPT+ på iPhone velger du en av de 14 butikkene ved grensen og ser de best vurderte vinene der, med priser i SEK, og bytter tilbake til din norske butikk med ett trykk." + _GNOTAT,
+       faq=[("Hvilke Systembolaget-butikker ligger nær grensen?", "VinGPT har 14 butikker langs grensen mot Norge, fra sør til nord: " + _GNAVN + ". Strömstad har to butikker, Strömstad City og Strömstad Köpcenter. Adressene står i listen over."),
+            ("Kan jeg se hva som står på hylla før jeg kjører?", "Ja, " + _GFRA + ", med VinGPT+. Under «Systembolaget ved grensen» i butikkvelgeren velger du en av de 14 butikkene og ser de best vurderte vinene der. Listene på denne siden gjelder Systembolagets faste sortiment og viser ikke hva en bestemt butikk har inne."),
+            ("Er prisene i SEK?", "Ja. Systembolaget priser i svenske kroner, og prisene på denne siden og i appen er i SEK, slik de sto i katalogen den dagen siden ble oppdatert. Prisene kan endre seg, så se prisen på hylla eller i butikken."),
+            ("Hvor kommer vurderingene fra?", "Fra tusenvis av vanlige vinelskere som har gitt vinen en karakter, ikke fra én anmelder. Siden viser bare viner med minst 300 vurderinger, og antallet står ved hver vin."),
+            ("Er VinGPT en del av Systembolaget eller Vinmonopolet?", "Nei. VinGPT er en uavhengig app og har ingen tilknytning til Systembolaget eller Vinmonopolet. Appen selger ikke alkohol.")]),
+]
+
 GUIDER_NO.insert(0, GUIDER_NO.pop(next(i for i, g in enumerate(GUIDER_NO) if g["slug"] == "vin-til-julemat")))   # oversikten først
 for _liste, _etter, _slug in ((GUIDER_NO, "cremant-cava-prosecco", "alkoholfri-vin"), (GUIDER_SV, "champagne", "alkoholfritt-vin")):
     _liste.insert(1 + next(i for i, g in enumerate(_liste) if g["slug"] == _etter), _liste.pop(next(i for i, g in enumerate(_liste) if g["slug"] == _slug)))
@@ -867,6 +916,8 @@ def _bygg_en(guider_no):
     glink = re.compile(r"\[\[([^|\]]+)\|")
     ut = []
     for g in guider_no:
+        if g.get("kun_no"):      # kun norsk (ingen engelsk tvilling)
+            continue
         e = EN[g["slug"]]
         assert len(e["sek"]) == len(g["seksjoner"]) and len(e["faq"]) == len(g["faq"]), g["slug"]
         n = copy.deepcopy(g)
@@ -1150,6 +1201,8 @@ def hent_liste(db, m, vilkår, maks, opt):
 def kr(p, m):
     if m["krone"] == "en":      # «NOK 189.90»
         return f"NOK {p:.2f}"
+    if m["krone"] == "sek":      # «199 SEK» (norsk side med svenske priser)
+        return f"{p:.0f} SEK" if p == int(p) else f"{p:.2f} SEK".replace(".", ",")
     if m["krone"] == "no":      # «kr 189,90» som hos polet
         return f"kr {p:.2f}".replace(".", ",")
     return f"{p:.0f} kr" if p == int(p) else f"{p:.2f} kr".replace(".", ",")
@@ -1183,7 +1236,7 @@ def side(g, data, dato, m, alle, kode, og=None):
         rader = []
         for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat, vol, utv, *ekstra) in enumerate(viner, 1):
             ekstra = ekstra[0] if ekstra else ""
-            opphav = ", ".join(x for x in ((LAND_EN.get(land, land), DISTRIKT_EN.get(distr, distr)) if en else (land, distr)) if x)
+            opphav = ", ".join(x for x in ((LAND_EN.get(land, land), DISTRIKT_EN.get(distr, distr)) if en else (m.get("land_om", {}).get(land, land), m.get("distr_om", {}).get(distr, distr))) if x)
             årtekst = f" {år}" if år and not ((m["lang"] == "nb" or m.get("polet")) and str(år) in n) else ""   # polet har årgangen i navnet
             antall = (f"{ant:,}" if en else f"{ant:,}".replace(",", " ")) if ant else ""
             utvnavn = m.get("utvalgsnavn", {}).get(utv, utv) if opt.get("utvalg") else ""      # vises bare på lister utenfor basisen
@@ -1241,6 +1294,8 @@ def side(g, data, dato, m, alle, kode, og=None):
         oh, oa = g["oppskrift"]
         oppskrift = f"\n<h2>{e(oh)}</h2>\n" + "\n".join(f"<p>{e(x)}</p>" for x in oa) + "\n"
     mercss = ".guide .mer { margin:-1.2em 0 2em; }\n" if g.get("lenker") else ""
+    if g.get("fore"):
+        mercss += ".guide .butikker { list-style:none; padding:0; margin:0 0 2em; }\n.guide .butikker li { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.08); }\n.guide .butikker small { color:var(--dempet); font-size:.85rem; }\n"
     if any(len(s) > 3 and s[3].get("notat") for s in g["seksjoner"]):
         mercss += ".guide .notat { margin:-.3em 0 1em; color:var(--dempet); font-size:.9rem; }\n"
     return f"""<!doctype html>
@@ -1322,7 +1377,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 <p class="krav">{krav}</p>
 <p class="tilapp"><a href="#app">{g.get('tilapp', m['tilapp'])}</a></p>
 
-{chr(10).join(deler)}
+{g.get("fore", "")}{chr(10).join(deler)}
 {oppskrift}
 <div class="ruta" id="app">
 <div class="ruta-tekst">
@@ -1454,12 +1509,18 @@ def bygg_marked(kode, kat):
                 if sti0 in gammel:
                     oversikt.append(gammel[sti0])
                 continue
+        mg, dbg, datog = m, db, dato
+        if g.get("m_over"):      # guide med eget grunnlag (grensesida: svensk katalog på norsk side)
+            mg = {**m, **g["m_over"]}
+            dbg = sqlite3.connect(f"file:{Path(mg['kat']).resolve()}?mode=ro&immutable=1", uri=True)
+            bg = (dbg.execute("SELECT value FROM meta WHERE key='built_at'").fetchone() or [None])[0]
+            datog = dt.date.fromisoformat(bg[:10]) if bg else dato
         tak = 8 if len(g["seksjoner"]) == 1 else 6      # 19.12: maks 8 viner per liste, 6 per liste når siden har flere
-        data = {s[0]: hent(db, m, s[1], s[2] if (len(s) > 3 and s[3].get("ingen_tak")) else min(s[2], tak), g=g, opt=(s[3] if len(s) > 3 else None)) for s in g["seksjoner"]}
+        data = {s[0]: hent(dbg, mg, s[1], s[2] if (len(s) > 3 and s[3].get("ingen_tak")) else min(s[2], tak), g=g, opt=(s[3] if len(s) > 3 else None)) for s in g["seksjoner"]}
         ut = ROT / m["pre"] / g["slug"] / "index.html"
         ut.parent.mkdir(parents=True, exist_ok=True)
-        og = lag_og(g, data, m, kode)
-        ut.write_text(side(g, data, dato, m, m["guider"], kode, og))
+        og = lag_og(g, data, mg, kode)
+        ut.write_text(side(g, data, datog, mg, m["guider"], kode, og))
         print("skrev", ut.relative_to(ROT), {k: len(v) for k, v in data.items()})
         oppf = {"marked": kode, "sti": f"{m['pre']}{g['slug']}/", "kort": g["kort"], "tittel": g["tittel"]}
         if g.get("no_slug"):
