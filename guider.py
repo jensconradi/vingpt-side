@@ -17,7 +17,7 @@ butikker eller kan bestille dit). Minst 300 vurderinger. Måtehold: ingen oppfor
 ingen «billigst per liter»; på norsk heller ingen «tilbud/kupp/billig» (alkoholreklameforbudet).
 Oppfriskning: se docs i hovedrepoet (ukentlig kjøring etter katalogbyggene er IKKE koblet på ennå).
 """
-import datetime as dt, html, json, sqlite3, sys
+import datetime as dt, html, json, re, sqlite3, sys
 from pathlib import Path
 
 ROT = Path(__file__).parent
@@ -35,7 +35,7 @@ MARKED = {
     play="https://play.google.com/store/apps/details?id=se.vingpt.app&referrer=utm_source%3Dguide-{slug}",
     og="/bilder/sv/kort.jpg", appnode="/sv/#app", rot="/sv/", personvern=("integritet", "Integritetspolicy"),
     måneder=["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
-    dato="{d} {m} {y}", vurd="betyg", krone="sv", urlpre="",
+    dato="{d} {m} {y}", vurd="betyg", krone="sv", urlpre="", utvalgsnavn={"Ordervaror": "Beställningssortiment", "Tillfälligt sortiment": "Tillfälligt sortiment"},
     kilde="Alla viner på sidan kommer från Systembolagets fasta sortiment – vinerna Systembolaget har i sortimentet året runt och som du kan köpa i butik eller beställa till din butik.",
     om="Om appen", krav="Priser och betyg uppdaterade {dato}. Minst {min} betyg per vin. Alle viner i 75 cl.".replace("Alle", "Alla"),
     tilapp="Se vilka av vinerna din egen butik har i lager →",
@@ -80,6 +80,7 @@ MARKED = {
     og="/godvin/kort.jpg", appnode="/#app", rot="/en/", personvern=("personvern", "Privacy policy (Norwegian)"), pvhref="../../personvern/",
     måneder=["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     dato="{d} {m} {y}", vurd="ratings", krone="en", urlpre="https://www.vinmonopolet.no", polet=True, ktall="en",
+    utvalgsnavn={"Bestillingsutvalget": "Order range", "Tilleggsutvalget": "Extended range", "Spesialutvalg": "Special selection"},
     kilde="All wines on this page are from Vinmonopolet's core range (basisutvalget): the wines the state-owned wine shop stocks all year, which you can buy in store or order in to your store. Vinmonopolet, often just called «polet», is the only place in Norway where you can buy wine to take home.",
     om="About the app", se_hele="See the full guide", krav="Last updated {dato}. At least {min} ratings per wine. All wines in 75 cl.",
     tilapp="See what is on the shelf in your store in VinGPT →",
@@ -125,17 +126,22 @@ GUIDER_SV = [
        tittel="Bästa champagne på Systembolaget – rankat efter betyg",
        beskr="Champagne i Systembolagets fasta sortiment, rankad efter betyg från tusentals vindrickare och delad efter pris. Med förklaring av brut och årgång.",
        h1="Bästa champagne på Systembolaget",
-       ingress="Champagne är mousserande vin från Champagne-området i Frankrike, gjort med traditionell metod. Här är champagnerna i Systembolagets fasta sortiment, rankade efter betyg från tusentals vanliga vindrickare och delade i prisgrupper så att du kan jämföra inom den prisklass du har i tankarna. De flesta är brut utan årgång, husets fasta stil; några är årgångschampagne från ett enskilt år, och rosé-champagne har en egen lista. Fast sortiment finns i många butiker och kan beställas till din butik.",
+       ingress="Champagne är mousserande vin från Champagne-området i Frankrike, gjort med traditionell metod. Här är champagnerna i Systembolagets fasta sortiment, rankade efter betyg från tusentals vanliga vindrickare och delade i prisgrupper så att du kan jämföra inom den prisklass du har i tankarna. De flesta är brut utan årgång, husets fasta stil; några är årgångschampagne från ett enskilt år, och rosé-champagne har en egen lista. Prisgrupperna och rosélistan bygger på fasta sortimentet, som finns i många butiker och kan beställas till din butik. Listan längst ner, prestigechampagne över 2 649 kr, hämtas från andra sortiment och beställs eller finns i utvalda butiker.",
        seksjoner=[("Champagne under 350 kr", "category='musserende_vin' AND district='Champagne' AND price <= 350", 8),
                   ("Champagne från 350 till 500 kr", "category='musserende_vin' AND district='Champagne' AND price > 350 AND price <= 500", 10),
                   ("Champagne över 500 kr", "category='musserende_vin' AND district='Champagne' AND price > 500", 10),
-                  ("Rosé-champagne", "category='musserende_vin' AND district='Champagne' AND (name LIKE '%Rosé%' OR name LIKE '%Rosée%')", 8)],
+                  ("Rosé-champagne", "category='musserende_vin' AND district='Champagne' AND (name LIKE '%Rosé%' OR name LIKE '%Rosée%')", 8),
+                  # Utanför fasta sortimentet (19.12.2026, Jens): 4:e elementet byter ut sortimentsvillkoret för listan.
+                  ("Prestigechampagne", "category='musserende_vin' AND district='Champagne' AND price > 2649", 8,
+                   dict(utvalg=("Ordervaror", "Tillfälligt sortiment"), min=1000, unik=True,
+                        notat="Finns inte i fasta sortimentet: beställ eller hitta i utvalda butiker. Kolla lager i appen."))],
        faq=[("Vilken champagne har högst betyg i fasta sortimentet?", "Högst betyg under 350 kr har {topp:Champagne under 350 kr} just nu, mellan 350 och 500 kr {topp:Champagne från 350 till 500 kr}, och över 500 kr {topp:Champagne över 500 kr}. Bland rosé-champagnerna ligger {topp:Rosé-champagne} högst."),
+            ("Vilken prestigechampagne har högst betyg?", "Av prestigechampagnerna över 2 649 kr har {topp:Prestigechampagne} högst betyg just nu. De finns inte i fasta sortimentet: de beställs eller finns i utvalda butiker, så kolla lager i appen innan du åker."),
             ("Vad gör ett mousserande vin till champagne?", "Namnet är skyddat. Champagne måste komma från det avgränsade området Champagne i Frankrike, göras på druvorna chardonnay, pinot noir och pinot meunier, och få sin mousse genom att den andra jäsningen sker på flaskan (traditionell metod). Mousserande vin från andra platser får inte kallas champagne, även om det görs på samma sätt."),
             ("Vad är skillnaden på champagne med och utan årgång?", "Champagne utan årgång är en blandning av flera skördeår, så att huset kan hålla samma stil år efter år, och måste ligga minst 15 månader innan den släpps. Årgångschampagne (millésime) kommer från ett enskilt skördeår, görs bara i bra år och måste ligga minst tre år. Den har ofta mer djup och mognad och kostar oftast mer."),
             ("Vad betyder brut nature, extra brut och brut?", "Det säger hur mycket socker som tillsatts på slutet, räknat i gram per liter. Brut nature har inget tillsatt socker (under 3 gram), extra brut har upp till 6 gram och brut under 12 gram. Brut är den vanligaste stilen. Extra dry (12 till 17 gram) och demi-sec (32 till 50 gram) är sötare. Blanc de blancs betyder att champagnen bara är gjord på vita druvor, oftast chardonnay."),
             ("Hur länge håller champagne efter öppning?", "Med en propp för mousserande vin i kylskåpet håller den oftast en till tre dagar, men bubblorna försvagas gradvis, så den smakar bäst samma dag. Oöppnad kan champagne utan årgång ligga några år, och årgångschampagne längre, helst mörkt och svalt."),
-            ("Vad bygger listorna på?", "Listorna visar champagne i Systembolagets fasta sortiment, i 75 cl och med minst 300 betyg, sorterade efter betyg. Blanc de blancs har för få viner med tillräckligt många betyg för en egen lista."),
+            ("Vad bygger listorna på?", "Prisgrupperna visar champagne i Systembolagets fasta sortiment, i 75 cl och med minst 300 betyg, sorterade efter betyg. Prestigelistan visar champagne över 2 649 kr från beställningssortimentet och det tillfälliga sortimentet, i 75 cl och med minst 1 000 betyg; varje cuvée står bara en gång. Blanc de blancs har för få viner med tillräckligt många betyg för en egen lista."),
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och ser vilka av vinerna som finns i lager där, rankade efter betyg.")]),
   dict(slug="julbord", kort="Vin till julbordet",
        tittel="Vin till julbord och julskinka – bäst betyg på Systembolaget",
@@ -269,16 +275,21 @@ GUIDER_NO = [
        tittel="Beste champagne på Vinmonopolet – best vurdert",
        beskr="Champagne i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere, delt etter pris. Med forklaring på brut, årgang og lagring.",
        h1="Beste champagne på Vinmonopolet",
-       ingress="Champagne er musserende vin fra Champagne-området i Frankrike, laget etter tradisjonell metode. Her er champagnene i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere og delt i tre prisgrupper, slik at du kan sammenligne innenfor den prisklassen du har i tankene. De fleste er brut uten årgang, huset sin faste stil; noen få er årgangschampagne fra ett enkelt år. " + BASIS_NO,
+       ingress="Champagne er musserende vin fra Champagne-området i Frankrike, laget etter tradisjonell metode. Her er champagnene i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere og delt i tre prisgrupper, slik at du kan sammenligne innenfor den prisklassen du har i tankene. De fleste er brut uten årgang, huset sin faste stil; noen få er årgangschampagne fra ett enkelt år. Prisgruppene bygger på basisutvalget, som de fleste butikker har eller kan bestille til butikken. Lista nederst, prestisjechampagne over 800 kr, er hentet fra andre utvalg og må bestilles eller finnes i utvalgte butikker.",
        seksjoner=[("Champagne under 400 kr", "category='musserende_vin' AND district='Champagne' AND price <= 400", 8),
                   ("Champagne fra 400 til 500 kr", "category='musserende_vin' AND district='Champagne' AND price > 400 AND price <= 500", 8),
-                  ("Champagne over 500 kr", "category='musserende_vin' AND district='Champagne' AND price > 500", 10)],
-       faq=[("Hvilken champagne har høyest vurdering i basisutvalget?", "Høyest vurdering under 400 kr har {topp:Champagne under 400 kr} akkurat nå, mellom 400 og 500 kr {topp:Champagne fra 400 til 500 kr}, og over 500 kr {topp:Champagne over 500 kr}."),
+                  ("Champagne fra 500 til 800 kr", "category='musserende_vin' AND district='Champagne' AND price > 500 AND price <= 800", 10),
+                  # Eneste liste utenfor basisutvalget (19.12.2026, Jens): 4. element overstyrer utvalgsvilkåret for seksjonen.
+                  ("Prestisjechampagne", "category='musserende_vin' AND district='Champagne' AND price > 800", 8,
+                   dict(utvalg=("Bestillingsutvalget", "Tilleggsutvalget", "Spesialutvalg"), min=1000, unik=True,
+                        notat="Disse er ikke i basisutvalget: de må bestilles eller finnes i utvalgte butikker. Sjekk lager i appen."))],
+       faq=[("Hvilken champagne har høyest vurdering i basisutvalget?", "Høyest vurdering under 400 kr har {topp:Champagne under 400 kr} akkurat nå, mellom 400 og 500 kr {topp:Champagne fra 400 til 500 kr}, og fra 500 til 800 kr {topp:Champagne fra 500 til 800 kr}."),
+            ("Hvilken prestisjechampagne har høyest vurdering?", "Av prestisjechampagnene over 800 kr har {topp:Prestisjechampagne} høyest vurdering akkurat nå. Disse vinene er ikke i basisutvalget: de må bestilles eller finnes i utvalgte butikker, så sjekk lager i appen før du drar."),
             ("Hva gjør en musserende vin til champagne?", "Navnet er beskyttet. Champagne må komme fra det avgrensede området Champagne i Frankrike, lages av druene chardonnay, pinot noir og pinot meunier, og få sin musserende kraft ved at den andre gjæringen skjer på flasken (tradisjonell metode). Musserende vin fra andre steder kan ikke kalles champagne, selv om den lages på samme måte."),
             ("Hva er forskjellen på champagne med og uten årgang?", "Champagne uten årgang er en blanding av flere høstår, slik at huset kan holde samme stil fra år til år, og må ligge minst 15 måneder før den slippes. Årgangschampagne (millésime) kommer fra ett enkelt høstår, lages bare i gode år og må ligge minst tre år. Den har ofte mer dybde og modenhet, og koster som regel mer."),
             ("Hva betyr brut nature, extra brut og brut?", "Det sier hvor mye sukker som er tilsatt til slutt, regnet i gram per liter. Brut nature har ikke tilsatt sukker (under 3 gram), extra brut har inntil 6 gram og brut under 12 gram. Brut er den vanligste stilen. Extra dry (12 til 17 gram) og demi-sec (32 til 50 gram) er søtere. Blanc de blancs betyr at champagnen kun er laget av hvite druer, vanligvis chardonnay."),
             ("Hvor lenge holder champagne seg etter åpning?", "Med en propp for musserende vin i kjøleskapet holder den seg som regel i en til tre dager, men boblene svekkes gradvis, så den smaker best samme dag. Uåpnet kan champagne uten årgang ligge i noen år, og årgangschampagne lenger, helst mørkt og kjølig."),
-            ("Hva bygger listene på?", "Listene viser champagne i Vinmonopolets basisutvalg, i 75 cl og med minst 300 vurderinger, sortert etter vurdering. Rosé- og blanc de blancs-champagne har for få viner med nok vurderinger til egne lister."),
+            ("Hva bygger listene på?", "Prisgruppene viser champagne i Vinmonopolets basisutvalg, i 75 cl og med minst 300 vurderinger, sortert etter vurdering. Prestisjelisten viser champagne over 800 kr fra bestillingsutvalget, tilleggsutvalget og spesialutvalget, i 75 cl og med minst 1000 vurderinger; hver cuvée står bare én gang. Rosé- og blanc de blancs-champagne har for få viner med nok vurderinger til egne lister."),
             BUTIKK_FAQ_NO]),
   dict(slug="cremant-cava-prosecco", kort="Crémant, cava eller prosecco",
        tittel="Crémant, cava eller prosecco? Beste bobler under 250 kr",
@@ -735,7 +746,8 @@ def _bygg_en(guider_no):
         assert len(e["sek"]) == len(g["seksjoner"]) and len(e["faq"]) == len(g["faq"]), g["slug"]
         n = copy.deepcopy(g)
         n.update(slug=e["slug"], kort=e["kort"], tittel=e["tittel"], beskr=e["beskr"], h1=e["h1"], ingress=e["ingress"],
-                 seksjoner=[(h, *s[1:]) for h, s in zip(e["sek"], g["seksjoner"])],
+                 seksjoner=[(h, *s[1:3], *([{**s[3], **({"notat": e["notater"][i]} if i in e.get("notater", {}) else {})}] if len(s) > 3 else []))
+                            for i, (h, s) in enumerate(zip(e["sek"], g["seksjoner"]))],
                  faq=[(q, glink.sub(lambda mm: "[[" + EN[mm.group(1)]["slug"] + "|", a)) for q, a in e["faq"]], no_slug=g["slug"])
         if "krav" in e:
             n["krav"] = e["krav"]
@@ -897,15 +909,27 @@ DISTRIKT_EN = {"Toscana": "Tuscany", "Piemonte": "Piedmont", "Sicilia": "Sicily"
                "Ny Sør-Wales": "New South Wales", "Sørvest": "South West", "Makedonia": "Macedonia"}
 
 
-def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None):
+def _utvalg_grunn(grunn, utvalg):
+    """Bytter markedets faste utvalgsvilkår (selection='…') med en liste av utvalg. Brukes av seksjoner som med vilje
+    henter fra andre utvalg enn basisutvalget/fast sortiment (4. element i seksjonen, nøkkel «utvalg»)."""
+    liste = ", ".join("'" + u.replace("'", "''") + "'" for u in utvalg)
+    ny, n = re.subn(r"selection='[^']*'", f"selection IN ({liste})", grunn)
+    assert n == 1, grunn
+    return ny
+
+
+def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None, opt=None):
     # Samme sortering som appen (`Catalog.ratingUttrykk`): årgangens betyg når minst 100 står bak det.
     vis = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_rating ELSE vivino_rating END"
     ant = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_antall ELSE vivino_count END"
     g = g or {}
+    opt = opt or {}      # per-seksjon: utvalg (annet enn basisen), min (antall vurderinger), unik (én rad per cuvée)
     alk = bool(g.get("alkoholfri"))      # alkoholfrie guider: alle flaskestørrelser, egen terskel, samme vin slås sammen
-    minst = g.get("minst", minst)
+    minst = opt.get("min", g.get("minst", minst))
     grunn = m["grunn"].replace(" AND volume_cl = 75", "") if alk else m["grunn"]
-    rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category, volume_cl, vivino_id
+    if opt.get("utvalg"):
+        grunn = _utvalg_grunn(grunn, opt["utvalg"])
+    rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category, volume_cl, vivino_id, selection
         FROM products WHERE {grunn} AND {vilkår} AND {ant} >= ?
         ORDER BY {vis} DESC, {ant} DESC, name, code""", (minst, minst)).fetchall()
     if alk:
@@ -918,13 +942,24 @@ def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None):
                 beste[nokkel] = r
             elif (r[10] != 75, r[2]) < (beste[nokkel][10] != 75, beste[nokkel][2]):
                 beste[nokkel] = r
-        return [beste[k][:11] for k in rekkefolge][:maks]
+        return [beste[k][:11] + (beste[k][12],) for k in rekkefolge][:maks]
+    if opt.get("unik"):
+        # Samme cuvée i flere årganger/utvalg (samme vivino_id): behold best vurdert, så billigst.
+        beste, rekkefolge = {}, []
+        for r in rader:
+            nokkel = r[11] or r[0]
+            if nokkel not in beste:
+                rekkefolge.append(nokkel)
+                beste[nokkel] = r
+            elif (-r[6], r[2]) < (-beste[nokkel][6], beste[nokkel][2]):
+                beste[nokkel] = r
+        rader = sorted((beste[k] for k in rekkefolge), key=lambda r: (-r[6], -r[7], r[0]))
     ut, sett = [], set()
     for r in rader:
         if r[0] in sett:
             continue
         sett.add(r[0])
-        ut.append(r[:11])
+        ut.append(r[:11] + (r[12],))
         if len(ut) == maks:
             break
     return ut
@@ -958,16 +993,18 @@ def side(g, data, dato, m, alle, kode, og=None):
     def volum(v):
         return f"{v:g}" + " cl" if en else f"{v:g}".replace(".", ",") + " cl"
     deler, liste = [], []
-    for navn, *_ in g["seksjoner"]:
+    for navn, _sql, _n, *_rest in g["seksjoner"]:
+        opt = _rest[0] if _rest else {}
         viner = data.get(navn) or []
         if len(viner) < 3:      # for tynt til en liste; kan fortsatt nevnes i et svar ({topp:…})
             continue
         rader = []
-        for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat, vol) in enumerate(viner, 1):
+        for i, (n, prod, pris, år, land, distr, b, ant, lenke, kat, vol, utv) in enumerate(viner, 1):
             opphav = ", ".join(x for x in ((LAND_EN.get(land, land), DISTRIKT_EN.get(distr, distr)) if en else (land, distr)) if x)
             årtekst = f" {år}" if år and not ((m["lang"] == "nb" or m.get("polet")) and str(år) in n) else ""   # polet har årgangen i navnet
             antall = f"{ant:,}" if en else f"{ant:,}".replace(",", " ")
-            under = " · ".join(x for x in (opphav, volum(vol) if g.get("alkoholfri") else "", f"{antall} {m['vurd']}") if x)
+            utvnavn = m.get("utvalgsnavn", {}).get(utv, utv) if opt.get("utvalg") else ""      # vises bare på lister utenfor basisen
+            under = " · ".join(x for x in (opphav, utvnavn, volum(vol) if g.get("alkoholfri") else "", f"{antall} {m['vurd']}") if x)
             lenke = m["urlpre"] + lenke if lenke and lenke.startswith("/") else lenke
             tk, tnavn = m["typer"].get(kat, ("x", ""))
             prikk = f'<i class="prikk {tk}" role="img" aria-label="{e(tnavn)}" title="{e(tnavn)}"></i>' if tnavn else ""
@@ -983,7 +1020,8 @@ def side(g, data, dato, m, alle, kode, og=None):
         if g.get("lenker", {}).get(navn):
             ml = next(x for x in alle if x["slug"] == g["lenker"][navn])
             mer = f'\n<p class="mer"><a href="../{ml["slug"]}/">{m.get("se_hele", "Se hele guiden")}: {e(ml["kort"])} →</a></p>'
-        deler.append(f'<h2>{e(navn)}</h2>\n<ol class="vinlista">\n' + "\n".join(rader) + "\n</ol>" + mer)
+        notat = f'\n<p class="notat">{e(opt["notat"])}</p>' if opt.get("notat") else ""
+        deler.append(f'<h2>{e(navn)}</h2>{notat}\n<ol class="vinlista">\n' + "\n".join(rader) + "\n</ol>" + mer)
     andre = " · ".join(f'<a href="../{x["slug"]}/">{e(x["kort"])}</a>' for x in beslektede(g, alle, kode))
     andre += f' · <a href="../#guider">{m["alle_guider"]}</a>'
     ld = [
@@ -1014,6 +1052,8 @@ def side(g, data, dato, m, alle, kode, og=None):
     else:
         hreflang = ""
     mercss = ".guide .mer { margin:-1.2em 0 2em; }\n" if g.get("lenker") else ""
+    if any(len(s) > 3 and s[3].get("notat") for s in g["seksjoner"]):
+        mercss += ".guide .notat { margin:-.3em 0 1em; color:var(--dempet); font-size:.9rem; }\n"
     return f"""<!doctype html>
 <html lang="{m['lang']}">
 <head>
@@ -1128,7 +1168,7 @@ def bygg_marked(kode, kat):
     oversikt = []
     for g in m["guider"]:
         tak = 8 if len(g["seksjoner"]) == 1 else 6      # 19.12: maks 8 viner per liste, 6 per liste når siden har flere
-        data = {s[0]: hent(db, m, s[1], min(s[2], tak), g=g) for s in g["seksjoner"]}
+        data = {s[0]: hent(db, m, s[1], min(s[2], tak), g=g, opt=(s[3] if len(s) > 3 else None)) for s in g["seksjoner"]}
         ut = ROT / m["pre"] / g["slug"] / "index.html"
         ut.parent.mkdir(parents=True, exist_ok=True)
         og = lag_og(g, data, m, kode)

@@ -116,12 +116,15 @@ EN["bobler-til-nyttarsaften"] = dict(
 EN["champagne"] = dict(
     slug="champagne", kort="Best champagne",
     tittel="Best champagne at Vinmonopolet – top rated",
-    beskr="Champagne in Vinmonopolet's core range, ranked by ratings from thousands of wine lovers and split by price. With a guide to brut, vintage and storage.",
+    beskr="Champagne in Vinmonopolet's core range ranked by wine lovers' ratings, split by price, plus prestige champagne. Brut, vintage and storage explained.",
     h1="Best champagne at Vinmonopolet",
-    ingress="Champagne is sparkling wine from the Champagne region of France, made by the traditional method. Here are the champagnes in Vinmonopolet's core range (the state-owned wine shop's year-round selection), ranked by ratings from thousands of wine lovers and split into three price groups so you can compare within the price range you have in mind. Most are non-vintage brut, the house's standard style; a few are vintage champagne from a single year. " + BASIS,
-    sek=["Champagne under NOK 400", "Champagne from NOK 400 to 500", "Champagne over NOK 500"],
+    ingress="Champagne is sparkling wine from the Champagne region of France, made by the traditional method. Here are the champagnes in Vinmonopolet's core range (the state-owned wine shop's year-round selection), ranked by ratings from thousands of wine lovers and split into three price groups so you can compare within the price range you have in mind. Most are non-vintage brut, the house's standard style; a few are vintage champagne from a single year. The price groups are from the core range (basisutvalget), which most stores stock or can order in for you. The list at the bottom, prestige champagne over NOK 800, comes from other ranges and has to be ordered or is found in selected stores.",
+    sek=["Champagne under NOK 400", "Champagne from NOK 400 to 500", "Champagne from NOK 500 to 800", "Prestige champagne"],
+    notater={3: "Not in the core range: order them or find them in selected stores. Check stock in the app."},
     faq=[("Which champagne has the highest rating in the core range?",
-          "Under NOK 400 the highest rating right now is {topp:Champagne under NOK 400}, between NOK 400 and 500 {topp:Champagne from NOK 400 to 500}, and over NOK 500 {topp:Champagne over NOK 500}."),
+          "Under NOK 400 the highest rating right now is {topp:Champagne under NOK 400}, between NOK 400 and 500 {topp:Champagne from NOK 400 to 500}, and from NOK 500 to 800 {topp:Champagne from NOK 500 to 800}."),
+         ("Which prestige champagne has the highest rating?",
+          "Among the prestige champagnes over NOK 800, {topp:Prestige champagne} has the highest rating right now. These wines are not in the core range: they have to be ordered or are found in selected stores, so check stock in the app before you go."),
          ("What makes a sparkling wine champagne?",
           "The name is protected. Champagne must come from the defined Champagne region in France, be made from the grapes chardonnay, pinot noir and pinot meunier, and get its fizz from a second fermentation in the bottle (the traditional method). Sparkling wine from elsewhere cannot be called champagne, even if it is made the same way."),
          ("What is the difference between vintage and non-vintage champagne?",
@@ -131,7 +134,7 @@ EN["champagne"] = dict(
          ("How long does champagne keep after opening?",
           "With a sparkling-wine stopper in the fridge it usually keeps for one to three days, but the bubbles fade gradually, so it tastes best the same day. Unopened, non-vintage champagne can be kept for a few years, and vintage champagne longer, ideally dark and cool."),
          ("What are the lists based on?",
-          "The lists show champagne in Vinmonopolet's core range, in 75 cl and with at least 300 ratings, sorted by rating. Rosé and blanc de blancs champagne have too few wines with enough ratings for lists of their own."),
+          "The price groups show champagne in Vinmonopolet's core range, in 75 cl and with at least 300 ratings, sorted by rating. The prestige list shows champagne over NOK 800 from the order range, the extended range and the special selection, in 75 cl and with at least 1,000 ratings; each cuvée appears only once. Rosé and blanc de blancs champagne have too few wines with enough ratings for lists of their own."),
          BUTIKK])
 
 EN["cremant-cava-prosecco"] = dict(
