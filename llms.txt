@@ -48,8 +48,8 @@ Pages
 - Swedish guide, Vin till julbord och julskinka – bäst betyg på Systembolaget: https://vingpt.no/sv/julbord/
 - Swedish guide, Vin till lax och fisk – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-lax/
 - Swedish guide, Vin till älg och vilt – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-alg/
-- Swedish guide, Bästa röda vinet under 150 kr och upp till 300 kr på Systembolaget: https://vingpt.no/sv/basta-roda-vinet-under-150/
-- Swedish guide, Bästa vita vinet under 150 kr och upp till 300 kr på Systembolaget: https://vingpt.no/sv/basta-vita-vinet-under-150/
+- Swedish guide, Bästa röda vinet under 150 kr och upp till 300 kr: https://vingpt.no/sv/basta-roda-vinet-under-150/
+- Swedish guide, Bästa vita vinet under 150 kr och upp till 300 kr: https://vingpt.no/sv/basta-vita-vinet-under-150/
 - Swedish guide, Vin till kräftskiva – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-kraftskiva/
 - Swedish guide, Vin till midsommar – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-midsommar/
 - Swedish guide, Vin till pasta – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-pasta/
@@ -61,17 +61,17 @@ Pages
 - Swedish guide, Vin till lamm och påsklamm – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-lamm/
 - Norwegian guide, Vin til julemat: ribbe, pinnekjøtt, fisk og kalkun: https://vingpt.no/vin-til-julemat/
 - Norwegian guide, Vin til ribbe – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-ribbe/
-- Norwegian guide, Vin til pinnekjøtt – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-pinnekjott/
+- Norwegian guide, Vin til pinnekjøtt – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-pinnekjott/
 - Norwegian guide, Vin til lam – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-lam/
-- Norwegian guide, Vin til torsk og fisk – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-torsk-og-fisk/
+- Norwegian guide, Vin til torsk og fisk – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-torsk-og-fisk/
 - Norwegian guide, Bobler til nyttårsaften – best vurderte på Vinmonopolet: https://vingpt.no/bobler-til-nyttarsaften/
 - Norwegian guide, Beste champagne på Vinmonopolet – best vurdert: https://vingpt.no/champagne/
 - Norwegian guide, Crémant, cava eller prosecco? Beste bobler under 250 kr: https://vingpt.no/cremant-cava-prosecco/
 - Norwegian guide, Beste alkoholfrie vin på Vinmonopolet – best vurdert: https://vingpt.no/alkoholfri-vin/
-- Norwegian guide, Best vurderte rødvin under 200 kr og opp til 500 kr i Vinmonopolets basisutvalg: https://vingpt.no/best-vurderte-rodvin-under-200/
-- Norwegian guide, Best vurderte hvitvin under 200 kr og opp til 500 kr i Vinmonopolets basisutvalg: https://vingpt.no/best-vurderte-hvitvin-under-200/
+- Norwegian guide, Best vurderte rødvin under 200 kr og opp til 500 kr: https://vingpt.no/best-vurderte-rodvin-under-200/
+- Norwegian guide, Best vurderte hvitvin under 200 kr og opp til 500 kr: https://vingpt.no/best-vurderte-hvitvin-under-200/
 - Norwegian guide, Vin til laks – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-laks/
-- Norwegian guide, Vin til elg og vilt – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-elg-og-vilt/
+- Norwegian guide, Vin til elg og vilt – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-elg-og-vilt/
 - Norwegian guide, Vin til biff og storfe – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-biff-og-storfe/
 - Norwegian guide, Vin til skalldyr og reker – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-skalldyr-og-reker/
 - Norwegian guide, Vin til kylling og kalkun – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-kylling-og-kalkun/
@@ -97,8 +97,8 @@ Pages
 - English guide (Vinmonopolet, Norway), Best champagne at Vinmonopolet – top rated: https://vingpt.no/en/champagne/
 - English guide (Vinmonopolet, Norway), Crémant, cava or prosecco? Best bubbles under NOK 250: https://vingpt.no/en/cremant-cava-prosecco/
 - English guide (Vinmonopolet, Norway), Best alcohol-free wine at Vinmonopolet – top rated: https://vingpt.no/en/alcohol-free-wine/
-- English guide (Vinmonopolet, Norway), Best red wine under 200 NOK, and up to 500 NOK, at Vinmonopolet – top rated: https://vingpt.no/en/best-red-wine-under-200-nok/
-- English guide (Vinmonopolet, Norway), Best white wine under 200 NOK, and up to 500 NOK, at Vinmonopolet – top rated: https://vingpt.no/en/best-white-wine-under-200-nok/
+- English guide (Vinmonopolet, Norway), Best red wine under 200 NOK and up to 500 NOK: https://vingpt.no/en/best-red-wine-under-200-nok/
+- English guide (Vinmonopolet, Norway), Best white wine under 200 NOK and up to 500 NOK: https://vingpt.no/en/best-white-wine-under-200-nok/
 - English guide (Vinmonopolet, Norway), Wine with salmon – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-salmon/
 - English guide (Vinmonopolet, Norway), Wine with moose and game – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-moose-and-game/
 - English guide (Vinmonopolet, Norway), Wine with steak and beef – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-steak-and-beef/

@@ -39,13 +39,13 @@
   "marked": "sv",
   "sti": "sv/basta-roda-vinet-under-150/",
   "kort": "Bästa röda under 150 kr",
-  "tittel": "Bästa röda vinet under 150 kr och upp till 300 kr på Systembolaget"
+  "tittel": "Bästa röda vinet under 150 kr och upp till 300 kr"
  },
  {
   "marked": "sv",
   "sti": "sv/basta-vita-vinet-under-150/",
   "kort": "Bästa vita under 150 kr",
-  "tittel": "Bästa vita vinet under 150 kr och upp till 300 kr på Systembolaget"
+  "tittel": "Bästa vita vinet under 150 kr och upp till 300 kr"
  },
  {
   "marked": "sv",
@@ -117,7 +117,7 @@
   "marked": "no",
   "sti": "vin-til-pinnekjott/",
   "kort": "Vin til pinnekjøtt",
-  "tittel": "Vin til pinnekjøtt – best vurderte i Vinmonopolets basisutvalg"
+  "tittel": "Vin til pinnekjøtt – best vurderte på Vinmonopolet"
  },
  {
   "marked": "no",
@@ -129,7 +129,7 @@
   "marked": "no",
   "sti": "vin-til-torsk-og-fisk/",
   "kort": "Vin til torsk og fisk",
-  "tittel": "Vin til torsk og fisk – best vurderte i Vinmonopolets basisutvalg"
+  "tittel": "Vin til torsk og fisk – best vurderte på Vinmonopolet"
  },
  {
   "marked": "no",
@@ -159,13 +159,13 @@
   "marked": "no",
   "sti": "best-vurderte-rodvin-under-200/",
   "kort": "Rødvin under 200 kr",
-  "tittel": "Best vurderte rødvin under 200 kr og opp til 500 kr i Vinmonopolets basisutvalg"
+  "tittel": "Best vurderte rødvin under 200 kr og opp til 500 kr"
  },
  {
   "marked": "no",
   "sti": "best-vurderte-hvitvin-under-200/",
   "kort": "Hvitvin under 200 kr",
-  "tittel": "Best vurderte hvitvin under 200 kr og opp til 500 kr i Vinmonopolets basisutvalg"
+  "tittel": "Best vurderte hvitvin under 200 kr og opp til 500 kr"
  },
  {
   "marked": "no",
@@ -177,7 +177,7 @@
   "marked": "no",
   "sti": "vin-til-elg-og-vilt/",
   "kort": "Vin til elg og vilt",
-  "tittel": "Vin til elg og vilt – best vurderte i Vinmonopolets basisutvalg"
+  "tittel": "Vin til elg og vilt – best vurderte på Vinmonopolet"
  },
  {
   "marked": "no",
@@ -342,14 +342,14 @@
   "marked": "en",
   "sti": "en/best-red-wine-under-200-nok/",
   "kort": "Red wine under NOK 200",
-  "tittel": "Best red wine under 200 NOK, and up to 500 NOK, at Vinmonopolet – top rated",
+  "tittel": "Best red wine under 200 NOK and up to 500 NOK",
   "no_sti": "best-vurderte-rodvin-under-200/"
  },
  {
   "marked": "en",
   "sti": "en/best-white-wine-under-200-nok/",
   "kort": "White wine under NOK 200",
-  "tittel": "Best white wine under 200 NOK, and up to 500 NOK, at Vinmonopolet – top rated",
+  "tittel": "Best white wine under 200 NOK and up to 500 NOK",
   "no_sti": "best-vurderte-hvitvin-under-200/"
  },
  {

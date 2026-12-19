@@ -25,7 +25,7 @@ EN["vin-til-julemat"] = dict(
     sek=["Ribbe: red wine under NOK 250", "Pinnekjøtt: red wine under NOK 300", "Cod and fish: white wine under NOK 250",
          "Turkey and white meat: white wine under NOK 250", "Turkey and white meat: red wine under NOK 250"],
     faq=[("Which wine goes with Norwegian Christmas food?",
-          "It depends on the dish. Fatty, salty food such as ribbe and pinnekjøtt suits fruit and fresh acidity. Fish suits a fresh, dry white wine. See the lists above for each dish."),
+          "It depends on the dish. Fatty, salty food such as ribbe and pinnekjøtt suits fruit and fresh acidity. Fish suits a fresh, dry white wine. Highest rated right now: {topp:Ribbe: red wine under NOK 250} for ribbe, {topp:Pinnekjøtt: red wine under NOK 300} for pinnekjøtt and {topp:Cod and fish: white wine under NOK 250} for fish. The lists above show more for each dish."),
          ("Which wine goes with lutefisk?",
           "Vinmonopolet has no food-pairing code for lutefisk (dried cod soaked in lye), so there is no list based on its codes. We have a separate guide with wines chosen on grapes and style: [[vin-til-lutefisk|Wine with lutefisk]]. The list for cod and fish above, white wine with fresh acidity, is the closest match in the catalogue."),
          ("What are the lists based on?",
@@ -176,8 +176,8 @@ EN["alkoholfri-vin"] = dict(
 
 EN["best-vurderte-rodvin-under-200"] = dict(
     slug="best-red-wine-under-200-nok", kort="Red wine under NOK 200",
-    tittel="Best red wine under 200 NOK, and up to 500 NOK, at Vinmonopolet – top rated",
-    beskr="The red wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range with the highest ratings from thousands of wine lovers. Updated weekly, with price and ratings.",
+    tittel="Best red wine under 200 NOK and up to 500 NOK",
+    beskr="Red wine under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, ranked by ratings from wine lovers. Updated weekly.",
     h1="Best red wine under 200 NOK and up to 500 NOK",
     ingress="The red wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, the six highest rated in each price band, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
     sek=["Red wine under NOK 200", "Red wine from NOK 200 to 500"],
@@ -189,8 +189,8 @@ EN["best-vurderte-rodvin-under-200"] = dict(
 
 EN["best-vurderte-hvitvin-under-200"] = dict(
     slug="best-white-wine-under-200-nok", kort="White wine under NOK 200",
-    tittel="Best white wine under 200 NOK, and up to 500 NOK, at Vinmonopolet – top rated",
-    beskr="The white wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range with the highest ratings from thousands of wine lovers. Updated weekly, with price and ratings.",
+    tittel="Best white wine under 200 NOK and up to 500 NOK",
+    beskr="White wine under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, ranked by ratings from wine lovers. Updated weekly.",
     h1="Best white wine under 200 NOK and up to 500 NOK",
     ingress="The white wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, the six highest rated in each price band, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
     sek=["White wine under NOK 200", "White wine from NOK 200 to 500"],
