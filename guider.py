@@ -1103,7 +1103,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 <p class="andre">{m['fler']}: {andre}</p>
 
 <footer>
-<a href="../">{m['bunn_rot']}</a> · <a href="{pvhref}">{pvtekst}</a><br>
+<a href="../">{m['bunn_rot']}</a> · <a href="{pvhref}">{pvtekst}</a> · {"Contact" if m["lang"] == "en" else "Kontakt"}: <a href="mailto:contact@vingpt.no">contact@vingpt.no</a><br>
 {m['bunn_tekst']}
 </footer>
 </main>

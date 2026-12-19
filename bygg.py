@@ -350,6 +350,7 @@ def bygg(kode):
     faq = "".join(f"<h3>{q}</h3>\n<p>{a}</p>\n" for q, a in d["faq"])
     bunn = "".join(f'<a href="{h}">{t}</a> · ' for h, t in d["bunn"])
     bunn += " · ".join(f'<a href="{rel(sti, s)}" lang="{SIDER[k]["lang"]}">{n}</a>' for k, n, s in SPRAK if k != kode)
+    bunn += ' · ' + {"no": "Kontakt", "sv": "Kontakt", "en": "Contact"}[kode] + ': <a href="mailto:contact@vingpt.no">contact@vingpt.no</a>'
     knapp = f'<a class="appstore" href="{html.escape(d["app"])}">{IK["appstore"]}{d["knapp"]}</a>'
     if d.get("play"):  # Google Play-knapp kun der Android-appen er live (Sverige fra 26.11)
         knapp += f'<a class="appstore play" href="{html.escape(d["play"])}">{PLAY_IKON}{d["knapp_play"]}</a>'
