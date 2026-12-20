@@ -1102,9 +1102,12 @@ def _utvalg_grunn(grunn, utvalg):
 
 
 def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None, opt=None):
-    # Samme sortering som appen (`Catalog.ratingUttrykk`): årgangens betyg når minst 100 står bak det.
-    vis = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_rating ELSE vivino_rating END"
-    ant = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_antall ELSE vivino_count END"
+    # Samme sortering som appen (`Catalog.ratingUttrykk`): årgangens eget snitt så snart
+    # Vivino publiserer det (fra 25 stemmer, Jens 20.12.2026 — før 100), ellers alle årganger.
+    # Minstekravet (MIN_ANTALL) gjelder vinens SAMLEDE antall: ellers falt kjente viner med
+    # fersk årgang (Nik Weis Urban Riesling 2025, 35 000 stemmer totalt) ut av guidene.
+    vis = "CASE WHEN vivino_aargang_antall >= 25 THEN vivino_aargang_rating ELSE vivino_rating END"
+    ant = "CASE WHEN vivino_aargang_antall >= 25 THEN vivino_aargang_antall ELSE vivino_count END"
     g = g or {}
     opt = opt or {}      # per-seksjon: utvalg (annet enn basisen), min (antall vurderinger), unik (én rad per cuvée)
     alk = bool(g.get("alkoholfri"))      # alkoholfrie guider: alle flaskestørrelser, egen terskel, samme vin slås sammen
@@ -1115,7 +1118,7 @@ def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None, opt=None):
     if opt.get("utvalg"):
         grunn = _utvalg_grunn(grunn, opt["utvalg"])
     rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category, volume_cl, vivino_id, selection
-        FROM products WHERE {grunn} AND {vilkår} AND {ant} >= ?
+        FROM products WHERE {grunn} AND {vilkår} AND vivino_count >= ?
         ORDER BY {vis} DESC, {ant} DESC, name, code""", (minst, minst)).fetchall()
     if alk:
         # Samme vin i flere størrelser (samme vivino_id): behold én rad, helst 75 cl, ellers laveste pris.
@@ -1182,8 +1185,8 @@ def hent_liste(db, m, vilkår, maks, opt):
     """Lister UTEN krav til vurderinger (ferdig gløgg). Rekkefølge: utvalg (opt['rekkefolge']), så pris, så navn.
     Vurdering vises bare når varen har minst MIN_ANTALL vurderinger (samme regel som resten av nettsida).
     Returnerer de vanlige 12 feltene + en 13. tekst (type · størrelse · alkohol) til linja under navnet."""
-    vis = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_rating ELSE vivino_rating END"
-    ant = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_antall ELSE vivino_count END"
+    vis = "CASE WHEN vivino_aargang_antall >= 25 THEN vivino_aargang_rating ELSE vivino_rating END"
+    ant = "CASE WHEN vivino_aargang_antall >= 25 THEN vivino_aargang_antall ELSE vivino_count END"
     språk = m["lang"] if m["lang"] in ("en", "sv") else "no"
     rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category, volume_cl, selection, alkohol, code
         FROM products WHERE buyable=1 AND {vilkår}""").fetchall()
@@ -1442,7 +1445,7 @@ def _kontroller(g):
 
 
 def fyll_dynamisk(g, db, m, dato):
-    ant = "CASE WHEN vivino_aargang_antall >= 100 THEN vivino_aargang_antall ELSE vivino_count END"
+    ant = "CASE WHEN vivino_aargang_antall >= 25 THEN vivino_aargang_antall ELSE vivino_count END"
     tok = {}
     if g["dynamisk"] == "nytt":
         sti = _reg_sti(m)
@@ -1470,7 +1473,7 @@ def fyll_dynamisk(g, db, m, dato):
         basis = sum(1 for c in nye if kjopbare[c] == basisutv)
         liste = ",".join("'" + c.replace("'", "") + "'" for c in nye)
         godt = db.execute(f"""SELECT count(*) FROM products WHERE code IN ({liste}) AND volume_cl=75
-            AND category IN ('rødvin','hvitvin','rosévin','musserende_vin','perlende_vin') AND {ant} >= ?
+            AND category IN ('rødvin','hvitvin','rosévin','musserende_vin','perlende_vin') AND vivino_count >= ?
             AND vivino_rating IS NOT NULL""", (MIN_ANTALL,)).fetchone()[0]
         tok = dict(mnd=m["måneder"][dato.month - 1], aar=dato.year, antall=len(nye), godt=godt, basis=basis,
                    vindu=g["vindutekst"][0 if maned else 1], fra=m["dato"].format(d=fra.day, m=m["måneder"][fra.month - 1], y=fra.year),
