@@ -2,6 +2,7 @@
    server: hvilken side, hvor besøket kom fra (søkemotor, KI-assistent, App Store …), mobil eller pc.
    Ingen informasjonskapsler, ingen id, ingen IP lagres. «Do Not Track» respekteres.
    Se personvern/ og sv/integritet/.
+   21.12.2026: `r` = nettleseren styres av et program (robot); roboter telles for seg på serveren.
    18.12.2026: teller også trykk på App Store-/Google Play-knappene ({s: side, t: appstore|play}) — kun
    hvilken side og hvilken butikk, ingenting annet. Mottaker: cache/worker.js, seksjonen BESØK. */
 (function () {
@@ -29,14 +30,14 @@
     }
     var e = window.matchMedia && matchMedia("(pointer: coarse)").matches ? "mobil" : "pc";
     var mål = "https://vingpt-cache.jensconradi.workers.dev/web";
-    navigator.sendBeacon(mål, JSON.stringify({ s: s, k: k, e: e }));
+    navigator.sendBeacon(mål, JSON.stringify({ s: s, k: k, e: e, r: navigator.webdriver ? 1 : 0 }));
     document.addEventListener("click", function (ev) {
       try {
         var a = ev.target && ev.target.closest && ev.target.closest("a[href]");
         if (!a) return;
         var u = new URL(a.href, location.href);
         var t = u.hostname === "apps.apple.com" ? "appstore" : u.hostname === "play.google.com" ? "play" : "";
-        if (t) navigator.sendBeacon(mål, JSON.stringify({ s: s, t: t }));
+        if (t) navigator.sendBeacon(mål, JSON.stringify({ s: s, t: t, r: navigator.webdriver ? 1 : 0 }));
       } catch (e) {}
     }, true);
   } catch (e) {}
