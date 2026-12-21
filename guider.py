@@ -853,7 +853,7 @@ GUIDER_SV += [
 # Grensesida (19.12.2026, Jens): norsk veiledning om Systembolagets butikker ved grensen. Svensk katalog (lesende), priser i SEK,
 # bare norsk. Ingen toll-/kvoteinformasjon, ingen prissammenligning mellom landene. Stjernen (*) = «kommer i neste versjon»
 # (samme konvensjon som forsiden); fjern den ved å sette GRENSE_NESTE = False (1.5.0 live), så bygg på nytt.
-GRENSE_NESTE = True
+GRENSE_NESTE = False
 _GS = "*" if GRENSE_NESTE else ""
 _GNOTAT = " * Kommer i neste versjon av iPhone-appen." if GRENSE_NESTE else ""
 _GFRA = "fra neste versjon av iPhone-appen" if GRENSE_NESTE else "i iPhone-appen"
