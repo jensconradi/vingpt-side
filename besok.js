@@ -6,6 +6,13 @@
    18.12.2026: teller også trykk på App Store-/Google Play-knappene ({s: side, t: appstore|play}) — kun
    hvilken side og hvilken butikk, ingenting annet. Mottaker: cache/worker.js, seksjonen BESØK. */
 (function () {
+  // «Åpne i appen» på Android (1.5.1): bare i Chrome selv, ikke i nettleseren inne i Facebook/Instagram
+  try {
+    if (/Android/.test(navigator.userAgent) && /Chrome\/\d/.test(navigator.userAgent) && !/; wv\)|FBAN|FBAV|Instagram/.test(navigator.userAgent)) {
+      var åpne = function () { document.querySelectorAll("a[data-app]").forEach(function (a) { a.href = a.dataset.app; }); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", åpne); else åpne();
+    }
+  } catch (e) {}
   try {
     if (location.hostname !== "vingpt.no" || navigator.doNotTrack === "1" || !navigator.sendBeacon) return;
     var s = location.pathname.replace(/index\.html$/, "");
@@ -37,7 +44,7 @@
         var a = ev.target && ev.target.closest && ev.target.closest("a[href]");
         if (!a) return;
         var u = new URL(a.href, location.href);
-        var t = u.hostname === "apps.apple.com" ? "appstore" : u.hostname === "play.google.com" ? "play" : "";
+        var t = a.dataset.app ? "play" : u.hostname === "apps.apple.com" ? "appstore" : u.hostname === "play.google.com" ? "play" : "";
         if (t) navigator.sendBeacon(mål, JSON.stringify({ s: s, t: t, r: navigator.webdriver ? 1 : 0 }));
       } catch (e) {}
     }, true);

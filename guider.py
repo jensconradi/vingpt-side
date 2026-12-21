@@ -1386,7 +1386,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 <div class="ruta-tekst">
 <h2>{g.get('boks_h', m['boks_h'])}</h2>
 <p>{g.get('boks_p', m['boks_p'])}</p>
-<div class="knapper"><a class="appstore" href="{e(app)}">{m['appknapp']}</a><a class="appstore play" href="{e(play)}">{m['playknapp']}</a></div>
+<div class="knapper"><a class="appstore" href="{e(app)}">{m['appknapp']}</a><a class="appstore play" href="{e(play)}"{androidlenke(g, slug, kode, play)}>{m['playknapp']}</a></div>
 </div>
 <figure class="ruta-bilde"><img src="{m['skjerm']}" width="440" height="956" alt="{e(m['skjerm_alt'])}" loading="lazy" decoding="async"></figure>
 </div>
@@ -1530,6 +1530,20 @@ def bygg_marked(kode, kat):
             oppf["no_sti"] = f"{g['no_slug']}/"
         oversikt.append(oppf)
     return oversikt
+
+
+# Android-knappen «Hent på Google Play» åpner appen med filteret når den er installert, ellers Play (`intent:`).
+# AV til 1.5.1 ligger ute på Play i begge: eldre versjoner tar ikke imot adressen. Slås på = True, bygg alle guidene.
+ANDROID_APPLENKE = False
+
+
+def androidlenke(g, slug, kode, play):
+    from urllib.parse import quote
+    a = html.unescape(applenke(g, slug, kode)).removeprefix(", app-argument=https://")
+    if not ANDROID_APPLENKE or not a:
+        return ""
+    pakke = "se.vingpt.app" if kode == "sv" else "no.vingpt.app"
+    return ' data-app="' + html.escape(f"intent://{a}#Intent;scheme=vingpt;package={pakke};S.browser_fallback_url={quote(play, safe='')};end") + '"'
 
 
 def applenke(g, slug, kode):
