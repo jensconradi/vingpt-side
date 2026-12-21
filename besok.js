@@ -28,6 +28,7 @@
       else if (/reddit\./.test(h)) k = "reddit";
       else k = "annen";
     }
+    if (/[?&]fra=instagram\b/.test(location.search)) k = "instagram";   // lenken i Instagram-profilen
     var e = window.matchMedia && matchMedia("(pointer: coarse)").matches ? "mobil" : "pc";
     var mål = "https://vingpt-cache.jensconradi.workers.dev/web";
     navigator.sendBeacon(mål, JSON.stringify({ s: s, k: k, e: e, r: navigator.webdriver ? 1 : 0 }));

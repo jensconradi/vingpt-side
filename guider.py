@@ -1321,7 +1321,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{m['locale']}">
 <meta property="og:site_name" content="VinGPT">
-<meta name="apple-itunes-app" content="app-id={m['appid']}, affiliate-data=pt=129246957&ct=guide-{"en-" if en else ""}{slug}">
+<meta name="apple-itunes-app" content="app-id={m['appid']}, affiliate-data=pt=129246957&ct=guide-{"en-" if en else ""}{slug}{applenke(g, slug, kode)}">
 <meta name="theme-color" content="#150709">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1530,6 +1530,25 @@ def bygg_marked(kode, kat):
             oppf["no_sti"] = f"{g['no_slug']}/"
         oversikt.append(oppf)
     return oversikt
+
+
+def applenke(g, slug, kode):
+    """«Åpne i appen» (1.5.1): Safari-banneret gir appen adressen med filteret til guidens FØRSTE liste. Bare det
+    appen kan velge selv (type, matkode, pristak, og champagne/cava som søk); sier vilkåret mer enn det (druer,
+    smaksskalaer), tas type og pris med. Appens side: VinGPT/App/Guidelenke.swift, delt/tester/guidelenke.json."""
+    from urllib.parse import urlencode
+    if re.search("nytt-pa|nyheter-pa|new-at|ved-grensen", slug):   # disse har egne steder i appen
+        return ""
+    sql = g["seksjoner"][0][1]
+    p = {}
+    if k := re.search(r"category='(\w+)'", sql): p["kategori"] = k.group(1)
+    if m := re.search(r"pairings LIKE '%(\w)%'", sql): p["mat"] = m.group(1)
+    if t := re.search(r"price <= (\d+)", sql): p["maks"] = t.group(1)
+    if d := re.search(r"district='(\w+)'", sql): p["sok"] = d.group(1).lower()
+    if not p:
+        return ""
+    sti = {"no": "", "sv": "sv/", "en": "en/"}[kode] + slug
+    return ", app-argument=" + html.escape(f"{DOM}/{sti}/?{urlencode(p)}")
 
 
 def main():
