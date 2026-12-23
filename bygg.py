@@ -278,7 +278,7 @@ IKKE_SPORSMAL = {"Utgiver", "Kontakt", "Utgivare", "Publisher", "Contact"}
 UTGIVER = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{DOM}/#utgiver", "name": "Siphon AS",
            "url": f"{DOM}/", "logo": f"{DOM}/ikon-512.png", "email": "contact@vingpt.no",
            "address": {"@type": "PostalAddress", "streetAddress": "Jacob Aalls gate 14A", "postalCode": "0368", "addressLocality": "Oslo", "addressCountry": "NO"},
-           "sameAs": ["https://virksomhet.brreg.no/nb/oppslag/enheter/998610672"]}
+           "sameAs": ["https://virksomhet.brreg.no/nb/oppslag/enheter/998610672", "https://www.instagram.com/vingpt.no/", "https://www.facebook.com/vingptapp"]}
 NETTSTED = {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{DOM}/#nettsted", "name": "VinGPT", "url": f"{DOM}/",
             "inLanguage": ["nb", "sv", "en"], "publisher": {"@id": f"{DOM}/#utgiver"}}
 
@@ -350,6 +350,10 @@ def bygg(kode):
     faq = "".join(f"<h3>{q}</h3>\n<p>{a}</p>\n" for q, a in d["faq"])
     bunn = "".join(f'<a href="{h}">{t}</a> · ' for h, t in d["bunn"])
     bunn += " · ".join(f'<a href="{rel(sti, s)}" lang="{SIDER[k]["lang"]}">{n}</a>' for k, n, s in SPRAK if k != kode)
+    # Sosiale sider (23.12.2026): Instagram er norsk og står bare på den norske forsiden; Facebook-siden dekker begge land.
+    if kode == "no":
+        bunn += ' · <a href="https://www.instagram.com/vingpt.no/" rel="me noopener">Instagram</a>'
+    bunn += ' · <a href="https://www.facebook.com/vingptapp" rel="me noopener">Facebook</a>'
     bunn += ' · ' + {"no": "Kontakt, presse og samarbeid", "sv": "Kontakt, press och samarbete", "en": "Contact, press and partnerships"}[kode] + ': <a href="mailto:contact@vingpt.no">contact@vingpt.no</a>'
     knapp = f'<a class="appstore" href="{html.escape(d["app"])}">{IK["appstore"]}{d["knapp"]}</a>'
     if d.get("play"):  # Google Play-knapp kun der Android-appen er live (Sverige fra 26.11)
