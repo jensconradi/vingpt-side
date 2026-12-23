@@ -19,6 +19,9 @@ h2 { color:var(--gull); font-size:1.15rem; margin:2em 0 .4em; font-weight:600; }
 a { color:var(--gull); }
 strong { color:#fff; }
 .moden { color:var(--dempet); font-size:.9rem; margin-bottom:2em; }
+footer .sosiale { display:flex; gap:1.1em; margin:0 0 1em; }
+footer .sosiale a { color:var(--dempet); display:inline-flex; padding:.35em; margin:-.35em; }
+footer .sosiale a:hover { color:var(--gull, #d9b354); }
 footer { margin-top:4em; padding-top:1.5em; border-top:1px solid var(--kant); color:var(--dempet); font-size:.85rem; }
 
 /* Topp */

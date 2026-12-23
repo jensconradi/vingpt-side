@@ -326,7 +326,7 @@ def guider_html(kode):
 def bygg(kode):
     d = SIDER[kode]
     sti = d["sti"]
-    css = ("../" if sti else "") + "felles.css?v=20261219"
+    css = ("../" if sti else "") + "felles.css?v=20261223"
     url = f"{DOM}/{sti}"
     hreflang = "".join(f'<link rel="alternate" hreflang="{SIDER[k]["lang"]}" href="{DOM}/{SIDER[k]["sti"]}">\n' for k in SIDER)
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{DOM}/en/">\n'
@@ -351,9 +351,18 @@ def bygg(kode):
     bunn = "".join(f'<a href="{h}">{t}</a> · ' for h, t in d["bunn"])
     bunn += " · ".join(f'<a href="{rel(sti, s)}" lang="{SIDER[k]["lang"]}">{n}</a>' for k, n, s in SPRAK if k != kode)
     # Sosiale sider (23.12.2026): Instagram er norsk og står bare på den norske forsiden; Facebook-siden dekker begge land.
+    # Logoene står over lenkeraden (Jens 23.12.2026: «add the social logos to the website»).
+    IG = ('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+          '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/>'
+          '<circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>')
+    FB = ('<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 '
+          '9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 '
+          '1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>')
+    sosiale = '<p class="sosiale">'
     if kode == "no":
-        bunn += ' · <a href="https://www.instagram.com/vingpt.no/" rel="me noopener">Instagram</a>'
-    bunn += ' · <a href="https://www.facebook.com/vingptapp" rel="me noopener">Facebook</a>'
+        sosiale += f'<a href="https://www.instagram.com/vingpt.no/" rel="me noopener" aria-label="VinGPT på Instagram" title="Instagram">{IG}</a>'
+    sosiale += (f'<a href="https://www.facebook.com/vingptapp" rel="me noopener" aria-label="VinGPT ' +
+                {"no": "på", "sv": "på", "en": "on"}[kode] + f' Facebook" title="Facebook">{FB}</a></p>')
     bunn += ' · ' + {"no": "Kontakt, presse og samarbeid", "sv": "Kontakt, press och samarbete", "en": "Contact, press and partnerships"}[kode] + ': <a href="mailto:contact@vingpt.no">contact@vingpt.no</a>'
     knapp = f'<a class="appstore" href="{html.escape(d["app"])}">{IK["appstore"]}{d["knapp"]}</a>'
     if d.get("play"):  # Google Play-knapp kun der Android-appen er live (Sverige fra 26.11)
@@ -457,6 +466,7 @@ def bygg(kode):
 {faq}</section>
 
 <footer>
+{sosiale}
 {bunn}<br>
 {d['bunn_tekst']}
 </footer>
