@@ -274,6 +274,31 @@ def skjerm_html(d):
             f'<div class="prikker">{"".join(prikker)}</div></div>')
 
 
+# Filmen øverst på den norske forsiden (23.12.2026, Jens: «can we do something similar» om protos.photos): ekte
+# opptak av appen, ett spørsmål per scene. Egen spiller: pause, «Neste» hopper til neste scene, linja viser framdriften.
+# Scenestartene (sekunder) må følge filmen i film/vingpt.mp4.
+FILM_SCENER = [0, 4.8, 8.2, 11.2, 14.45, 17.75, 21.05, 24.05, 27.35]
+def film_html(d):
+    return ('<div class="telefon film"><video class="filmvideo" src="film/vingpt.mp4?v=20261223" poster="film/vingpt.jpg" width="720" height="1280" '
+            'muted playsinline loop preload="metadata" aria-label="Film som viser VinGPT: vinkart, sommelier, butikkhylla, lager, ned i pris, sammenligning, overrask meg og alkoholfritt"></video>'
+            '<div class="filmknapper"><button type="button" class="filmforrige" aria-label="Forrige scene">&#9664;&#9664;</button>'
+            '<button type="button" class="filmpause" aria-label="Pause">&#10074;&#10074;</button>'
+            '<button type="button" class="filmneste">Neste &#9654;</button>'
+            '<div class="filmlinje" role="progressbar" aria-label="Framdrift"><span></span></div></div></div>')
+FILM_JS = """(function(){var v=document.querySelector(".filmvideo");if(!v)return;var s=%s,
+pa=document.querySelector(".filmpause"),ne=document.querySelector(".filmneste"),fo=document.querySelector(".filmforrige"),li=document.querySelector(".filmlinje span"),
+ro=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function nr(){var n=0;for(var i=0;i<s.length;i++)if(v.currentTime>=s[i]-0.05)n=i;return n;}
+function merk(){pa.innerHTML=v.paused?"&#9654;":"&#10074;&#10074;";pa.setAttribute("aria-label",v.paused?"Spill av":"Pause");}
+pa.onclick=function(){v.paused?v.play():v.pause();};
+ne.onclick=function(){var n=nr()+1;v.currentTime=n<s.length?s[n]+0.02:0;};
+fo.onclick=function(){var n=nr();if(v.currentTime-s[n]<1&&n>0)n--;v.currentTime=s[n]+0.02;};
+v.addEventListener("timeupdate",function(){if(v.duration)li.style.width=(100*v.currentTime/v.duration)+"%%";});
+v.addEventListener("play",merk);v.addEventListener("pause",merk);v.onclick=pa.onclick;
+if(!ro){var p=v.play();if(p&&p.catch)p.catch(function(){});}merk();})();
+""" % FILM_SCENER
+
+
 IKKE_SPORSMAL = {"Utgiver", "Kontakt", "Utgivare", "Publisher", "Contact"}
 UTGIVER = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{DOM}/#utgiver", "name": "Siphon AS",
            "url": f"{DOM}/", "logo": f"{DOM}/ikon-512.png", "email": "contact@vingpt.no",
@@ -326,7 +351,7 @@ def guider_html(kode):
 def bygg(kode):
     d = SIDER[kode]
     sti = d["sti"]
-    css = ("../" if sti else "") + "felles.css?v=20261223"
+    css = ("../" if sti else "") + "felles.css?v=20261223b"
     url = f"{DOM}/{sti}"
     hreflang = "".join(f'<link rel="alternate" hreflang="{SIDER[k]["lang"]}" href="{DOM}/{SIDER[k]["sti"]}">\n' for k in SIDER)
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{DOM}/en/">\n'
@@ -421,7 +446,7 @@ def bygg(kode):
 <p class="krav">{d['krav']}</p>
 <ul class="merker">{merker}</ul>
 </div>
-{skjerm_html(d)}
+{film_html(d) if kode == 'no' else skjerm_html(d)}
 </header>
 
 <section id="funksjoner">
@@ -472,7 +497,7 @@ def bygg(kode):
 </footer>
 </main>
 <script>
-(function(){{var b=document.querySelectorAll(".skjermer img"),p=document.querySelectorAll(".prikker button"),t=document.querySelector(".bildetekst"),tel=document.querySelector(".telefon"),i=0,k;
+{FILM_JS if kode == 'no' else ''}(function(){{var b=document.querySelectorAll(".skjermer img"),p=document.querySelectorAll(".prikker button"),t=document.querySelector(".bildetekst"),tel=document.querySelector(".telefon"),i=0,k;
 if(b.length<2)return;
 function vis(n){{b[i].classList.remove("aktiv");p[i].classList.remove("aktiv");i=n%b.length;b[i].classList.add("aktiv");p[i].classList.add("aktiv");t.textContent=b[i].dataset.tekst;}}
 function start(){{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)k=setInterval(function(){{vis(i+1)}},3500);}}
