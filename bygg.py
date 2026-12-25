@@ -112,7 +112,7 @@ SIDER = {
   lofte="Vilket är det bästa vinet i lager <em>på ditt Systembolag</em>?",
   ingress="VinGPT är en oberoende vinapp för iPhone och Android som rankar vinerna i din Systembolagsbutik efter betyg från tusentals vinälskare. Välj butiken, se vad som finns i lager, fråga sommeliern på vanlig svenska (”rött vin till lamm under 150 kr”) och få besked när ett vin sänks i pris eller finns i hyllan igen. På restaurangen: fotografera vinlistan.",
   knapp="Hämta i App Store", krav="iPhone med iOS 17 eller senare · Android 8 eller senare · sommeliern svarar via nätet",
-  merker=["Din butik, rankad", "Lager i din butik", "Sommelier på svenska", "Oberoende av Systembolaget", "Även i Norge"],
+  merker=["Din butik, rankad", "Lager i din butik", "Sommelier på svenska", "Oberoende av Systembolaget", "iPhone och Android"],
   funk_h="Vad kan VinGPT hjälpa till med?", funk_i="Alla Systembolagets butiker i hela Sverige – du ser just den butik du går till, och vad som finns där nu.",
   kort=[("Lagret i din butik, rankat", "Det som finns i butiken du går till, sorterat efter betyg: de tio bästa först, hela listan med VinGPT+. Sök på namn, eller filtrera på pris, vintyp, land, druva, mat och alkohol. En knapp visar bara det som finns i hyllan."),
         ("Lager i din butik", "Vinkortet visar om vinet finns i lager och hur gammal uppgiften är. Med VinGPT+ ser du hur många flaskor butiken har just nu, och butiker i närheten som har vinet."),
