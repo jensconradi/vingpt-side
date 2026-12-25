@@ -193,6 +193,12 @@
  },
  {
   "marked": "no",
+  "sti": "best-vurderte-rodvin-under-500/",
+  "kort": "Rødvin under 500 kr",
+  "tittel": "Beste rødvin under 500 kr på Vinmonopolet"
+ },
+ {
+  "marked": "no",
   "sti": "vin-til-laks/",
   "kort": "Vin til laks",
   "tittel": "Vin til laks – best vurderte i Vinmonopolets basisutvalg"
@@ -395,6 +401,13 @@
   "kort": "White wine under NOK 200",
   "tittel": "Best white wine under 200 NOK and up to 500 NOK",
   "no_sti": "best-vurderte-hvitvin-under-200/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/best-red-wine-under-500-nok/",
+  "kort": "Red wine under NOK 500",
+  "tittel": "Best red wine under 500 NOK at Vinmonopolet",
+  "no_sti": "best-vurderte-rodvin-under-500/"
  },
  {
   "marked": "en",

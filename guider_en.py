@@ -190,6 +190,25 @@ EN["best-vurderte-rodvin-under-200"] = dict(
           "In the NOK 200 to 500 band, {topp:Red wine from NOK 200 to 500} has the highest rating right now. The list above shows more."),
          BUTIKK])
 
+EN["best-vurderte-rodvin-under-500"] = dict(
+    slug="best-red-wine-under-500-nok", kort="Red wine under NOK 500",
+    tittel="Best red wine under 500 NOK at Vinmonopolet",
+    beskr="The highest-rated red wines from NOK 200 to 500 in Vinmonopolet's core range, in three price bands. Updated weekly.",
+    h1="Best red wine under 500 NOK",
+    ingress="For a dinner a little out of the ordinary, or a bottle to give away, there is a lot to choose from between NOK 200 and 500. These are the highest-rated red wines in Vinmonopolet's core range in three price bands: NOK 200 to 300, 300 to 400 and 400 to 500, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
+    sek=["Red wine from NOK 200 to 300", "Red wine from NOK 300 to 400", "Red wine from NOK 400 to 500"],
+    faq=[("Which red wine under NOK 500 has the highest rating?",
+          "From NOK 200 to 300, {topp:Red wine from NOK 200 to 300} has the highest rating right now, from NOK 300 to 400 {topp:Red wine from NOK 300 to 400}, and from NOK 400 to 500 {topp:Red wine from NOK 400 to 500}. The lists above show more in each band."),
+         ("Is a NOK 400 red wine better than a NOK 200 one?",
+          "Not necessarily. Ratings rise with price on average, but the spread between wines in the same band is often wider than the gap between bands, so it pays to look at the rating and not only the price. Above NOK 300 you often pay for longer ageing, well-known regions such as Barolo, Burgundy and Bordeaux, and smaller production."),
+         ("What kind of red wine do I get between NOK 200 and 500?",
+          "Much of the classic range: ripasso and amarone from Veneto, rioja reserva and gran reserva, chianti classico, barolo and barbaresco, reds from the Rhône and Bordeaux, and pinot noir from Burgundy and the New World. The origin is shown next to each wine."),
+         ("What about red wine under NOK 200?",
+          "The highest-rated red wines under NOK 200 have their own page: [[best-vurderte-rodvin-under-200|Best red wine under 200 NOK]]."),
+         ("What are the lists based on?",
+          "The lists show red wine in Vinmonopolet's core range, in 75 cl and with at least 300 ratings, sorted by rating. Wines with fewer ratings are left out, even though they may be good."),
+         BUTIKK])
+
 EN["best-vurderte-hvitvin-under-200"] = dict(
     slug="best-white-wine-under-200-nok", kort="White wine under NOK 200",
     tittel="Best white wine under 200 NOK and up to 500 NOK",

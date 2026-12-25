@@ -557,7 +557,7 @@ SOK_FAQ = [
      "Fra tusenvis av vanlige vinelskere som har gitt vinen en karakter, ikke fra én anmelder. Appen viser snittet og hvor mange som står bak, og viser aldri et tall den ikke har."),
 ]
 SOK_ANDRE = [("vin-til-julemat", "Vin til julemat"), ("vin-til-lam", "Vin til lam"), ("vin-til-taco", "Vin til taco"),
-             ("best-vurderte-rodvin-under-200", "Rødvin under 200 kr"), ("best-vurderte-hvitvin-under-200", "Hvitvin under 200 kr")]
+             ("best-vurderte-rodvin-under-200", "Rødvin under 200 kr"), ("best-vurderte-rodvin-under-500", "Rødvin under 500 kr"), ("best-vurderte-hvitvin-under-200", "Hvitvin under 200 kr")]
 
 
 def sok_side():
