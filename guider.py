@@ -252,8 +252,8 @@ GUIDER_NO = [
        h1="Vin til lam",
        ingress="Lam er mørt og smakfullt, og passer til rødvin med moden frukt og litt struktur. Vinmonopolet har én felles matkode for «lam og pinnekjøtt» (F i katalogen), og det er den listene her bygger på, rangert etter vurderinger fra tusenvis av vinelskere. " + BASIS_NO,
        seksjoner=[("Rødvin til lam under 300 kr", "category='rødvin' AND pairings LIKE '%F%' AND price <= 300", 8),
-                  ("Rødvin til lam, 300 til 600 kr", "category='rødvin' AND pairings LIKE '%F%' AND price > 300 AND price <= 600", 8)],
-       faq=[("Hvilken vin passer til lam?", "Rødvin med moden frukt og moderate tanniner, for eksempel fra Rhône, Rioja eller Toscana, passer til de fleste lamretter. Høyest vurdering blant vinene polet oppgir til lam har {topp:Rødvin til lam under 300 kr} under 300 kr, og {topp:Rødvin til lam, 300 til 600 kr} mellom 300 og 600 kr."),
+                  ("Rødvin til lam, 300 til 500 kr", "category='rødvin' AND pairings LIKE '%F%' AND price > 300 AND price <= 500", 8)],
+       faq=[("Hvilken vin passer til lam?", "Rødvin med moden frukt og moderate tanniner, for eksempel fra Rhône, Rioja eller Toscana, passer til de fleste lamretter. Høyest vurdering blant vinene polet oppgir til lam har {topp:Rødvin til lam under 300 kr} under 300 kr, og {topp:Rødvin til lam, 300 til 500 kr} mellom 300 og 500 kr."),
             ("Hva bygger listene på?", "Vinmonopolet oppgir hvilke matretter hver vin passer til, og har én felles kategori for lam og pinnekjøtt. Listene viser rødvinene med den kategorien, i basisutvalget, i 75 cl og med minst 300 vurderinger."),
             BUTIKK_FAQ_NO]),
   dict(slug="vin-til-torsk-og-fisk", kort="Vin til torsk og fisk",
@@ -396,7 +396,7 @@ GUIDER_NO += [
        h1="Vin til elg og vilt",
        ingress="Elg og hjort er magert og kraftig kjøtt. Mørk frukt og fylde passer. Vinmonopolet oppgir hvilke viner som passer til storvilt (H) og småvilt (G); listene her bygger på begge kodene, rangert etter vurderinger fra tusenvis av vinelskere. " + BASIS_NO,
        seksjoner=[("Rødvin til elg og vilt under 300 kr", "category='rødvin' AND (pairings LIKE '%H%' OR pairings LIKE '%G%') AND price <= 300", 10),
-                  ("Rødvin til elg og vilt, 300 til 600 kr", "category='rødvin' AND (pairings LIKE '%H%' OR pairings LIKE '%G%') AND price > 300 AND price <= 600", 8)],
+                  ("Rødvin til elg og vilt, 300 til 500 kr", "category='rødvin' AND (pairings LIKE '%H%' OR pairings LIKE '%G%') AND price > 300 AND price <= 500", 8)],
        faq=[("Hvilken vin passer til elg?", "En fyldig rødvin med mørk frukt, for eksempel fra Rhône, Piemonte eller Rioja. Høyest vurdering under 300 kr har {topp:Rødvin til elg og vilt under 300 kr}."),
             ("Hva bygger listene på?", "Vinmonopolet oppgir hvilke matretter hver vin passer til. Listene viser rødvinene merket «storvilt» eller «småvilt», i basisutvalget, i 75 cl og med minst 300 vurderinger."),
             BUTIKK_FAQ_NO]),
@@ -940,19 +940,20 @@ for _liste, _slugs in ((GUIDER_NO, ("nytt-pa-vinmonopolet", "glogg")), (GUIDER_S
 # grunnlista, bare med prisen fra grunnlistas tak og opp til den øvre prisen. Norge holder seg til basisutvalget.
 # Sverige: fasta sortimentet er tynt over 200 kr, så lister merket «vid» tar også med tillfälligt sortiment (med notat).
 # Engelske overskrifter og spørsmål lages i guider_en.py (PREMIUM_EN) fra samme tabell.
+# Taket er 500 kr overalt utenom champagne (Jens 25.12.2026: over 500 er utenfor rekkevidde for de fleste).
 PREMIUM_NO = {
     "vin-til-ribbe": [("Rødvin til ribbe under 250 kr", 500)],
-    "vin-til-pinnekjott": [("Rødvin til pinnekjøtt, 200 til 350 kr", 800)],
+    "vin-til-pinnekjott": [("Rødvin til pinnekjøtt, 200 til 350 kr", 500)],
     "vin-til-torsk-og-fisk": [("Hvitvin til torsk og fisk under 250 kr", 500)],
     "cremant-cava-prosecco": [("Crémant under 200 kr", 400)],
     "vin-til-laks": [("Hvitvin til laks under 200 kr", 400), ("Bobler til laks under 300 kr", 500)],
     "vin-til-biff-og-storfe": [("Rødvin til biff og storfe, 200 til 300 kr", 500)],
-    "vin-til-skalldyr-og-reker": [("Hvitvin til skalldyr og reker under 250 kr", 500), ("Bobler til skalldyr og reker under 400 kr", 800)],
+    "vin-til-skalldyr-og-reker": [("Hvitvin til skalldyr og reker under 250 kr", 500), ("Bobler til skalldyr og reker under 400 kr", 500)],
     "vin-til-kylling-og-kalkun": [("Rødvin til kylling og kalkun under 250 kr", 500), ("Hvitvin til kylling og kalkun under 250 kr", 500)],
     "vin-til-taco": [("Rødvin til taco under 250 kr", 500)],
     "vin-til-pizza": [("Italiensk rødvin til pizza, 150 til 250 kr", 500)],
     "vin-til-sushi": [("Musserende vin til sushi under 300 kr", 500)],
-    "vin-til-burger": [("Rødvin til burger, 200 til 350 kr", 800)],
+    "vin-til-burger": [("Rødvin til burger, 200 til 350 kr", 500)],
     "vin-til-tapas": [("Spansk rødvin til tapas under 200 kr", 400)],
     "vin-til-pasta": [("Italiensk rødvin til pasta med tomat- og kjøttsaus under 250 kr", 500), ("Rund hvitvin til kremet pasta og pesto under 250 kr", 500)],
     "vin-til-ost": [("Frisk rødvin til spekemat under 250 kr", 500)],
@@ -973,7 +974,6 @@ PREMIUM_SV = {
     "vin-till-kyckling": [("Runt vitt vin till kyckling med grädde och svamp under 250 kr", 500, "vid"), ("Lätt rött vin till kyckling under 200 kr", 400, "vid")],
     "vin-till-skaldjur": [("Friskt vitt vin till räkor, krabba och musslor under 250 kr", 500, "vid"), ("Bubbel till skaldjur under 300 kr", 500)],
     "vin-till-tacos": [("Rött vin till tacos under 150 kr", 300)],
-    "vin-till-lamm": [("Rött vin till lamm, 200 till 400 kr", 800)],
 }
 PREMIUM_SPM = {   # eget spørsmål der «Finnes det dyrere <kort>?» ikke gir mening
     "cremant-cava-prosecco": "Finnes det dyrere crémant?",
