@@ -1533,8 +1533,8 @@ def bygg_marked(kode, kat):
 
 
 # Android-knappen «Hent på Google Play» åpner appen med filteret når den er installert, ellers Play (`intent:`).
-# AV til 1.5.1 ligger ute på Play i begge: eldre versjoner tar ikke imot adressen. Slås på = True, bygg alle guidene.
-ANDROID_APPLENKE = False
+# PÅ fra 25.12.2026: 1.5.1 ligger ute på Play i begge (eldre versjoner tar ikke imot adressen).
+ANDROID_APPLENKE = True
 
 
 def androidlenke(g, slug, kode, play):
