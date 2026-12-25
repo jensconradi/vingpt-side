@@ -31,6 +31,7 @@ DOM = "https://vingpt.no"
 MERKE = json.loads((ROT / "ikoner.json").read_text())["merke"]
 
 MIN_ANTALL = 300
+AAR = dt.date.today().year      # året i champagnetittelen: folk søker «beste champagne på polet 2026»
 
 # Per marked: katalog, grunnvilkår, tekster og lenker. Svensk output skal ikke endres av norsk støtte.
 MARKED = {
@@ -180,9 +181,9 @@ GUIDER_SV = [
        beskr="Vita och rosa viner som passar till lax och fisk, rankade efter betyg från tusentals vindrickare. Systembolagets fasta sortiment.",
        h1="Vin till lax och fisk",
        ingress="Fisk har en delikat smak – frisk syra och lite tanniner passar bäst. Här är vinerna Systembolaget anger passar till fisk, rankade efter betyg.",
-       seksjoner=[("Vitt till lax och fisk", "category='hvitvin' AND pairings LIKE '%C%' AND price <= 200", 10),
-                  ("Rosé till lax", "category='rosévin' AND pairings LIKE '%C%' AND price <= 200", 5)],
-       faq=[("Vilket vin passar till lax?", "Ett friskt vitt vin – chardonnay, riesling eller sauvignon blanc – eller en torr rosé. Högst betyg just nu: {topp:Vitt till lax och fisk}."),
+       seksjoner=[("Vitt till lax och fisk under 200 kr", "category='hvitvin' AND pairings LIKE '%C%' AND price <= 200", 10),
+                  ("Rosé till lax under 200 kr", "category='rosévin' AND pairings LIKE '%C%' AND price <= 200", 5)],
+       faq=[("Vilket vin passar till lax?", "Ett friskt vitt vin – chardonnay, riesling eller sauvignon blanc – eller en torr rosé. Högst betyg just nu: {topp:Vitt till lax och fisk under 200 kr}."),
             ("Kan man dricka rött vin till lax?", "Ja, om det är lätt och har lite tanniner, till exempel pinot noir. Kraftiga röda viner gör fisken metallisk."),
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och ser vilka av vinerna som finns i lager där, rankade efter betyg.")]),
   dict(slug="vin-till-alg", kort="Vin till älg och vilt",
@@ -190,8 +191,8 @@ GUIDER_SV = [
        beskr="Röda viner till älg, hjort och annat vilt, rankade efter betyg från tusentals vindrickare. Systembolagets fasta sortiment.",
        h1="Vin till älg och vilt",
        ingress="Älg och hjort är magert och kraftigt – mörk frukt och fyllighet passar. Här är vinerna Systembolaget anger passar till vilt, rankade efter betyg.",
-       seksjoner=[("Rött till älg och vilt", "category='rødvin' AND (pairings LIKE '%H%' OR pairings LIKE '%G%') AND price <= 250", 10)],
-       faq=[("Vilket vin passar till älg?", "Ett fylligt rött vin med mörk frukt, till exempel från Rhône, Piemonte eller Rioja. Högst betyg just nu: {topp:Rött till älg och vilt}."),
+       seksjoner=[("Rött till älg och vilt under 250 kr", "category='rødvin' AND (pairings LIKE '%H%' OR pairings LIKE '%G%') AND price <= 250", 10)],
+       faq=[("Vilket vin passar till älg?", "Ett fylligt rött vin med mörk frukt, till exempel från Rhône, Piemonte eller Rioja. Högst betyg just nu: {topp:Rött till älg och vilt under 250 kr}."),
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och ser vilka av vinerna som finns i lager där, rankade efter betyg.")]),
   dict(slug="basta-roda-vinet-under-150", kort="Bästa röda under 150 kr",
        tittel="Bästa röda vinet under 150 kr och upp till 300 kr",
@@ -287,10 +288,10 @@ GUIDER_NO = [
             ("Finnes det alkoholfrie bobler?", "Ja. Vi har en egen liste over alkoholfrie bobler i basisutvalget, rangert etter vurdering: [[alkoholfri-vin|Beste alkoholfrie vin på Vinmonopolet]]. Der står flaskestørrelsen ved hver vin, siden noen er småflasker."),
             BUTIKK_FAQ_NO]),
   dict(slug="champagne", kort="Beste champagne",
-       tittel="Beste champagne på Vinmonopolet – best vurdert",
+       tittel=f"Beste champagne på Vinmonopolet {AAR} – best vurdert",
        beskr="Champagne i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere, delt etter pris. Med forklaring på brut, årgang og lagring.",
        h1="Beste champagne på Vinmonopolet",
-       ingress="Champagne er musserende vin fra Champagne-området i Frankrike, laget etter tradisjonell metode. Her er champagnene i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere og delt i tre prisgrupper, slik at du kan sammenligne innenfor den prisklassen du har i tankene. De fleste er brut uten årgang, huset sin faste stil; noen få er årgangschampagne fra ett enkelt år. Prisgruppene bygger på basisutvalget, som de fleste butikker har eller kan bestille til butikken. Lista nederst, prestisjechampagne over 800 kr, er hentet fra andre utvalg og må bestilles eller finnes i utvalgte butikker.",
+       ingress="Champagnen med best vurdering på polet akkurat nå er {topp:Champagne under 400 kr} under 400 kr og {topp:Champagne fra 400 til 500 kr} mellom 400 og 500 kr. Champagne er musserende vin fra Champagne-området i Frankrike, laget etter tradisjonell metode. Her er champagnene i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere og delt i tre prisgrupper, slik at du kan sammenligne innenfor den prisklassen du har i tankene. De fleste er brut uten årgang, huset sin faste stil; noen få er årgangschampagne fra ett enkelt år. Prisgruppene bygger på basisutvalget, som de fleste butikker har eller kan bestille til butikken. Lista nederst, prestisjechampagne over 800 kr, er hentet fra andre utvalg og må bestilles eller finnes i utvalgte butikker.",
        seksjoner=[("Champagne under 400 kr", "category='musserende_vin' AND district='Champagne' AND price <= 400", 8),
                   ("Champagne fra 400 til 500 kr", "category='musserende_vin' AND district='Champagne' AND price > 400 AND price <= 500", 8),
                   ("Champagne fra 500 til 800 kr", "category='musserende_vin' AND district='Champagne' AND price > 500 AND price <= 800", 10),
@@ -299,6 +300,8 @@ GUIDER_NO = [
                    dict(utvalg=("Bestillingsutvalget", "Tilleggsutvalget", "Spesialutvalg"), min=1000, unik=True,
                         notat="Disse er ikke i basisutvalget: de må bestilles eller finnes i utvalgte butikker. Sjekk lager i appen."))],
        faq=[("Hvilken champagne har høyest vurdering i basisutvalget?", "Høyest vurdering under 400 kr har {topp:Champagne under 400 kr} akkurat nå, mellom 400 og 500 kr {topp:Champagne fra 400 til 500 kr}, og fra 500 til 800 kr {topp:Champagne fra 500 til 800 kr}."),
+            ("Hva er den beste champagnen på polet?", "Det kommer an på hvor mye du vil bruke. Av champagnene Vinmonopolet fører fast, har {topp:Champagne under 400 kr} best vurdering under 400 kr akkurat nå, og {topp:Champagne fra 500 til 800 kr} best vurdering fra 500 til 800 kr. Listene oppdateres hver uke."),
+            ("Hva er den beste champagnen under 500 kr?", "Under 400 kr har {topp:Champagne under 400 kr} best vurdering akkurat nå, og mellom 400 og 500 kr {topp:Champagne fra 400 til 500 kr}. Begge er i basisutvalget, som de fleste butikker har eller kan bestille til butikken."),
             ("Hvilken prestisjechampagne har høyest vurdering?", "Av prestisjechampagnene over 800 kr har {topp:Prestisjechampagne} høyest vurdering akkurat nå. Disse vinene er ikke i basisutvalget: de må bestilles eller finnes i utvalgte butikker, så sjekk lager i appen før du drar."),
             ("Hva gjør en musserende vin til champagne?", "Navnet er beskyttet. Champagne må komme fra det avgrensede området Champagne i Frankrike, lages av druene chardonnay, pinot noir og pinot meunier, og få sin musserende kraft ved at den andre gjæringen skjer på flasken (tradisjonell metode). Musserende vin fra andre steder kan ikke kalles champagne, selv om den lages på samme måte."),
             ("Hva er forskjellen på champagne med og uten årgang?", "Champagne uten årgang er en blanding av flere høstår, slik at huset kan holde samme stil fra år til år, og må ligge minst 15 måneder før den slippes. Årgangschampagne (millésime) kommer fra ett enkelt høstår, lages bare i gode år og må ligge minst tre år. Den har ofte mer dybde og modenhet, og koster som regel mer."),
@@ -418,7 +421,7 @@ GUIDER_NO += [
        seksjoner=[("Hvitvin til skalldyr og reker under 250 kr", "category='hvitvin' AND pairings LIKE '%B%' AND price <= 250", 10),
                   ("Bobler til skalldyr og reker under 400 kr", "category='musserende_vin' AND pairings LIKE '%B%' AND price <= 400", 8)],
        faq=[("Hvilken vin passer til reker?", "En frisk, tørr hvitvin, for eksempel sauvignon blanc, albariño eller chablis, passer til de fleste skalldyr. Høyest vurdering blant vinene polet oppgir til skalldyr har {topp:Hvitvin til skalldyr og reker under 250 kr} under 250 kr."),
-            ("Passer musserende vin til skalldyr?", "Ja, syre og bobler løfter skalldyr. Høyest vurdering blant de musserende vinene polet oppgir til skalldyr har {topp:Bobler til skalldyr og reker under 400 kr}."),
+            ("Passer musserende vin til skalldyr?", "Ja, syre og bobler løfter skalldyr. Høyest vurdering blant de musserende vinene polet oppgir til skalldyr har {topp:Bobler til skalldyr og reker under 400 kr}. Vil du ha champagne, se [[champagne|Beste champagne på Vinmonopolet]]."),
             ("Hva bygger listene på?", "Vinmonopolet oppgir hvilke matretter hver vin passer til. Listene viser vinene som er merket «skalldyr», i basisutvalget, i 75 cl og med minst 300 vurderinger, sortert etter vurdering."),
             BUTIKK_FAQ_NO]),
   dict(slug="vin-til-kylling-og-kalkun", kort="Vin til kylling og kalkun",
@@ -931,6 +934,110 @@ for _liste, _etter, _slug in ((GUIDER_NO, "cremant-cava-prosecco", "alkoholfri-v
 for _liste, _slugs in ((GUIDER_NO, ("nytt-pa-vinmonopolet", "glogg")), (GUIDER_SV, ("nyheter-pa-systembolaget", "glogg"))):      # nye guider tidlig i listene (og dermed i «Flere guider»)
     for _i, _slug in enumerate(_slugs):
         _liste.insert(2 + _i, _liste.pop(next(i for i, x in enumerate(_liste) if x["slug"] == _slug)))
+
+# --- Dyrere prisklasse i matguidene (Jens 25.12.2026: «cater for the people with more expensive tastes across the board») ---
+# Én tabell per marked: slug → [(overskriften lista bygger på, øvre pris, valg)]. Den nye lista bruker samme vilkår som
+# grunnlista, bare med prisen fra grunnlistas tak og opp til den øvre prisen. Norge holder seg til basisutvalget.
+# Sverige: fasta sortimentet er tynt over 200 kr, så lister merket «vid» tar også med tillfälligt sortiment (med notat).
+# Engelske overskrifter og spørsmål lages i guider_en.py (PREMIUM_EN) fra samme tabell.
+PREMIUM_NO = {
+    "vin-til-ribbe": [("Rødvin til ribbe under 250 kr", 500)],
+    "vin-til-pinnekjott": [("Rødvin til pinnekjøtt, 200 til 350 kr", 800)],
+    "vin-til-torsk-og-fisk": [("Hvitvin til torsk og fisk under 250 kr", 500)],
+    "cremant-cava-prosecco": [("Crémant under 200 kr", 400)],
+    "vin-til-laks": [("Hvitvin til laks under 200 kr", 400), ("Bobler til laks under 300 kr", 500)],
+    "vin-til-biff-og-storfe": [("Rødvin til biff og storfe, 200 til 300 kr", 500)],
+    "vin-til-skalldyr-og-reker": [("Hvitvin til skalldyr og reker under 250 kr", 500), ("Bobler til skalldyr og reker under 400 kr", 800)],
+    "vin-til-kylling-og-kalkun": [("Rødvin til kylling og kalkun under 250 kr", 500), ("Hvitvin til kylling og kalkun under 250 kr", 500)],
+    "vin-til-taco": [("Rødvin til taco under 250 kr", 500)],
+    "vin-til-pizza": [("Italiensk rødvin til pizza, 150 til 250 kr", 500)],
+    "vin-til-sushi": [("Musserende vin til sushi under 300 kr", 500)],
+    "vin-til-burger": [("Rødvin til burger, 200 til 350 kr", 800)],
+    "vin-til-tapas": [("Spansk rødvin til tapas under 200 kr", 400)],
+    "vin-til-pasta": [("Italiensk rødvin til pasta med tomat- og kjøttsaus under 250 kr", 500), ("Rund hvitvin til kremet pasta og pesto under 250 kr", 500)],
+    "vin-til-ost": [("Frisk rødvin til spekemat under 250 kr", 500)],
+    "vin-til-farikal": [("Pinot noir og gamay til fårikål under 300 kr", 500)],
+    "vin-til-grillmat": [("Rødvin til grillet storfe og lam under 300 kr", 500), ("Hvitvin til grillet kylling og grønnsaker under 250 kr", 500)],
+    "vin-til-svinekjott": [("Fruktig rødvin til pulled pork og BBQ-svin under 250 kr", 500), ("Hvitvin til svinekjøtt under 300 kr", 500)],
+    "vin-til-vegetar": [("Lett rødvin til sopp og rotgrønnsaker under 250 kr", 500)],
+}
+PREMIUM_SV = {
+    "vin-till-lax": [("Vitt till lax och fisk under 200 kr", 400, "vid")],
+    "vin-till-alg": [("Rött till älg och vilt under 250 kr", 500, "vid")],
+    "basta-roda-vinet-under-150": [("Rött från 150 till 300 kr", 500, None, "Rött från 300 till 500 kr")],
+    "basta-vita-vinet-under-150": [("Vitt från 150 till 300 kr", 500, "vid", "Vitt från 300 till 500 kr")],
+    "vin-till-kraftskiva": [("Torrt vitt vin till kräftor under 200 kr", 400), ("Bubbel till kräftskivan under 300 kr", 500)],
+    "vin-till-midsommar": [("Vitt vin till sill och färskpotatis under 150 kr", 300)],
+    "vin-till-pasta": [("Rött vin till pasta under 200 kr", 400, "vid"), ("Runt vitt vin till pasta med grädde och pesto under 200 kr", 400, "vid")],
+    "vin-till-grillat": [("Fylligt rött vin till grillat kött under 250 kr", 500)],
+    "vin-till-kyckling": [("Runt vitt vin till kyckling med grädde och svamp under 250 kr", 500, "vid"), ("Lätt rött vin till kyckling under 200 kr", 400, "vid")],
+    "vin-till-skaldjur": [("Friskt vitt vin till räkor, krabba och musslor under 250 kr", 500, "vid"), ("Bubbel till skaldjur under 300 kr", 500)],
+    "vin-till-tacos": [("Rött vin till tacos under 150 kr", 300)],
+    "vin-till-lamm": [("Rött vin till lamm, 200 till 400 kr", 800)],
+}
+PREMIUM_SPM = {   # eget spørsmål der «Finnes det dyrere <kort>?» ikke gir mening
+    "cremant-cava-prosecco": "Finnes det dyrere crémant?",
+    "vin-til-ost": "Finnes det dyrere vin til spekemat?",
+    "basta-roda-vinet-under-150": "Vilket rött vin har högst betyg över 300 kr?",
+    "basta-vita-vinet-under-150": "Vilket vitt vin har högst betyg över 300 kr?",
+}
+_VID_OPT = dict(utvalg=("Fast sortiment", "Tillfälligt sortiment"), unik=True,
+                notat="Här ingår även tillfälligt sortiment, som finns i utvalda butiker så länge lagret räcker. Kolla lager i appen.")
+KILDE_VID_SV = ("Vinerna på sidan kommer från Systembolagets fasta sortiment – vinerna Systembolaget har i sortimentet året runt. "
+                "Listorna i högre prisklass tar även med det tillfälliga sortimentet där det står vid listan.")
+
+
+def premium_pris(sql):
+    """(vilkår uten pris, taket i grunnlista)."""
+    tak = [int(x) for x in re.findall(r"price\s*<=\s*(\d+)", sql)]
+    assert len(tak) == 1, sql
+    return re.sub(r"\s+AND price\s*(?:<=|>)\s*\d+", "", sql), tak[0]
+
+
+def premium_overskrift(h, lo, hi, til):
+    """«… under 250 kr» → «…, 250 til 500 kr»; «…, 200 til 350 kr» → «…, 350 til 800 kr» (til = «til»/«till»/«to»)."""
+    if til == "to":
+        ny, n = re.subn(r"(?: under NOK \d+|, NOK \d+ to \d+)$", f", NOK {lo} to {hi}", h)
+    else:
+        ny, n = re.subn(r"(?: under \d+ kr|, \d+ till? \d+ kr)$", f", {lo} {til} {hi} kr", h)
+    assert n == 1, h
+    return ny
+
+
+def _legg_til_premium(guider, tabell, sv):
+    til = "till" if sv else "til"
+    for g in guider:
+        if g["slug"] not in tabell:
+            continue
+        nye, vid = [], False
+        for h, hi, *rest in tabell[g["slug"]]:
+            grunn = next(s for s in g["seksjoner"] if s[0] == h)
+            vilkår, lo = premium_pris(grunn[1])
+            ny_h = rest[1] if len(rest) > 1 else premium_overskrift(h, lo, hi, til)
+            er_vid = bool(rest and rest[0] == "vid")
+            vid = vid or er_vid
+            g["seksjoner"].insert(g["seksjoner"].index(grunn) + 1,      # rett etter grunnlista
+                                  (ny_h, f"{vilkår} AND price > {lo} AND price <= {hi}", 6, *([dict(_VID_OPT)] if er_vid else [])))
+            nye.append(ny_h)
+        kort = g["kort"][0].lower() + g["kort"][1:]
+        if sv:
+            spm = PREMIUM_SPM.get(g["slug"], f"Finns det dyrare {kort}?")
+            svar = "Ja. " + " ".join(f"I listan ”{h}” har {{topp:{h}}} högst betyg just nu." for h in nye)
+            svar += (" De dyrare listorna tar även med det tillfälliga sortimentet, som bara finns i utvalda butiker." if vid
+                     else " Även de vinerna finns i fasta sortimentet.")
+            if vid:
+                g["kilde"] = KILDE_VID_SV
+        else:
+            spm = PREMIUM_SPM.get(g["slug"], f"Finnes det dyrere {kort}?")
+            svar = "Ja. " + " ".join(f"I lista «{h}» har {{topp:{h}}} best vurdering akkurat nå." for h in nye) + " Også disse vinene er fra basisutvalget."
+        g["faq"].insert(len(g["faq"]) - 1, (spm, svar))      # foran butikkspørsmålet, som står sist
+
+
+_legg_til_premium(GUIDER_SV, PREMIUM_SV, True)
+import guider_en as _gen
+_gen.legg_til_premium(GUIDER_NO, PREMIUM_NO, premium_pris, premium_overskrift)      # før de norske listene utvides
+_legg_til_premium(GUIDER_NO, PREMIUM_NO, False)
+
 MARKED["sv"]["guider"] = GUIDER_SV
 MARKED["no"]["guider"] = GUIDER_NO
 
@@ -1252,6 +1359,7 @@ def side(g, data, dato, m, alle, kode, og=None):
         v = data.get(navn) or []
         return f"{v[0][0]} ({kr(v[0][2], m)})" if v else "–"
     faq = [(q, re.sub(r"\{topp:([^}]*)\}", lambda mm: topp(mm.group(1)), a)) for q, a in g["faq"]]
+    ingress = re.sub(r"\{topp:([^}]*)\}", lambda mm: topp(mm.group(1)), g["ingress"])      # svaret først (25.12.2026)
     lenke_re = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")      # [[slug|tekst]] i FAQ: lenke på siden, ren tekst i JSON-LD
     en = m.get("ktall") == "en"
     def volum(v):
@@ -1402,7 +1510,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 
 <h1>{e(g['h1'])}</h1>
 <p class="kilde">{e(g.get('kilde', m['kilde']))}</p>
-<p class="ingress">{e(g['ingress'])}</p>
+<p class="ingress">{e(ingress)}</p>
 <p class="krav">{krav}</p>
 <p class="tilapp"><a href="#app">{g.get('tilapp', m['tilapp'])}</a></p>
 
@@ -1464,8 +1572,9 @@ def _bytt(g, tok):
 def _kontroller(g):
     assert len(g["tittel"]) <= 60, ("tittel for lang", len(g["tittel"]), g["tittel"])
     assert len(g["beskr"]) <= 155, ("beskrivelse for lang", len(g["beskr"]), g["beskr"])
-    for felt in ("tittel", "beskr", "h1", "ingress", "kilde", "boks_p"):
+    for felt in ("tittel", "beskr", "h1", "kilde", "boks_p"):
         assert "{" not in g.get(felt, ""), (felt, g.get(felt))
+    assert not re.search(r"\{(?!topp:)", g.get("ingress", "")), g.get("ingress")
     for q, a in g["faq"]:
         assert not re.search(r"\{(?!topp:)", q + a), (q, a)
 

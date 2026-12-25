@@ -14,6 +14,9 @@ INGEN = "Vinmonopolet has no food-pairing code for {x}. The lists here are there
 SLUTT = ", ranked by ratings from thousands of wine lovers. "
 NOTE = "The choice of style is a guideline, not a recommendation from Vinmonopolet."
 
+import datetime as _dt
+AAR = _dt.date.today().year
+
 EN = {}
 
 EN["vin-til-julemat"] = dict(
@@ -115,14 +118,16 @@ EN["bobler-til-nyttarsaften"] = dict(
 
 EN["champagne"] = dict(
     slug="champagne", kort="Best champagne",
-    tittel="Best champagne at Vinmonopolet – top rated",
+    tittel=f"Best champagne at Vinmonopolet {AAR} – top rated",
     beskr="Champagne in Vinmonopolet's core range ranked by wine lovers' ratings, split by price, plus prestige champagne. Brut, vintage and storage explained.",
     h1="Best champagne at Vinmonopolet",
-    ingress="Champagne is sparkling wine from the Champagne region of France, made by the traditional method. Here are the champagnes in Vinmonopolet's core range (the state-owned wine shop's year-round selection), ranked by ratings from thousands of wine lovers and split into three price groups so you can compare within the price range you have in mind. Most are non-vintage brut, the house's standard style; a few are vintage champagne from a single year. The price groups are from the core range (basisutvalget), which most stores stock or can order in for you. The list at the bottom, prestige champagne over NOK 800, comes from other ranges and has to be ordered or is found in selected stores.",
+    ingress="The highest rated champagne at Vinmonopolet right now is {topp:Champagne under NOK 400} under NOK 400 and {topp:Champagne from NOK 400 to 500} between NOK 400 and 500. Champagne is sparkling wine from the Champagne region of France, made by the traditional method. Here are the champagnes in Vinmonopolet's core range (the state-owned wine shop's year-round selection), ranked by ratings from thousands of wine lovers and split into three price groups so you can compare within the price range you have in mind. Most are non-vintage brut, the house's standard style; a few are vintage champagne from a single year. The price groups are from the core range (basisutvalget), which most stores stock or can order in for you. The list at the bottom, prestige champagne over NOK 800, comes from other ranges and has to be ordered or is found in selected stores.",
     sek=["Champagne under NOK 400", "Champagne from NOK 400 to 500", "Champagne from NOK 500 to 800", "Prestige champagne"],
     notater={3: "Not in the core range: order them or find them in selected stores. Check stock in the app."},
     faq=[("Which champagne has the highest rating in the core range?",
           "Under NOK 400 the highest rating right now is {topp:Champagne under NOK 400}, between NOK 400 and 500 {topp:Champagne from NOK 400 to 500}, and from NOK 500 to 800 {topp:Champagne from NOK 500 to 800}."),
+         ("What is the best champagne at Vinmonopolet?", "It depends on how much you want to spend. Among the champagnes Vinmonopolet stocks all year, {topp:Champagne under NOK 400} has the highest rating under NOK 400 right now, and {topp:Champagne from NOK 500 to 800} the highest from NOK 500 to 800. The lists are updated every week."),
+         ("What is the best champagne under NOK 500?", "Under NOK 400 the highest rating right now is {topp:Champagne under NOK 400}, and between NOK 400 and 500 {topp:Champagne from NOK 400 to 500}. Both are in the core range, which most stores stock or can order in."),
          ("Which prestige champagne has the highest rating?",
           "Among the prestige champagnes over NOK 800, {topp:Prestige champagne} has the highest rating right now. These wines are not in the core range: they have to be ordered or are found in selected stores, so check stock in the app before you go."),
          ("What makes a sparkling wine champagne?",
@@ -271,7 +276,7 @@ EN["vin-til-skalldyr-og-reker"] = dict(
     faq=[("Which wine goes with shrimp?",
           "A fresh, dry white wine, for example sauvignon blanc, albariño or chablis, suits most shellfish. Among the wines Vinmonopolet lists for shellfish, {topp:White wine for shellfish and shrimp under NOK 250} has the highest rating under NOK 250."),
          ("Does sparkling wine go with shellfish?",
-          "Yes, acidity and bubbles lift shellfish. Among the sparkling wines Vinmonopolet lists for shellfish, {topp:Sparkling wine for shellfish and shrimp under NOK 400} has the highest rating."),
+          "Yes, acidity and bubbles lift shellfish. Among the sparkling wines Vinmonopolet lists for shellfish, {topp:Sparkling wine for shellfish and shrimp under NOK 400} has the highest rating. If you want champagne, see [[champagne|Best champagne at Vinmonopolet]]."),
          ("What are the lists based on?",
           "Vinmonopolet states which dishes each wine suits. The lists show the wines tagged «shellfish», from the core range, in 75 cl and with at least 300 ratings, sorted by rating."),
          BUTIKK])
@@ -546,3 +551,29 @@ EN["glogg"] = dict(
          ("Is there alcohol-free gløgg at Vinmonopolet?",
           "Alcohol-free gløgg is sold in ordinary grocery stores, not at Vinmonopolet. Vinmonopolet has alcohol-free wine but no ready-made alcohol-free gløgg. See the alcohol-free wine here: [[alkoholfri-vin|Best alcohol-free wine at Vinmonopolet]]."),
          BUTIKK])
+
+
+# --- Higher price band (25.12.2026): same table as the Norwegian guides (guider.PREMIUM_NO) ---
+PREMIUM_EN_SPM = {"cremant-cava-prosecco": "Is there a more expensive crémant?",
+                  "vin-til-ost": "What if I want to spend more on wine for cured meats?"}
+
+
+def legg_til_premium(guider_no_før, tabell, pris, overskrift):
+    """Kalles fra guider.py FØR de norske listene utvides: guider_no_før gir indeksen til grunnlista."""
+    for g in guider_no_før:
+        if g["slug"] not in tabell:
+            continue
+        e, nye = EN[g["slug"]], []
+        for h, hi, *_ in tabell[g["slug"]]:
+            i = next(i for i, s in enumerate(g["seksjoner"]) if s[0] == h)
+            _, lo = pris(g["seksjoner"][i][1])
+            nye.append((e["sek"][i], overskrift(e["sek"][i], lo, hi, "to")))
+        sek = list(e["sek"])
+        for grunn, ny in nye:
+            sek.insert(sek.index(grunn) + 1, ny)      # rett etter grunnlista, som på den norske siden
+        e["sek"], nye = sek, [ny for _, ny in nye]
+        kort = e["kort"][0].lower() + e["kort"][1:]
+        spm = PREMIUM_EN_SPM.get(g["slug"], f"What if I want to spend more on {kort}?")
+        svar = " ".join(f"In the list «{h}», {{topp:{h}}} is the highest rated right now." for h in nye) + " These wines are also from the core range."
+        e["faq"] = list(e["faq"])
+        e["faq"].insert(len(e["faq"]) - 1, (spm, svar))
