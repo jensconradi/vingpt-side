@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Bygger forsidene (no, sv, en) + sitemap.xml + llms.txt fra én mal.
 Kjør `python3 bygg.py` etter tekstendringer, commit resultatet. 06.11.2026."""
-import datetime as dt, html, json
+import datetime as dt, html, json, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "verktoy"))
+import endret as _endret
 
 ROT = Path(__file__).parent
 IK = json.loads((ROT / "ikoner.json").read_text())
@@ -678,19 +681,15 @@ VinGPT er uavhengig av Vinmonopolet og selger ikke alkohol.
 
 
 def sitemap():
-    import subprocess
-    def endret(sti):
-        fil = ROT / sti / "index.html"
-        r = subprocess.run(["git", "-C", str(ROT), "log", "-1", "--format=%cs", "--", str(fil)], capture_output=True, text=True).stdout.strip()
-        skitten = subprocess.run(["git", "-C", str(ROT), "status", "--porcelain", "--", str(fil)], capture_output=True, text=True).stdout.strip()
-        return dt.date.today().isoformat() if (skitten or not r) else r   # endret/ny og ucommittet fil: i dag
     sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None), (SOK_STI, None)] + [(g["sti"], None) for g in GUIDER]
+    endret = _endret.oppdater([sti for sti, _ in sider])      # reell endring, ikke bare ny dato (verktoy/endret.py)
+    _endret.skriv(endret)
     par = {g["no_sti"]: g["sti"] for g in GUIDER if g.get("no_sti")}                  # norsk guide -> engelsk tvilling (hreflang)
     par.update({g["sti"]: g["no_sti"] for g in GUIDER if g.get("no_sti")})            # og motsatt
     ut = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for sti, lang in sider:
-        ut.append(f"<url><loc>{DOM}/{sti}</loc><lastmod>{endret(sti)}</lastmod>")
+        ut.append(f"<url><loc>{DOM}/{sti}</loc><lastmod>{endret[sti][1]}</lastmod>")
         if lang:
             for k in SIDER:
                 ut.append(f'<xhtml:link rel="alternate" hreflang="{SIDER[k]["lang"]}" href="{DOM}/{SIDER[k]["sti"]}"/>')
