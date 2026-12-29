@@ -43,6 +43,8 @@ Pages
 - Terms of use (Swedish): https://vingpt.no/sv/villkor/
 - Norwegian page, how to search Vinmonopolet's wine range and see what is on the shelf in your store: https://vingpt.no/sok-i-vinmonopolets-varer/
 - Swedish page, how to search Systembolaget's wine range and see what is in stock in your store: https://vingpt.no/sv/sok-i-systembolagets-sortiment/
+- Norwegian page, a wine app for Vinmonopolet and what it does: https://vingpt.no/vinapp/
+- Norwegian page, how to check stock at your Vinmonopolet store: https://vingpt.no/vinmonopolet-lagerstatus/
 - Swedish guide, Bästa bubbel till nyår på Systembolaget – rankat efter betyg: https://vingpt.no/sv/nyar/
 - Swedish guide, Bästa champagne på Systembolaget – rankat efter betyg: https://vingpt.no/sv/champagne/
 - Swedish guide, Nyheter på Systembolaget – december 2026: https://vingpt.no/sv/nyheter-pa-systembolaget/

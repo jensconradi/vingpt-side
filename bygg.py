@@ -348,7 +348,7 @@ def guider_html(kode):
         lenker = "".join(f'<li><a href="{g["sti"][3:]}">{html.escape(g["tittel"])}</a></li>' for g in gl)
         return f'<section id="guider">\n<h2 class="seksjon">Guides</h2>\n<p class="ingress">The top-rated wines in Vinmonopolet\'s core range (the Norwegian state-owned wine shop), by dish and occasion. The same guides exist in Norwegian.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
     lenker = "".join(f'<li><a href="{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in gl)
-    return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Best vurderte viner i Vinmonopolets basisutvalg, per anledning og prisklasse. Vil du søke selv? Se <a href="sok-i-vinmonopolets-varer/">slik søker du i Vinmonopolets varer</a>.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
+    return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Best vurderte viner i Vinmonopolets basisutvalg, per anledning og prisklasse. Vil du søke selv? Se <a href="sok-i-vinmonopolets-varer/">slik søker du i Vinmonopolets varer</a>, <a href="vinmonopolet-lagerstatus/">lagerstatus på ditt pol</a> og <a href="vinapp/">vinapp for Vinmonopolet</a>.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
 
 
 def bygg(kode):
@@ -638,9 +638,117 @@ SOK = {
 }
 
 
+# To norske landingssider til (29.12.2026): søkeord nettstedet alt vises på uten egen side
+# («vin app», «vinapp», «vinmonopolet app»: 174 visninger på 8 uker, 1 klikk; «kan man se beholdning hos vinmonopolet via appen»).
+_NO_FELLES = dict(
+  lang="nb", locale="nb_NO", appid="6796675360", hjem="", og_bilde="/godvin/kort.jpg", marked="no",
+  knapp_app="Hent i App Store", knapp_play="Hent på Google Play", om_appen="Om appen", alle_guider="Alle guider →", flere_guider="Flere guider:",
+  h_pris="Gratis og VinGPT+", h_faq="Vanlige spørsmål",
+  pris=SOK["no"]["pris"], bunn=SOK["no"]["bunn"],
+)
+_FAQ_ER_POLET = ("Er VinGPT Vinmonopolets app?",
+     "Nei. VinGPT er en uavhengig app fra Siphon AS, uten tilknytning til Vinmonopolet. Vinmonopolet har sin egen app og vinmonopolet.no, og det er der du bestiller vin. VinGPT selger ikke alkohol, og du kan ikke kjøpe vin i appen.")
+SOK["vinapp"] = dict(_NO_FELLES,
+  sti="vinapp/", ct="vinapp",
+  app="https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=vinapp&mt=8",
+  play="https://play.google.com/store/apps/details?id=no.vingpt.app&referrer=utm_source%3Dvinapp",
+  tittel="Vinapp for Vinmonopolet: se hva som er best på ditt pol | VinGPT",
+  beskr="VinGPT er en norsk vinapp for iPhone og Android. Velg ditt pol og se vinene med de beste vurderingene blant dem som er inne. Mye er gratis.",
+  h1="Vinapp for Vinmonopolet – se hva som er best på ditt pol",
+  ingress=("Leter du etter en vinapp som fungerer i Norge? De fleste vinapper viser vurderinger av vin fra hele verden, uansett om du får kjøpt den. "
+           "VinGPT tar utgangspunkt i ditt pol: hva som er inne der du handler, og hvilke av de vinene som har de beste vurderingene."),
+  kilde=("VinGPT er en uavhengig app og ikke Vinmonopolets egen app. Vinmonopolet har sin egen app og "
+         "<a href=\"https://www.vinmonopolet.no/\">vinmonopolet.no</a>, og det er der du bestiller vin. "
+         "VinGPT selger ingenting: appen viser Vinmonopolets vinutvalg med vurderinger, lager og en sommelier."),
+  brodsmule="Vinapp for Vinmonopolet",
+  legger_til=[
+    ("Ditt pol først", "Velg butikken du handler i, så viser appen vinene som er inne der, med de best vurderte først."),
+    ("Vurderinger fra vinelskere", "Hver vin har snittkarakter fra tusenvis av vanlige vinelskere, og hvor mange som står bak. Ingen kan betale for å bli anbefalt."),
+    ("Sommelier på vanlig norsk", "Spør som du ville spurt på polet: «rødvin til lam under 250 kr». Du får vin polet ditt har, med begrunnelse."),
+    ("Ta bilde av vinkartet", "På restaurant tar du bilde av vinkartet, så finner appen vinene og viser vurderingene ved siden av prisen."),
+    ("Varsel når vinen er tilbake", "Trykk «Varsle meg» på en vin som er utsolgt, så får du beskjed når den er inne igjen på ditt pol. Varslene slår du på selv."),
+    ("Søk og filtre", "Navn, drue, distrikt, mat eller pris. Avansert søk har også alkoholfritt, bærekraftige viner og underområde."),
+  ],
+  steg=[
+    ("Hent appen", "VinGPT finnes for iPhone og Android. Du trenger ikke opprette konto."),
+    ("Velg polet ditt", "Velg Vinmonopol-butikken du handler i, eller den nærmeste."),
+    ("Se de best vurderte", "Listen viser vinene polet ditt har, med de best vurderte først. Filtrer på pris, vintype eller mat."),
+    ("Spør sommelieren", "Skriv hva du skal spise eller hva du liker, så får du et forslag fra det polet ditt har inne."),
+  ],
+  eksempler=[
+    ("På polet", "Se hva som er best blant det som står foran deg."),
+    ("Før middagen", "Spør hva som passer til maten, til prisen du vil betale."),
+    ("På restaurant", "Ta bilde av vinkartet og se vurderingene."),
+    ("Når vinen er utsolgt", "Få beskjed når den er tilbake på ditt pol."),
+  ],
+  faq=[
+    ("Finnes det en norsk vinapp?",
+     "Ja. VinGPT er laget i Norge for Vinmonopolets vinutvalg, på norsk, for iPhone og Android. Du velger ditt pol og ser vinene som er inne der, rangert etter vurderinger fra tusenvis av vinelskere. Det finnes også en svensk utgave for Systembolaget."),
+    ("Er vinappen gratis?", SOK_FAQ[3][1]),
+    _FAQ_ER_POLET,
+    ("Hva er forskjellen på VinGPT og andre vinapper?",
+     "De fleste vinapper viser vurderinger av vin fra hele verden, uansett om du får kjøpt den her. VinGPT viser bare vin fra Vinmonopolets utvalg og tar utgangspunkt i hva ditt pol har inne. Appen viser vin: rødvin, hvitvin, rosé, musserende, sterkvin og alkoholfri vin. Øl og brennevin er ikke med."),
+    SOK_FAQ[4],
+    ("Kan en vin betale for å bli anbefalt?",
+     "Nei. Vinene rangeres etter karakter fra tusenvis av vinelskere, og ingen kan betale for plassering. VinGPT tar ikke imot penger fra produsenter eller importører."),
+  ],
+  andre=[("sok-i-vinmonopolets-varer", "Søk i Vinmonopolets varer"), ("vinmonopolet-lagerstatus", "Lagerstatus på ditt pol")] + SOK_ANDRE[3:],
+  h_legger_til="Hva du får i VinGPT", h_steg="Slik kommer du i gang", h_eksempler="Hva folk bruker den til",
+  band_lofte="Neste gang du står på polet", band_tekst="Åpne appen, velg polet ditt, se hva som er best blant det som er inne.",
+)
+SOK["lager"] = dict(_NO_FELLES,
+  sti="vinmonopolet-lagerstatus/", ct="lagerstatus",
+  app="https://apps.apple.com/no/app/id6796675360?pt=129246957&ct=lagerstatus&mt=8",
+  play="https://play.google.com/store/apps/details?id=no.vingpt.app&referrer=utm_source%3Dlagerstatus",
+  tittel="Lagerstatus på Vinmonopolet: se hva ditt pol har inne | VinGPT",
+  beskr="Se om vinen er inne på ditt pol før du drar. VinGPT viser lagerstatus per butikk og hvilke viner med gode vurderinger polet ditt har nå.",
+  h1="Lagerstatus på Vinmonopolet – se hva ditt pol har inne før du drar",
+  ingress=("Har polet mitt denne vinen? Og hvis ikke, hva har de som er like bra? "
+           "Her er hvordan du sjekker lagerstatus, og hva en uavhengig vinapp som VinGPT legger til."),
+  kilde=("VinGPT er en uavhengig app og ikke Vinmonopolet. Lagerstatus finner du også på "
+         "<a href=\"https://www.vinmonopolet.no/\">vinmonopolet.no</a> og i Vinmonopolets egen app, og det er der du bestiller vin. "
+         "VinGPT selger ingenting: appen viser hva ditt pol har inne, med vurderinger ved siden av."),
+  brodsmule="Lagerstatus på Vinmonopolet",
+  legger_til=[
+    ("Hele polet ditt på én liste", "Velg butikken, så ser du vinene som er inne der, med de best vurderte først. Du trenger ikke slå opp én og én vin."),
+    ("Lagerstatus på vinkortet", "Vinkortet viser om vinen er på lager på ditt pol, og når opplysningen sist ble sjekket. Den kan være opptil ett døgn gammel."),
+    ("Antall flasker", "Med VinGPT+ henter appen antall flasker direkte når du trykker «Sjekk lager»."),
+    ("Nærmeste pol som har vinen", "Er vinen utsolgt hos deg, viser VinGPT+ de nærmeste butikkene som har den."),
+    ("Varsel når vinen er tilbake", "Trykk «Varsle meg» på en vin du ikke fant, så får du beskjed når den er inne igjen. Varslene slår du på selv."),
+    ("Nytt på ditt pol", "Se hvilke viner som har kommet inn på polet ditt de siste to ukene."),
+  ],
+  steg=[
+    ("Velg polet ditt", "Åpne VinGPT og velg Vinmonopol-butikken du handler i, eller den nærmeste."),
+    ("Søk opp vinen", "Skriv navnet, eller filtrer på pris, vintype, land og mat."),
+    ("Se lagerstatus", "Vinkortet viser om vinen er inne på ditt pol. Slå på «kun på lager» for å skjule alt polet ditt ikke har."),
+    ("Finn et alternativ", "Er vinen utsolgt? Spør sommelieren om noe lignende som polet ditt har inne."),
+  ],
+  eksempler=[
+    ("«Barolo»", "Se hvilke Barolo-viner polet ditt har inne, de best vurderte først."),
+    ("«kun på lager»", "Bryteren som skjuler alt polet ditt ikke har."),
+    ("«noe lignende som dere har inne»", "Sommelieren foreslår et alternativ fra det polet ditt har."),
+    ("«Varsle meg»", "Beskjed når en utsolgt vin er tilbake."),
+  ],
+  faq=[
+    ("Hvordan ser jeg lagerstatus på Vinmonopolet?",
+     "På <a href=\"https://www.vinmonopolet.no/\">vinmonopolet.no</a> og i Vinmonopolets egen app kan du slå opp en vare og se hvilke butikker som har den. "
+     "I VinGPT, som er en uavhengig vinapp, velger du ditt pol og ser alle vinene som er inne der på én liste, med vurderinger."),
+    ("Kan jeg se beholdningen på mitt pol i appen?",
+     "Ja. I VinGPT viser vinkortet om vinen er på lager på ditt pol. Med VinGPT+ henter appen antall flasker direkte når du trykker «Sjekk lager», og viser nærmeste butikker som har vinen."),
+    ("Hvor oppdatert er lagerstatusen?",
+     "Listen over hva polet ditt har kan være opptil ett døgn gammel, og er merket med når den sist ble sjekket. Antall flasker hentes direkte når du ber om det (VinGPT+)."),
+    _FAQ_ER_POLET,
+    ("Koster appen noe?", SOK_FAQ[3][1]),
+  ],
+  andre=[("sok-i-vinmonopolets-varer", "Søk i Vinmonopolets varer"), ("vinapp", "Vinapp for Vinmonopolet")] + SOK_ANDRE[3:],
+  h_legger_til="Hva VinGPT legger til", h_steg="Slik sjekker du lagerstatus", h_eksempler="Eksempler",
+  band_lofte="Før du drar på polet", band_tekst="Åpne appen, velg polet ditt, se hva som er inne.",
+)
+
+
 def sok_side(kode="no"):
     v = SOK[kode]
-    d = dict(SIDER[kode], sti=v["sti"], app=v["app"], beskrivelse=v["beskr"], faq=v["faq"])
+    d = dict(SIDER[v.get("marked", kode)], sti=v["sti"], app=v["app"], beskrivelse=v["beskr"], faq=v["faq"])
     url = f"{DOM}/{v['sti']}"
     opp = "../" * v["sti"].count("/")
     e = html.escape
@@ -678,7 +786,7 @@ def sok_side(kode="no"):
 <meta property="og:locale" content="{v['locale']}">
 <meta property="og:site_name" content="VinGPT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="apple-itunes-app" content="app-id={v['appid']}, affiliate-data=pt=129246957&ct=sok-varer">
+<meta name="apple-itunes-app" content="app-id={v['appid']}, affiliate-data=pt=129246957&ct={v.get('ct', 'sok-varer')}">
 <meta name="theme-color" content="#150709">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -757,7 +865,7 @@ def sok_side(kode="no"):
 
 
 def sitemap():
-    sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None), (SOK_STI, None), (SOK["sv"]["sti"], None)] + [(g["sti"], None) for g in GUIDER]
+    sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None), (SOK_STI, None), (SOK["sv"]["sti"], None), (SOK["vinapp"]["sti"], None), (SOK["lager"]["sti"], None)] + [(g["sti"], None) for g in GUIDER]
     endret = _endret.oppdater([sti for sti, _ in sider])      # reell endring, ikke bare ny dato (verktoy/endret.py)
     _endret.skriv(endret)
     par = {g["no_sti"]: g["sti"] for g in GUIDER if g.get("no_sti")}                  # norsk guide -> engelsk tvilling (hreflang)
@@ -831,6 +939,8 @@ Pages
 - Terms of use (Swedish): {DOM}/sv/villkor/
 - Norwegian page, how to search Vinmonopolet's wine range and see what is on the shelf in your store: {DOM}/{SOK_STI}
 - Swedish page, how to search Systembolaget's wine range and see what is in stock in your store: {DOM}/{SOK['sv']['sti']}
+- Norwegian page, a wine app for Vinmonopolet and what it does: {DOM}/{SOK['vinapp']['sti']}
+- Norwegian page, how to check stock at your Vinmonopolet store: {DOM}/{SOK['lager']['sti']}
 {GUIDER_LLMS}
 - App Store Norway: https://apps.apple.com/no/app/id6796675360
 - App Store Sweden: https://apps.apple.com/se/app/id6821568888
