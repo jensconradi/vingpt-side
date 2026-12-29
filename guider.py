@@ -947,6 +947,125 @@ for _liste, _slugs in ((GUIDER_NO, ("nytt-pa-vinmonopolet", "glogg")), (GUIDER_S
 # Sverige: fasta sortimentet er tynt over 200 kr, så lister merket «vid» tar også med tillfälligt sortiment (med notat).
 # Engelske overskrifter og spørsmål lages i guider_en.py (PREMIUM_EN) fra samme tabell.
 # Taket er 500 kr overalt utenom champagne (Jens 25.12.2026: over 500 er utenfor rekkevidde for de fleste).
+# --- Pappvin, amarone/ripasso og barolo (29.12.2026, Jens «go»): vintyper folk søker på hele året -------------
+_BESTILL_NO = dict(utvalg=("Bestillingsutvalget", "Tilleggsutvalget"), unik=True,
+                   notat="Disse er ikke i basisutvalget: de må bestilles eller finnes i utvalgte butikker. Sjekk lager i appen.")
+_AMARONE = "category='rødvin' AND name LIKE '%amarone%'"
+_RIPASSO = "category='rødvin' AND name LIKE '%ripasso%'"
+_BAROLO = "category='rødvin' AND name LIKE '%barolo%' AND name NOT LIKE '%barbera%' AND name NOT LIKE '%langhe%' AND name NOT LIKE '%dolcetto%' AND name NOT LIKE '%barbaresco%'"
+_NEBBIOLO = "category='rødvin' AND (name LIKE '%barbaresco%' OR name LIKE '%nebbiolo%') AND name NOT LIKE '%barolo %'"
+KRAV_PAPP_NO = "Sist oppdatert {dato}. Minst {min} vurderinger per vin. Alle er pappvin på 3 liter, og prisen gjelder hele kartongen."
+KRAV_BOX_SV = "Priser och betyg uppdaterade {dato}. Minst {min} betyg per vin. Alla är boxviner på 3 liter, och priset gäller hela boxen."
+
+GUIDER_NO += [
+  dict(slug="beste-pappvin", kort="Beste pappvin", volum=300, krav=KRAV_PAPP_NO,
+       tittel=f"Beste pappvin på Vinmonopolet {AAR} – best vurdert",
+       beskr="Pappvin (bag-in-box) i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere: rød, hvit og rosé på 3 liter, delt etter pris.",
+       h1="Beste pappvin på Vinmonopolet",
+       ingress="Pappvinen med best vurdering på polet akkurat nå er {topp:Rød pappvin under 450 kr} blant de røde under 450 kr og {topp:Hvit pappvin} blant de hvite. Pappvin, også kalt bag-in-box eller kartongvin, er vin i en tett pose inni en kartong, som regel på 3 liter. Det tilsvarer fire vanlige flasker. Her er pappvinene i Vinmonopolets basisutvalg, rangert etter vurderinger fra tusenvis av vinelskere. Prisen som står, er for hele kartongen. " + BASIS_NO,
+       kilde="Alle vinene på siden er pappvin på 3 liter fra Vinmonopolets basisutvalg – vinene polet fører fast, og som du kan kjøpe i butikk eller bestille til din butikk.",
+       seksjoner=[("Rød pappvin under 450 kr", "category='rødvin' AND price <= 450", 6),
+                  ("Rød pappvin fra 450 til 600 kr", "category='rødvin' AND price > 450 AND price <= 600", 6),
+                  ("Hvit pappvin", "category='hvitvin'", 6),
+                  ("Rosé på pappvin", "category='rosévin'", 6)],
+       faq=[("Hva er den beste pappvinen på polet?", "Det kommer an på typen. Av pappvinene Vinmonopolet fører fast, har {topp:Rød pappvin under 450 kr} best vurdering blant de røde under 450 kr akkurat nå, {topp:Rød pappvin fra 450 til 600 kr} blant de røde fra 450 til 600 kr, {topp:Hvit pappvin} blant de hvite og {topp:Rosé på pappvin} blant roséene. Listene oppdateres hver uke."),
+            ("Hvor lenge holder pappvin seg etter åpning?", "Som regel fire til seks uker. Posen inni kartongen faller sammen etter hvert som du tapper, slik at det ikke kommer luft til vinen. En åpnet flaske holder seg til sammenligning noen få dager. Hvit og rosé bør stå i kjøleskapet etter åpning; rød kan stå kjølig."),
+            ("Hvor lenge kan uåpnet pappvin lagres?", "Pappvin er laget for å drikkes ung og egner seg ikke til lagring. Posen slipper gjennom litt oksygen over tid, så vinen er best innen omtrent et år etter tapping. Tappedato eller «best før» står vanligvis på kartongen."),
+            ("Hvor mye vin er det i en pappvin?", "De aller fleste er på 3 liter, det samme som fire flasker på 75 cl. Noen få finnes på 1,5 og 2 liter. Listene her viser bare 3 liter, slik at prisene kan sammenlignes."),
+            ("Er pappvin dårligere enn vin på flaske?", "Ikke nødvendigvis. Emballasjen sier ingenting om hva som er oppi, og flere viner selges både på flaske og kartong. Men pappvin er nesten alltid vin som er ment å drikkes ung, og de dyreste og mest lagringsdyktige vinene finnes bare på flaske. Vurderingene i listene gjelder vinen, ikke emballasjen."),
+            ("Hva bygger listene på?", "Listene viser rød, hvit og rosévin på 3 liter i Vinmonopolets basisutvalg, med minst 300 vurderinger, sortert etter vurdering. Viner med færre vurderinger er ikke med, selv om de kan være gode."),
+            BUTIKK_FAQ_NO]),
+  dict(slug="amarone-og-ripasso", kort="Amarone og ripasso", appsok="amarone",
+       tittel=f"Beste amarone og ripasso på Vinmonopolet {AAR} – best vurdert",
+       beskr="Amarone og ripasso på Vinmonopolet, rangert etter vurderinger fra tusenvis av vinelskere. Med forklaring på forskjellen, mat som passer og servering.",
+       h1="Beste amarone og ripasso på Vinmonopolet",
+       ingress="Amaronen med best vurdering i polets basisutvalg akkurat nå er {topp:Amarone under 500 kr}, og ripassoen med best vurdering er {topp:Ripasso under 300 kr}. Amarone er en kraftig, tørr rødvin fra Valpolicella i Veneto, laget av druer som er tørket i flere måneder før de presses. Ripasso kommer fra samme område og er en rimeligere slektning: vanlig valpolicella som har gjæret en gang til på drueskallene fra amaronen. Her er begge rangert etter vurderinger fra tusenvis av vinelskere. De to første listene er fra basisutvalget, som de fleste butikker har eller kan bestille til butikken. Den siste er hentet fra andre utvalg.",
+       kilde="Vinene på siden er fra Vinmonopolets basisutvalg – vinene polet fører fast, og som du kan kjøpe i butikk eller bestille til din butikk. Den siste listen er fra bestillings- og tilleggsutvalget, der det står ved listen.",
+       seksjoner=[("Amarone under 500 kr", _AMARONE + " AND price <= 500", 8),
+                  ("Ripasso under 300 kr", _RIPASSO + " AND price <= 300", 8),
+                  ("Flere amarone under 500 kr", _AMARONE + " AND price <= 500", 6, dict(_BESTILL_NO))],
+       faq=[("Hva er den beste amaronen på polet?", "Av amaronene Vinmonopolet fører fast, har {topp:Amarone under 500 kr} best vurdering under 500 kr akkurat nå. Tar du med bestillings- og tilleggsutvalget, har {topp:Flere amarone under 500 kr} best vurdering. Listene oppdateres hver uke."),
+            ("Hva er forskjellen på amarone og ripasso?", "Begge kommer fra Valpolicella og lages på druene corvina, corvinone og rondinella. Til amarone tørkes druene i tre til fire måneder, slik at de mister rundt en tredel av vekten og saften blir konsentrert. Vinen blir fyldig og tørr, ofte med 15 til 16 prosent alkohol og smak av tørket frukt, kirsebær og sjokolade. Ripasso er vanlig valpolicella som gjærer en gang til på skallene som er igjen etter amaronen. Den får mer fylde enn vanlig valpolicella, men er lettere og rimeligere enn amarone."),
+            ("Hvilken ripasso har best vurdering?", "Blant ripassoene i basisutvalget under 300 kr har {topp:Ripasso under 300 kr} best vurdering akkurat nå."),
+            ("Hva passer amarone til?", "Kraftig mat: vilt, langtidsstekt storfe, gryteretter og lagrede oster som parmesan. Amarone har mye fylde og alkohol og kan overdøve lett mat. Ripasso er mer allsidig og passer til pasta med kjøttsaus, pizza, lam og grillmat. Se også [[vin-til-elg-og-vilt|Vin til elg og vilt]] og [[vin-til-biff-og-storfe|Vin til biff og storfe]]."),
+            ("Hvordan bør amarone serveres?", "Litt under romtemperatur, 16 til 18 grader. Blir den varmere, kjennes alkoholen tydeligere. Ung amarone har godt av en time i karaffel. Gode amaroner kan lagres i ti år eller mer, men de fleste i denne prisklassen er klare til å drikkes nå."),
+            ("Hva betyr appassimento?", "Det er den italienske betegnelsen på metoden der druene tørkes før pressing. Amarone er den mest kjente vinen laget slik, men metoden brukes også i andre deler av Italia, ofte til rimeligere rødviner med mye frukt og litt sødme."),
+            ("Hva bygger listene på?", "Listene viser rødviner med amarone eller ripasso i navnet, i 75 cl og med minst 300 vurderinger, sortert etter vurdering. De to første er fra basisutvalget. Den siste viser amarone fra bestillings- og tilleggsutvalget; hver vin står bare én gang."),
+            BUTIKK_FAQ_NO]),
+  dict(slug="barolo", kort="Barolo og nebbiolo", appsok="barolo",
+       tittel=f"Beste barolo på Vinmonopolet {AAR} – best vurdert",
+       beskr="Barolo, barbaresco og Langhe Nebbiolo på Vinmonopolet, rangert etter vurderinger fra tusenvis av vinelskere. Med forklaring på forskjellen, mat og servering.",
+       h1="Beste barolo på Vinmonopolet",
+       ingress="Baroloen med best vurdering i polets basisutvalg akkurat nå er {topp:Barolo under 500 kr}. Barolo er rødvin fra Piemonte i Nord-Italia, laget bare på druen nebbiolo. Den er lys i fargen, men har mye garvestoffer og syre, med duft av kirsebær, roser og tjære. Barbaresco er naboen, laget på samme drue og ofte litt mykere. Langhe Nebbiolo er den rimeligere varianten fra samme område og kan drikkes yngre. Her er alle tre rangert etter vurderinger fra tusenvis av vinelskere. De to første listene er fra basisutvalget, som de fleste butikker har eller kan bestille til butikken. Den siste er hentet fra andre utvalg.",
+       kilde="Vinene på siden er fra Vinmonopolets basisutvalg – vinene polet fører fast, og som du kan kjøpe i butikk eller bestille til din butikk. Den siste listen er fra bestillings- og tilleggsutvalget, der det står ved listen.",
+       seksjoner=[("Barolo under 500 kr", _BAROLO + " AND price <= 500", 8),
+                  ("Barbaresco og Langhe Nebbiolo under 500 kr", _NEBBIOLO + " AND price <= 500", 8),
+                  ("Flere barolo under 500 kr", _BAROLO + " AND price <= 500", 6, dict(_BESTILL_NO))],
+       faq=[("Hva er den beste baroloen på polet?", "Av baroloene Vinmonopolet fører fast, har {topp:Barolo under 500 kr} best vurdering under 500 kr akkurat nå. Tar du med bestillings- og tilleggsutvalget, har {topp:Flere barolo under 500 kr} best vurdering. Listene oppdateres hver uke."),
+            ("Hva er forskjellen på barolo, barbaresco og Langhe Nebbiolo?", "Alle lages på nebbiolo i Piemonte. Barolo må lagres i minst 38 måneder før salg, hvorav 18 på fat, og er som regel den kraftigste. Barbaresco kommer fra et mindre område like ved, må lagres i minst 26 måneder og er ofte litt mykere og tidligere moden. Langhe Nebbiolo har ingen lange lagringskrav, lages gjerne av yngre vinstokker eller druer utenfor de to områdene, og er rimeligere og klar til å drikkes tidligere. Best vurdering av disse har {topp:Barbaresco og Langhe Nebbiolo under 500 kr} akkurat nå."),
+            ("Hva passer barolo til?", "Mat med fett og kraft som tåler garvestoffene: langtidsstekt storfe, vilt, sopprisotto, trøffel og lagrede oster. Se også [[vin-til-elg-og-vilt|Vin til elg og vilt]] og [[vin-til-biff-og-storfe|Vin til biff og storfe]]."),
+            ("Hvordan bør barolo serveres?", "Ved 16 til 18 grader, i store glass. Ung barolo er stram og har godt av en til to timer i karaffel. Garvestoffene mykner med alderen, og mange baroloer er best åtte til tjue år etter årgangen. Langhe Nebbiolo kan drikkes med en gang."),
+            ("Hvorfor er barolo så lys i fargen?", "Nebbiolo har tynt skall med lite fargestoff, så vinen blir lys rød og får tidlig et oransje skjær. Fargen sier lite om kraften: barolo har mer garvestoffer og syre enn de fleste mørke rødviner."),
+            ("Hva bygger listene på?", "Listene viser rødviner med barolo, barbaresco eller nebbiolo i navnet, i 75 cl og med minst 300 vurderinger, sortert etter vurdering. De to første er fra basisutvalget. Den siste viser barolo fra bestillings- og tilleggsutvalget; hver vin står bare én gang."),
+            BUTIKK_FAQ_NO]),
+]
+
+_TILLF_SV = dict(utvalg=("Tillfälligt sortiment",), unik=True,
+                 notat="De här vinerna finns i det tillfälliga sortimentet, i utvalda butiker så länge lagret räcker. Kolla lager i appen.")
+GUIDER_SV += [
+  dict(slug="basta-boxvinet", kort="Bästa boxvinet", volum=300, krav=KRAV_BOX_SV,
+       tittel=f"Bästa boxvinet på Systembolaget {AAR} – rankat efter betyg",
+       beskr="Boxvin (bag-in-box) i Systembolagets fasta sortiment, rankat efter betyg från tusentals vindrickare: rött, vitt och rosé på 3 liter, delat efter pris.",
+       h1="Bästa boxvinet på Systembolaget",
+       ingress="Boxvinet med högst betyg på Systembolaget just nu är {topp:Rött boxvin under 250 kr} bland de röda under 250 kr och {topp:Vitt boxvin} bland de vita. Boxvin, eller bag-in-box, är vin i en tät påse inuti en kartong, oftast på 3 liter. Det motsvarar fyra vanliga flaskor. Här är boxvinerna i Systembolagets fasta sortiment, rankade efter betyg från tusentals vanliga vindrickare. Priset gäller hela boxen. " + FAST_SV,
+       kilde="Alla viner på sidan är boxviner på 3 liter från Systembolagets fasta sortiment – vinerna Systembolaget har i sortimentet året runt och som du kan köpa i butik eller beställa till din butik.",
+       seksjoner=[("Rött boxvin under 250 kr", "category='rødvin' AND price <= 250", 6),
+                  ("Rött boxvin från 250 till 400 kr", "category='rødvin' AND price > 250 AND price <= 400", 6),
+                  ("Vitt boxvin", "category='hvitvin'", 6),
+                  ("Rosé på box", "category='rosévin'", 6)],
+       faq=[("Vilket boxvin är bäst på Systembolaget?", "Det beror på typen. I fasta sortimentet har {topp:Rött boxvin under 250 kr} högst betyg bland de röda under 250 kr just nu, {topp:Rött boxvin från 250 till 400 kr} bland de röda från 250 till 400 kr, {topp:Vitt boxvin} bland de vita och {topp:Rosé på box} bland roséerna. Listorna uppdateras varje vecka."),
+            ("Hur länge håller boxvin efter öppning?", "Oftast fyra till sex veckor. Påsen i kartongen faller ihop när du tappar, så att ingen luft kommer åt vinet. En öppnad flaska håller som jämförelse några dagar. Vitt och rosé bör stå i kylskåp efter öppning; rött kan stå svalt."),
+            ("Hur länge kan oöppnat boxvin lagras?", "Boxvin är gjort för att drickas ungt och passar inte för lagring. Påsen släpper igenom lite syre över tid, så vinet är bäst inom ungefär ett år efter tappning. Tappningsdatum eller bäst före-datum står oftast på kartongen."),
+            ("Hur mycket vin är det i en box?", "De allra flesta är på 3 liter, lika mycket som fyra flaskor på 75 cl. Några finns på 1,5 och 2 liter. Listorna här visar bara 3 liter, så att priserna går att jämföra."),
+            ("Är boxvin sämre än vin på flaska?", "Inte nödvändigtvis. Förpackningen säger inget om innehållet, och flera viner säljs både på flaska och box. Men boxvin är nästan alltid vin som är tänkt att drickas ungt, och de dyraste och mest lagringsdugliga vinerna finns bara på flaska. Betygen i listorna gäller vinet, inte förpackningen."),
+            ("Vad bygger listorna på?", "Listorna visar rött, vitt och rosévin på 3 liter i Systembolagets fasta sortiment, med minst 300 betyg, sorterade efter betyg. Viner med färre betyg är inte med, även om de kan vara bra."),
+            BUTIKK_FAQ_SV]),
+  dict(slug="amarone-och-ripasso", kort="Amarone och ripasso", appsok="amarone",
+       tittel=f"Bästa amarone och ripasso på Systembolaget {AAR} – rankat efter betyg",
+       beskr="Amarone, ripasso och appassimento på Systembolaget, rankat efter betyg från tusentals vindrickare. Med förklaring av skillnaden, mat som passar och servering.",
+       h1="Bästa amarone och ripasso på Systembolaget",
+       ingress="Amaronen med högst betyg i Systembolagets fasta sortiment just nu är {topp:Amarone under 300 kr} under 300 kr, och ripasson med högst betyg är {topp:Ripasso under 200 kr}. Amarone är ett kraftigt, torrt rött vin från Valpolicella i Veneto, gjort på druvor som torkats i flera månader innan de pressas. Ripasso kommer från samma område: vanlig valpolicella som har jäst en gång till på druvskalen från amaronen. Appassimento är namnet på torkningsmetoden och står på röda viner från andra delar av Italien som görs på liknande sätt. Här är alla tre rankade efter betyg från tusentals vanliga vindrickare. " + FAST_SV,
+       seksjoner=[("Amarone under 300 kr", _AMARONE + " AND price <= 300", 8),
+                  ("Amarone från 300 till 600 kr", _AMARONE + " AND price > 300 AND price <= 600", 6),
+                  ("Ripasso under 200 kr", _RIPASSO + " AND price <= 200", 8),
+                  ("Appassimento under 150 kr", "category='rødvin' AND (name LIKE '%appassimento%' OR name LIKE '%passito%') AND price <= 150", 6)],
+       faq=[("Vilken amarone är bäst på Systembolaget?", "I fasta sortimentet har {topp:Amarone under 300 kr} högst betyg under 300 kr just nu, och {topp:Amarone från 300 till 600 kr} mellan 300 och 600 kr. Listorna uppdateras varje vecka."),
+            ("Vad är skillnaden mellan amarone och ripasso?", "Båda kommer från Valpolicella och görs på druvorna corvina, corvinone och rondinella. Till amarone torkas druvorna i tre till fyra månader, så att de tappar ungefär en tredjedel av vikten och musten blir koncentrerad. Vinet blir fylligt och torrt, ofta med 15 till 16 procent alkohol och smak av torkad frukt, körsbär och choklad. Ripasso är vanlig valpolicella som jäser en gång till på skalen som blir över från amaronen. Den får mer fyllighet än vanlig valpolicella, men är lättare och kostar mindre än amarone."),
+            ("Vilken ripasso har högst betyg?", "Bland ripassovinerna i fasta sortimentet under 200 kr har {topp:Ripasso under 200 kr} högst betyg just nu."),
+            ("Vad är appassimento?", "Det är den italienska benämningen på metoden där druvorna torkas före pressning. Amarone är det mest kända vinet som görs så, men metoden används även i till exempel Apulien och på Sicilien, ofta till röda viner med mycket frukt och lite sötma. Högst betyg av dem har {topp:Appassimento under 150 kr} just nu."),
+            ("Vad passar amarone till?", "Kraftig mat: vilt, långkokt nötkött, grytor och lagrade ostar som parmesan. Amarone har mycket fyllighet och alkohol och kan ta över lätt mat. Ripasso är mer allsidig och passar till pasta med köttsås, pizza, lamm och grillat. Se även [[vin-till-alg|Vin till älg och vilt]] och [[vin-till-grillat|Vin till grillat]]."),
+            ("Hur bör amarone serveras?", "Strax under rumstemperatur, 16 till 18 grader. Blir den varmare känns alkoholen tydligare. Ung amarone mår bra av en timme i karaff. Bra amarone kan lagras i tio år eller mer, men de flesta i den här prisklassen är färdiga att drickas nu."),
+            ("Vad bygger listorna på?", "Listorna visar röda viner med amarone, ripasso, appassimento eller passito i namnet, i Systembolagets fasta sortiment, i 75 cl och med minst 300 betyg, sorterade efter betyg."),
+            BUTIKK_FAQ_SV]),
+  dict(slug="barolo", kort="Barolo och nebbiolo", appsok="barolo",
+       tittel=f"Bästa barolo på Systembolaget {AAR} – rankat efter betyg",
+       beskr="Barolo, barbaresco och Langhe Nebbiolo på Systembolaget, rankat efter betyg från tusentals vindrickare. Med förklaring av skillnaden, mat och servering.",
+       h1="Bästa barolo på Systembolaget",
+       ingress="Barolon med högst betyg i Systembolagets fasta sortiment just nu är {topp:Barolo under 400 kr}. Barolo är rött vin från Piemonte i norra Italien, gjort enbart på druvan nebbiolo. Det är ljust i färgen men har mycket tanniner och syra, med doft av körsbär, rosor och tjära. Barbaresco är grannen, gjord på samma druva och ofta lite mjukare. Langhe Nebbiolo är den billigare varianten från samma område och kan drickas yngre. Här är alla tre rankade efter betyg från tusentals vanliga vindrickare. De två första listorna gäller fasta sortimentet, som finns i många butiker och kan beställas till din butik. Den sista hämtas från det tillfälliga sortimentet.",
+       kilde="Vinerna på sidan kommer från Systembolagets fasta sortiment – vinerna Systembolaget har i sortimentet året runt. Den sista listan tar med det tillfälliga sortimentet, där det står vid listan.",
+       seksjoner=[("Barolo under 400 kr", _BAROLO + " AND price <= 400", 8),
+                  ("Langhe Nebbiolo och barbaresco under 400 kr", _NEBBIOLO + " AND price <= 400", 8),
+                  ("Barolo i tillfälligt sortiment under 600 kr", _BAROLO + " AND price <= 600", 6, dict(_TILLF_SV))],
+       faq=[("Vilken barolo är bäst på Systembolaget?", "I fasta sortimentet har {topp:Barolo under 400 kr} högst betyg under 400 kr just nu. I det tillfälliga sortimentet har {topp:Barolo i tillfälligt sortiment under 600 kr} högst betyg under 600 kr. Listorna uppdateras varje vecka."),
+            ("Vad är skillnaden mellan barolo, barbaresco och Langhe Nebbiolo?", "Alla görs på nebbiolo i Piemonte. Barolo måste lagras i minst 38 månader före försäljning, varav 18 på fat, och är oftast kraftigast. Barbaresco kommer från ett mindre område intill, måste lagras i minst 26 månader och är ofta lite mjukare och tidigare mogen. Langhe Nebbiolo har inga långa lagringskrav, görs gärna på yngre vinstockar eller druvor utanför de två områdena, och kostar mindre och kan drickas tidigare. Högst betyg av dem har {topp:Langhe Nebbiolo och barbaresco under 400 kr} just nu."),
+            ("Vad passar barolo till?", "Mat med fett och kraft som tål tanninerna: långkokt nötkött, vilt, svamprisotto, tryffel och lagrade ostar. Se även [[vin-till-alg|Vin till älg och vilt]] och [[vin-till-ost|Vin till ost]]."),
+            ("Hur bör barolo serveras?", "Vid 16 till 18 grader, i stora glas. Ung barolo är stram och mår bra av en till två timmar i karaff. Tanninerna mjuknar med åren, och många baroloviner är bäst åtta till tjugo år efter årgången. Langhe Nebbiolo kan drickas direkt."),
+            ("Varför är barolo så ljus i färgen?", "Nebbiolo har tunt skal med lite färgämne, så vinet blir ljust rött och får tidigt en orange ton. Färgen säger lite om kraften: barolo har mer tanniner och syra än de flesta mörka röda viner."),
+            ("Vad bygger listorna på?", "Listorna visar röda viner med barolo, barbaresco eller nebbiolo i namnet, i 75 cl och med minst 300 betyg, sorterade efter betyg. De två första gäller fasta sortimentet. Den sista visar barolo i det tillfälliga sortimentet; varje vin står bara en gång."),
+            BUTIKK_FAQ_SV]),
+]
+
+
 PREMIUM_NO = {
     "vin-til-ribbe": [("Rødvin til ribbe under 250 kr", 500)],
     "vin-til-pinnekjott": [("Rødvin til pinnekjøtt, 200 til 350 kr", 500)],
@@ -1094,13 +1213,15 @@ GRUPPER = {
          "vin-til-burger": ["hverdag", "kjøtt"], "vin-til-krydret-mat": ["hverdag"], "vin-til-pasta": ["hverdag"],
          "vin-til-vegetar": ["hverdag"], "vin-til-tapas": ["fest", "hverdag"], "vin-til-ost": ["fest"],
          "best-vurderte-rodvin-under-200": ["pris", "hverdag"], "best-vurderte-rodvin-under-500": ["pris", "fest"], "best-vurderte-hvitvin-under-200": ["pris", "hverdag"],
-         "nytt-pa-vinmonopolet": ["fest", "nyttår", "pris"], "glogg": ["jul", "fest"]},
+         "nytt-pa-vinmonopolet": ["fest", "nyttår", "pris"], "glogg": ["jul", "fest"],
+         "beste-pappvin": ["pris", "hverdag"], "amarone-og-ripasso": ["kjøtt", "fest"], "barolo": ["kjøtt", "fest"]},
   "sv": {"julbord": ["jul", "fest"], "nyar": ["fest", "jul", "nyttår"], "champagne": ["fest", "jul", "nyttår"], "alkoholfritt-vin": ["nyttår", "fest"], "vin-till-kraftskiva": ["fest", "fisk"], "vin-till-midsommar": ["fest", "fisk"],
          "vin-till-lax": ["fisk"], "vin-till-skaldjur": ["fisk", "fest"], "vin-till-alg": ["kjøtt"], "vin-till-lamm": ["kjøtt"],
          "vin-till-kyckling": ["kjøtt", "hverdag"], "vin-till-grillat": ["kjøtt", "fest"], "vin-till-pasta": ["hverdag"],
          "vin-till-tacos": ["hverdag"], "vin-till-ost": ["fest"],
          "basta-roda-vinet-under-150": ["pris", "hverdag"], "basta-vita-vinet-under-150": ["pris", "hverdag"],
-         "nyheter-pa-systembolaget": ["fest", "nyttår", "pris"], "glogg": ["jul", "fest"]},
+         "nyheter-pa-systembolaget": ["fest", "nyttår", "pris"], "glogg": ["jul", "fest"],
+         "basta-boxvinet": ["pris", "hverdag"], "amarone-och-ripasso": ["kjøtt", "fest"], "barolo": ["kjøtt", "fest"]},
 }
 
 
@@ -1254,6 +1375,8 @@ def hent(db, m, vilkår, maks, minst=MIN_ANTALL, g=None, opt=None):
         return hent_liste(db, m, vilkår, maks, opt)
     minst = opt.get("min", g.get("minst", minst))
     grunn = m["grunn"].replace(" AND volume_cl = 75", "") if alk else m["grunn"]
+    if g.get("volum"):      # pappvinguidene (29.12.2026): 3 liter i stedet for 75 cl
+        grunn = grunn.replace("volume_cl = 75", f"volume_cl = {int(g['volum'])}")
     if opt.get("utvalg"):
         grunn = _utvalg_grunn(grunn, opt["utvalg"])
     rader = db.execute(f"""SELECT name, producer, price, year, country, district, {vis}, {ant}, url, category, volume_cl, vivino_id, selection
@@ -1694,12 +1817,15 @@ def applenke(g, slug, kode):
     from urllib.parse import urlencode
     if re.search("nytt-pa|nyheter-pa|new-at|ved-grensen", slug):   # disse har egne steder i appen
         return ""
+    if g.get("volum"):      # appen kan ikke velge 3 liter: ingen «Åpne i appen»
+        return ""
     sql = g["seksjoner"][0][1]
     p = {}
     if k := re.search(r"category='(\w+)'", sql): p["kategori"] = k.group(1)
     if m := re.search(r"pairings LIKE '%(\w)%'", sql): p["mat"] = m.group(1)
     if t := re.search(r"price <= (\d+)", sql): p["maks"] = t.group(1)
     if d := re.search(r"district='(\w+)'", sql): p["sok"] = d.group(1).lower()
+    if g.get("appsok"): p["sok"] = g["appsok"]
     if not p:
         return ""
     sti = {"no": "", "sv": "sv/", "en": "en/"}[kode] + slug

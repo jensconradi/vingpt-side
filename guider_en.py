@@ -553,6 +553,81 @@ EN["glogg"] = dict(
          BUTIKK])
 
 
+# --- Box wine, amarone/ripasso and barolo (29.12.2026) ---
+ORDER = "These are not in the core range: they must be ordered or are stocked in selected stores. Check stock in the app."
+
+EN["beste-pappvin"] = dict(
+    slug="best-box-wine-norway", kort="Best box wine",
+    tittel=f"Best box wine at Vinmonopolet {AAR} – top rated",
+    beskr="Box wine (bag-in-box) in Vinmonopolet's core range, ranked by ratings from thousands of wine lovers: red, white and rosé in 3-litre boxes, split by price.",
+    h1="Best box wine at Vinmonopolet",
+    ingress="The highest-rated box wine at Vinmonopolet right now is {topp:Red box wine under NOK 450} among reds under NOK 450 and {topp:White box wine} among whites. Box wine (bag-in-box, called pappvin in Norwegian) is wine in a sealed bag inside a carton, usually 3 litres, which equals four standard bottles. These are the box wines in Vinmonopolet's core range, ranked by ratings from thousands of wine lovers. The price shown is for the whole box. " + BASIS,
+    kilde="All wines on this page are 3-litre box wines from Vinmonopolet's core range (basisutvalget): the wines the state-owned wine shop stocks all year, which you can buy in store or order to your store.",
+    krav="Last updated {dato}. At least {min} ratings per wine. All are 3-litre box wines, and the price is for the whole box.",
+    sek=["Red box wine under NOK 450", "Red box wine, NOK 450 to 600", "White box wine", "Rosé box wine"],
+    faq=[("What is the best box wine at Vinmonopolet?",
+          "It depends on the type. In the core range, {topp:Red box wine under NOK 450} has the highest rating among reds under NOK 450 right now, {topp:Red box wine, NOK 450 to 600} among reds from NOK 450 to 600, {topp:White box wine} among whites and {topp:Rosé box wine} among rosés. The lists are updated every week."),
+         ("How long does box wine keep after opening?",
+          "Usually four to six weeks. The bag inside collapses as you pour, so no air reaches the wine. An opened bottle keeps for a few days by comparison. Keep white and rosé in the fridge once opened; red can stand somewhere cool."),
+         ("How long can an unopened box be stored?",
+          "Box wine is made to be drunk young and is not suited to cellaring. The bag lets a little oxygen through over time, so the wine is best within about a year of filling. The filling date or best-before date is usually printed on the box."),
+         ("How much wine is in a box?",
+          "Most are 3 litres, the same as four 75 cl bottles. A few come in 1.5 and 2 litres. The lists here show only 3-litre boxes so the prices can be compared."),
+         ("Is box wine worse than bottled wine?",
+          "Not necessarily. The packaging says nothing about what is inside, and several wines are sold in both bottle and box. But box wine is almost always wine meant to be drunk young, and the most expensive and age-worthy wines only come in bottles. The ratings in the lists are for the wine, not the packaging."),
+         ("What are the lists based on?",
+          "The lists show red, white and rosé wine in 3-litre boxes in Vinmonopolet's core range, with at least 300 ratings, sorted by rating. Wines with fewer ratings are left out, even though they may be good."),
+         BUTIKK])
+
+EN["amarone-og-ripasso"] = dict(
+    slug="amarone-and-ripasso", kort="Amarone and ripasso",
+    tittel=f"Best amarone and ripasso at Vinmonopolet {AAR} – top rated",
+    beskr="Amarone and ripasso at Vinmonopolet in Norway, ranked by ratings from thousands of wine lovers. With the difference explained, food matches and serving advice.",
+    h1="Best amarone and ripasso at Vinmonopolet",
+    ingress="The highest-rated amarone in Vinmonopolet's core range right now is {topp:Amarone under NOK 500}, and the highest-rated ripasso is {topp:Ripasso under NOK 300}. Amarone is a powerful, dry red wine from Valpolicella in Veneto, made from grapes that are dried for several months before pressing. Ripasso comes from the same area and is a lower-priced relative: ordinary valpolicella fermented a second time on the grape skins left from the amarone. Both are ranked here by ratings from thousands of wine lovers. The first two lists are from the core range, which most stores stock or can order in. The last one is drawn from other ranges.",
+    kilde="The wines on this page are from Vinmonopolet's core range (basisutvalget): the wines the state-owned wine shop stocks all year. The last list is from the order and supplementary ranges, as stated at the list.",
+    sek=["Amarone under NOK 500", "Ripasso under NOK 300", "More amarone under NOK 500"],
+    notater={2: ORDER},
+    faq=[("What is the best amarone at Vinmonopolet?",
+          "Among the amarones Vinmonopolet stocks all year, {topp:Amarone under NOK 500} has the highest rating under NOK 500 right now. Including the order and supplementary ranges, {topp:More amarone under NOK 500} has the highest rating. The lists are updated every week."),
+         ("What is the difference between amarone and ripasso?",
+          "Both come from Valpolicella and are made from the grapes corvina, corvinone and rondinella. For amarone the grapes are dried for three to four months, losing about a third of their weight so the juice becomes concentrated. The wine is full-bodied and dry, often 15 to 16 percent alcohol, with flavours of dried fruit, cherry and chocolate. Ripasso is ordinary valpolicella that ferments a second time on the skins left from the amarone. It gains more body than plain valpolicella but is lighter and costs less than amarone."),
+         ("Which ripasso has the highest rating?",
+          "Among the ripassos in the core range under NOK 300, {topp:Ripasso under NOK 300} has the highest rating right now."),
+         ("What food goes with amarone?",
+          "Rich food: game, slow-cooked beef, stews and aged cheeses such as parmesan. Amarone has a lot of body and alcohol and can overpower light food. Ripasso is more versatile and suits pasta with meat sauce, pizza, lamb and grilled food. See also [[vin-til-elg-og-vilt|Wine with moose and game]] and [[vin-til-biff-og-storfe|Wine with steak and beef]]."),
+         ("How should amarone be served?",
+          "Slightly below room temperature, 16 to 18 °C. Any warmer and the alcohol becomes more noticeable. Young amarone benefits from an hour in a decanter. Good amarone can age for ten years or more, but most in this price range are ready to drink now."),
+         ("What does appassimento mean?",
+          "It is the Italian term for the method of drying the grapes before pressing. Amarone is the best-known wine made this way, but the method is also used elsewhere in Italy, often for lower-priced reds with plenty of fruit and a little sweetness."),
+         ("What are the lists based on?",
+          "The lists show red wines with amarone or ripasso in the name, in 75 cl and with at least 300 ratings, sorted by rating. The first two are from the core range. The last shows amarone from the order and supplementary ranges; each wine appears only once."),
+         BUTIKK])
+
+EN["barolo"] = dict(
+    slug="barolo", kort="Barolo and nebbiolo",
+    tittel=f"Best barolo at Vinmonopolet {AAR} – top rated",
+    beskr="Barolo, barbaresco and Langhe Nebbiolo at Vinmonopolet in Norway, ranked by ratings from thousands of wine lovers. With the differences, food matches and serving advice.",
+    h1="Best barolo at Vinmonopolet",
+    ingress="The highest-rated barolo in Vinmonopolet's core range right now is {topp:Barolo under NOK 500}. Barolo is red wine from Piedmont in northern Italy, made only from the nebbiolo grape. It is pale in colour but high in tannin and acidity, with aromas of cherry, roses and tar. Barbaresco is the neighbour, made from the same grape and often a little softer. Langhe Nebbiolo is the lower-priced version from the same area and can be drunk younger. All three are ranked here by ratings from thousands of wine lovers. The first two lists are from the core range, which most stores stock or can order in. The last one is drawn from other ranges.",
+    kilde="The wines on this page are from Vinmonopolet's core range (basisutvalget): the wines the state-owned wine shop stocks all year. The last list is from the order and supplementary ranges, as stated at the list.",
+    sek=["Barolo under NOK 500", "Barbaresco and Langhe Nebbiolo under NOK 500", "More barolo under NOK 500"],
+    notater={2: ORDER},
+    faq=[("What is the best barolo at Vinmonopolet?",
+          "Among the barolos Vinmonopolet stocks all year, {topp:Barolo under NOK 500} has the highest rating under NOK 500 right now. Including the order and supplementary ranges, {topp:More barolo under NOK 500} has the highest rating. The lists are updated every week."),
+         ("What is the difference between barolo, barbaresco and Langhe Nebbiolo?",
+          "All are made from nebbiolo in Piedmont. Barolo must be aged for at least 38 months before sale, 18 of them in wood, and is usually the most powerful. Barbaresco comes from a smaller area nearby, must be aged for at least 26 months and is often a little softer and ready earlier. Langhe Nebbiolo has no long ageing rules, is often made from younger vines or grapes outside the two areas, and costs less and can be drunk sooner. The highest rated of these right now is {topp:Barbaresco and Langhe Nebbiolo under NOK 500}."),
+         ("What food goes with barolo?",
+          "Rich, fatty food that stands up to the tannins: slow-cooked beef, game, mushroom risotto, truffle and aged cheeses. See also [[vin-til-elg-og-vilt|Wine with moose and game]] and [[vin-til-biff-og-storfe|Wine with steak and beef]]."),
+         ("How should barolo be served?",
+          "At 16 to 18 °C, in large glasses. Young barolo is firm and benefits from one to two hours in a decanter. The tannins soften with age, and many barolos are at their best eight to twenty years after the vintage. Langhe Nebbiolo can be drunk straight away."),
+         ("Why is barolo so pale in colour?",
+          "Nebbiolo has thin skins with little pigment, so the wine is pale red and soon takes on an orange tinge. The colour says little about the power: barolo has more tannin and acidity than most dark red wines."),
+         ("What are the lists based on?",
+          "The lists show red wines with barolo, barbaresco or nebbiolo in the name, in 75 cl and with at least 300 ratings, sorted by rating. The first two are from the core range. The last shows barolo from the order and supplementary ranges; each wine appears only once."),
+         BUTIKK])
+
+
 # --- Higher price band (25.12.2026): same table as the Norwegian guides (guider.PREMIUM_NO) ---
 PREMIUM_EN_SPM = {"cremant-cava-prosecco": "Is there a more expensive crémant?",
                   "vin-til-ost": "What if I want to spend more on wine for cured meats?"}

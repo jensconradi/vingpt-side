@@ -114,6 +114,24 @@
   "tittel": "Vin till lamm och påsklamm – bäst betyg på Systembolaget"
  },
  {
+  "marked": "sv",
+  "sti": "sv/basta-boxvinet/",
+  "kort": "Bästa boxvinet",
+  "tittel": "Bästa boxvinet på Systembolaget 2026 – rankat efter betyg"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/amarone-och-ripasso/",
+  "kort": "Amarone och ripasso",
+  "tittel": "Bästa amarone och ripasso på Systembolaget 2026 – rankat efter betyg"
+ },
+ {
+  "marked": "sv",
+  "sti": "sv/barolo/",
+  "kort": "Barolo och nebbiolo",
+  "tittel": "Bästa barolo på Systembolaget 2026 – rankat efter betyg"
+ },
+ {
   "marked": "no",
   "sti": "vin-til-julemat/",
   "kort": "Vin til julemat",
@@ -310,6 +328,24 @@
   "sti": "systembolaget-ved-grensen/",
   "kort": "Systembolaget ved grensen",
   "tittel": "Handle vin på Systembolaget ved grensen – best vurdert"
+ },
+ {
+  "marked": "no",
+  "sti": "beste-pappvin/",
+  "kort": "Beste pappvin",
+  "tittel": "Beste pappvin på Vinmonopolet 2026 – best vurdert"
+ },
+ {
+  "marked": "no",
+  "sti": "amarone-og-ripasso/",
+  "kort": "Amarone og ripasso",
+  "tittel": "Beste amarone og ripasso på Vinmonopolet 2026 – best vurdert"
+ },
+ {
+  "marked": "no",
+  "sti": "barolo/",
+  "kort": "Barolo og nebbiolo",
+  "tittel": "Beste barolo på Vinmonopolet 2026 – best vurdert"
  },
  {
   "marked": "en",
@@ -534,5 +570,26 @@
   "kort": "Wine with vegetarian food",
   "tittel": "Wine with vegetarian food – best rated at Vinmonopolet",
   "no_sti": "vin-til-vegetar/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/best-box-wine-norway/",
+  "kort": "Best box wine",
+  "tittel": "Best box wine at Vinmonopolet 2026 – top rated",
+  "no_sti": "beste-pappvin/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/amarone-and-ripasso/",
+  "kort": "Amarone and ripasso",
+  "tittel": "Best amarone and ripasso at Vinmonopolet 2026 – top rated",
+  "no_sti": "amarone-og-ripasso/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/barolo/",
+  "kort": "Barolo and nebbiolo",
+  "tittel": "Best barolo at Vinmonopolet 2026 – top rated",
+  "no_sti": "barolo/"
  }
 ]
