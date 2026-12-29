@@ -45,7 +45,7 @@ MARKED = {
     måneder=["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
     dato="{d} {m} {y}", vurd="betyg", krone="sv", urlpre="", utvalgsnavn={"Ordervaror": "Beställningssortiment", "Tillfälligt sortiment": "Tillfälligt sortiment", "Lokalt & Småskaligt": "Lokalt och småskaligt", "Säsong": "Säsongssortiment", "Webblanseringar": "Weblansering"},
     kilde="Alla viner på sidan kommer från Systembolagets fasta sortiment – vinerna Systembolaget har i sortimentet året runt och som du kan köpa i butik eller beställa till din butik.",
-    om="Om appen", krav="Priser och betyg uppdaterade {dato}. Minst {min} betyg per vin. Alle viner i 75 cl.".replace("Alle", "Alla"),
+    om="Om appen", se_hele="Se hela guiden", krav="Priser och betyg uppdaterade {dato}. Minst {min} betyg per vin. Alle viner i 75 cl.".replace("Alle", "Alla"),
     tilapp="Se vilka av vinerna din egen butik har i lager →",
     boks_h="Finns det i lager i din butik?",
     boks_p="Listorna gäller hela Systembolagets fasta sortiment. I appen VinGPT väljer du din egen Systembolagsbutik och ser vinerna som finns i lager just där, rankade på samma sätt. Du kan också fråga sommeliern, till exempel ”bubbel till nyår under 200 kr”.",
@@ -136,7 +136,7 @@ GUIDER_SV = [
             ("Vilken temperatur och vilket glas passar till mousserande vin?", "Servera mousserande vin väl kylt, runt 6 till 8 grader. Det tar några timmar i kylskåp, eller ungefär en halvtimme i en hink med is och vatten. Ett tulpanformat glas eller ett smalt vitvinsglas ger bättre doft än en platt coupe och håller bubblorna bättre."),
             ("Vilket vin passar till nyårsmaten?", "Det beror på vad som står på bordet. Till hummer, havskräftor och annat skaldjur passar champagne eller ett friskt vitt vin: [[vin-till-skaldjur|Vin till fisk och skaldjur]]. Till kalkon med gräddsås passar ett fylligt vitt vin som chardonnay eller ett lätt, fruktigt rött som pinot noir: [[vin-till-kyckling|Vin till kyckling och kalkon]]. Till oxfilé och annat nötkött passar ett fylligare rött vin, och till hjort, ren och annat vilt: [[vin-till-alg|Vin till älg och vilt]]."),
             ("Kan man dricka bubbel till hela middagen?", "Ja. En torr champagne eller crémant har syra nog för gräddsåser och skaldjur och fyllighet nog för kalkon och fågel, så den kan följa hela måltiden. Välj brut till varmrätten och spara ett vin med lite sötma till desserten."),
-            ("Finns det alkoholfritt bubbel?", "Ja. Vi har en egen lista med alkoholfria mousserande viner i fasta sortimentet, rankade efter betyg: [[alkoholfritt-vin|Bästa alkoholfria vin på Systembolaget]]. Där står flaskstorleken vid varje vin, eftersom flera är småflaskor."),
+            ("Finns det alkoholfritt bubbel?", "Ja. Vi har en egen lista med alkoholfria mousserande viner i fasta sortimentet, rankade efter betyg: [[alkoholfritt-bubbel|Bästa alkoholfria bubbel på Systembolaget]]. Där står flaskstorleken vid varje vin, eftersom flera är småflaskor."),
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och ser vilka av vinerna som finns i lager där, rankade efter betyg.")]),
   dict(slug="champagne", kort="Bästa champagne",
        tittel="Bästa champagne på Systembolaget – rankat efter betyg",
@@ -291,7 +291,7 @@ GUIDER_NO = [
             ("Hvilken temperatur og hvilket glass passer til musserende vin?", "Servér musserende vin godt kjølt, rundt 6 til 8 grader. Det tar noen timer i kjøleskap, eller omtrent en halvtime i en bøtte med is og vann. Et tulipanformet glass eller et smalt hvitvinsglass gir bedre duft enn en flat coupe, og holder på boblene bedre."),
             ("Hvilken vin passer til nyttårsmaten?", "Det kommer an på hva som står på bordet. Til kalkun med fløtesaus og waldorfsalat passer en fyldig hvitvin som chardonnay eller en lett, fruktig rødvin som pinot noir: [[vin-til-kylling-og-kalkun|Vin til kylling og kalkun]]. Til hummer, kreps og annet skalldyr passer champagne eller en frisk hvitvin: [[vin-til-skalldyr-og-reker|Vin til skalldyr og reker]]. Til indrefilet og annet storfe passer en fyldigere rødvin: [[vin-til-biff-og-storfe|Vin til biff og storfe]]. Til hjort, rein og annet vilt: [[vin-til-elg-og-vilt|Vin til elg og vilt]]."),
             ("Kan jeg drikke musserende vin til kalkunen?", "Ja. En tørr champagne eller crémant har syre nok til fløtesausen og er fyldig nok til det lyse kjøttet, så den som vil, kan ha bobler gjennom hele måltidet. Velg brut framfor de søtere stilene til hovedretten, og spar en vin med litt sødme til kransekaken."),
-            ("Finnes det alkoholfrie bobler?", "Ja. Vi har en egen liste over alkoholfrie bobler i basisutvalget, rangert etter vurdering: [[alkoholfri-vin|Beste alkoholfrie vin på Vinmonopolet]]. Der står flaskestørrelsen ved hver vin, siden noen er småflasker."),
+            ("Finnes det alkoholfrie bobler?", "Ja. Vi har en egen liste over alkoholfrie bobler i basisutvalget, rangert etter vurdering: [[alkoholfrie-bobler|Beste alkoholfrie bobler på Vinmonopolet]]. Der står flaskestørrelsen ved hver vin, siden noen er småflasker."),
             BUTIKK_FAQ_NO]),
   dict(slug="champagne", kort="Beste champagne",
        tittel=f"Beste champagne på Vinmonopolet {AAR} – best vurdert",
@@ -743,7 +743,7 @@ GUIDER_NO += [
        seksjoner=[("Alkoholfrie bobler", "category='alkoholfritt' AND sub_category='Alkoholfri musserende vin'", 10),
                   ("Alkoholfri hvitvin", "category='alkoholfritt' AND sub_category='Alkoholfri hvitvin'", 10),
                   ("Alkoholfri rød- og rosévin", "category='alkoholfritt' AND sub_category IN ('Alkoholfri rødvin','Alkoholfri rosévin')", 10)],
-       lenker={"Alkoholfrie bobler": "bobler-til-nyttarsaften"},
+       lenker={"Alkoholfrie bobler": "alkoholfrie-bobler"},
        faq=[("Hva er alkoholfri vin, og hvordan lages den?", "Alkoholfri vin lages først som vanlig vin, med gjæring av druer. Etterpå fjernes alkoholen, ofte ved destillasjon under lavt trykk, som gjør at vinen ikke trenger høy temperatur og mer av duften bevares. Det som er igjen har høyst 0,5 volumprosent alkohol, og noen viner har en liten rest, for eksempel 0,1 til 0,5 prosent. Noen produsenter blander i stedet avalkoholisert vin med druemost. Sjekk etiketten for nøyaktig innhold."),
             ("Hvilken alkoholfri vin har høyest vurdering?", "Blant de alkoholfrie boblene har {topp:Alkoholfrie bobler} høyest vurdering akkurat nå, blant hvitvinene {topp:Alkoholfri hvitvin} og blant rød- og rosévinene {topp:Alkoholfri rød- og rosévin}. Husk at tallene er lavere enn for vanlig vin, se under."),
             ("Hvilke alkoholfrie bobler passer til nyttårsaften?", "Alkoholfrie bobler har høyest vurdering av de alkoholfrie vinene her. Høyest vurdering har {topp:Alkoholfrie bobler}. Server dem godt kjølt, gjerne i samme glass som vanlig musserende vin. Se alle boblene til nyttårsaften, også med alkohol, i [[bobler-til-nyttarsaften|Bobler til nyttårsaften]]. Mange velger alkoholfritt i tørr januar også, og listen gjelder like godt da."),
@@ -763,12 +763,53 @@ GUIDER_SV += [
                   # sortimentet, så denne lista tar hele sortimentet og 25 betyg — sagt rett ut i notatet.
                   ("Alkoholfritt rosé och rött", "category='alkoholfritt' AND sub_category IN ('Rosé','Rött') AND NOT " + _BOBLER_SV, 6,
                    dict(utvalg="alle", min=25, notat="Här ingår hela sortimentet, även tillfälligt sortiment och beställningssortiment, och viner med minst 25 betyg. Få alkoholfria rosé- och rödviner har fler betyg än så."))],
-       lenker={"Alkoholfria bubbel": "nyar"},
+       lenker={"Alkoholfria bubbel": "alkoholfritt-bubbel"},
        faq=[("Vad är alkoholfritt vin och hur görs det?", "Alkoholfritt vin görs först som vanligt vin, med jäsning av druvor. Därefter tas alkoholen bort, ofta genom destillation under lågt tryck, så att vinet inte behöver höga temperaturer och mer av doften bevaras. Det som är kvar innehåller högst 0,5 volymprocent alkohol, och vissa viner har en liten rest, till exempel 0,1 till 0,5 procent. Vissa producenter blandar i stället alkoholfritt vin med druvmust. Kontrollera etiketten för exakt innehåll."),
             ("Vilket alkoholfritt vin har högst betyg?", "Bland de alkoholfria bubblen har {topp:Alkoholfria bubbel} högst betyg just nu, och bland de vita vinerna {topp:Alkoholfritt vitt}. Nozeco Peach Bellini är smaksatt med persika och söt. Bland rosé och rött har {topp:Alkoholfritt rosé och rött} högst betyg. Inget alkoholfritt rött eller rosé i fasta sortimentet har minst 50 betyg, så den listan hämtar från hela sortimentet och tar med viner från 25 betyg. I appen slår du på Alkoholfritt i avancerad sökning och ser allt alkoholfritt i din butik."),
             ("Vilket alkoholfritt bubbel passar till nyår?", "Alkoholfria bubbel har högst betyg av de alkoholfria vinerna här. Högst betyg har {topp:Alkoholfria bubbel}. Servera dem väl kylda, gärna i samma glas som vanligt mousserande vin. Alla bubbel till nyår, även med alkohol, finns i [[nyar|Bästa bubbel till nyår på Systembolaget]]. Många väljer alkoholfritt i torr januari också, och listan gäller lika bra då."),
             ("Varför är betygen lägre än för vanligt vin?", "När alkoholen tas bort tappar vinet ofta en del av kroppen, längden och djupet, och många jämför med vanligt vin när de betygsätter. Därför ligger de alkoholfria vinerna här i snitt runt 3,4, medan vanligt vin ligger runt 4. Jämför vinerna i listan med varandra, inte med vanligt vin. Antalet betyg är också lägre, så vi tar med viner från 50 betyg i stället för 300."),
             ("Vad passar till alkoholfritt vin och hur kallt ska det vara?", "Servera bubbel och vitt vin väl kylt, runt 6 till 8 grader för bubbel och 8 till 10 för vitt. Bubbel passar som aperitif och till fisk och skaldjur. Vitt vin som riesling och muscat passar till lätta rätter, fisk, kyckling och kryddig mat, där lite sötma balanserar kryddorna."),
+            ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och slår på Alkoholfritt i avancerad sökning. Då ser du vilka alkoholfria viner som finns i lager där, rankade efter betyg, även de som inte är med i den här listan.")]),
+]
+
+# Alkoholfrie bobler som egen side (29.12.2026, Jens: «alcohol free is trending»). Katalogen har 12 alkoholfrie musserende i
+# basisutvalget og bare 6 med 25 vurderinger eller mer, så terskelen er 25 og det sies rett ut.
+GUIDER_NO += [
+  dict(slug="alkoholfrie-bobler", kort="Alkoholfrie bobler", alkoholfri=True, minst=25, krav=KRAV_ALK_NO,
+       tittel="Beste alkoholfrie bobler på Vinmonopolet – best vurdert",
+       beskr="Alkoholfri musserende vin på Vinmonopolet, rangert etter vurderinger fra vinelskere. Til nyttårsaften, hvit januar og alle som vil skåle uten alkohol.",
+       h1="Beste alkoholfrie bobler på Vinmonopolet",
+       ingress="Alkoholfrie bobler er musserende vin der alkoholen er fjernet, slik at den har høyst 0,5 volumprosent. De serveres som vanlig musserende vin: kalde, i høye glass, til skålen ved midnatt eller som aperitiff. Her er de alkoholfrie boblene i Vinmonopolets basisutvalg, rangert etter vurderingene fra vinelskere. Utvalget er lite, og alkoholfrie viner har få vurderinger, så denne listen tar med viner fra 25 vurderinger, mot 300 i de vanlige guidene. Tallene er også lavere enn for vanlig vin, så sammenlign boblene her med hverandre. Samme vin i flere størrelser står bare én gang, og flaskestørrelsen står ved hver vin.",
+       seksjoner=[("Alkoholfrie bobler med best vurdering", "category='alkoholfritt' AND sub_category='Alkoholfri musserende vin'", 10),
+                  ("Alkoholfri vin uten bobler", "category='alkoholfritt' AND sub_category IN ('Alkoholfri hvitvin','Alkoholfri rosévin','Alkoholfri rødvin')", 5, dict(min=50))],
+       lenker={"Alkoholfri vin uten bobler": "alkoholfri-vin"},
+       faq=[("Hvilke alkoholfrie bobler er best?", "Høyest vurdering blant de alkoholfrie boblene på Vinmonopolet har {topp:Alkoholfrie bobler med best vurdering} akkurat nå. Listen over er rangert etter vurderingene fra vinelskere og oppdateres hver uke."),
+            ("Finnes det alkoholfri champagne eller prosecco?", "Ikke under de navnene. Champagne og prosecco er beskyttede navn for viner fra bestemte områder, og de brukes ikke på alkoholfri vin. Det du finner, er alkoholfri musserende vin, ofte laget av kjente druer som chardonnay og riesling. Vil du ha noe som ligner tørr champagne, se etter «blanc de blancs» eller «brut» på etiketten. Vil du ha noe fruktigere, velg en riesling eller en rosé."),
+            ("Hvordan lages alkoholfri musserende vin?", "Den lages først som vanlig vin. Så fjernes alkoholen, ofte ved destillasjon under lavt trykk, slik at vinen ikke trenger høy temperatur og mer av duften bevares. Til slutt tilsettes kullsyre. Resultatet har høyst 0,5 volumprosent alkohol. Sjekk etiketten for nøyaktig innhold."),
+            ("Er alkoholfrie bobler søte?", "Ofte litt søtere enn vanlig tørr musserende vin, fordi litt sødme gir fylde når alkoholen er borte. Hvor søt vinen er, varierer. Polets side for hver vin oppgir sukkerinnholdet i gram per liter. Trykk på vinen i listen for å se det."),
+            ("Hvor kalde skal alkoholfrie bobler være?", "Godt kjølt, rundt 6 til 8 grader. Legg flasken i kjøleskapet i minst tre timer, eller en halvtime i isvann. Bruk samme glass som til vanlig musserende vin. En åpnet flaske holder på boblene til dagen etter med en god kork."),
+            ("Hva passer alkoholfrie bobler til?", "Som aperitiff og til skålen, og til lett mat som skalldyr, fisk, salater og småretter. De litt søtere passer også til dessert og krydret mat."),
+            ("Hvor mange flasker trenger jeg til skålen?", "En flaske på 75 cl gir seks små glass. Noen av vinene finnes også i småflasker på 20 cl, som passer når bare én eller to ved bordet vil ha alkoholfritt."),
+            ("Hvorfor er vurderingene lavere enn for vanlig musserende vin?", "Mange sammenligner med vanlig vin når de vurderer, og uten alkohol mister vinen noe av fylden og lengden. Derfor ligger de beste alkoholfrie boblene rundt 3,8, mens gode vanlige bobler ligger over 4. Se hele utvalget uten bobler i [[alkoholfri-vin|Beste alkoholfrie vin på Vinmonopolet]], og bobler med alkohol i [[bobler-til-nyttarsaften|Bobler til nyttårsaften]]."),
+            ("Hvordan vet jeg om butikken min har vinen?", "I appen VinGPT velger du ditt pol og slår på Alkoholfritt i Avansert søk. Da ser du hvilke alkoholfrie viner polet ditt har, rangert etter vurdering, også de som ikke er med i denne listen.")]),
+]
+GUIDER_SV += [
+  dict(slug="alkoholfritt-bubbel", kort="Alkoholfritt bubbel", alkoholfri=True, minst=25, krav=KRAV_ALK_SV,
+       tittel="Bästa alkoholfria bubbel på Systembolaget – rankat efter betyg",
+       beskr="Alkoholfritt mousserande vin på Systembolaget, rankat efter betyg från vindrickare. Till nyår, vit januari och alla som vill skåla utan alkohol.",
+       h1="Bästa alkoholfria bubbel på Systembolaget",
+       ingress="Alkoholfritt bubbel är mousserande vin där alkoholen har tagits bort, så att det innehåller högst 0,5 volymprocent. Det serveras som vanligt mousserande vin: kallt, i höga glas, till skålen vid tolvslaget eller som aperitif. Här är de alkoholfria bubblen i Systembolagets fasta sortiment, rankade efter betyg från vindrickare. Alkoholfria viner har få betyg, så den här listan tar med viner från 25 betyg, mot 300 i de vanliga guiderna. Betygen är också lägre än för vanligt vin, så jämför bubblen här med varandra. Flera säljs i småflaskor, och flaskstorleken står vid varje vin.",
+       seksjoner=[("Alkoholfria bubbel med högst betyg", "category='alkoholfritt' AND " + _BOBLER_SV, 10),
+                  ("Alkoholfritt vin utan bubblor", "category='alkoholfritt' AND sub_category='Vitt' AND NOT " + _BOBLER_SV, 5, dict(min=50))],
+       lenker={"Alkoholfritt vin utan bubblor": "alkoholfritt-vin"},
+       faq=[("Vilket alkoholfritt bubbel är bäst?", "Högst betyg bland de alkoholfria bubblen på Systembolaget har {topp:Alkoholfria bubbel med högst betyg} just nu. Nozeco Peach Bellini är smaksatt med persika och söt, så vill du ha något torrare, välj Oddbird Spumante eller Leitz Sparkling Riesling. Listan ovan är rankad efter betyg från vindrickare och uppdateras varje vecka."),
+            ("Finns det alkoholfri champagne eller prosecco?", "Inte under de namnen. Champagne och prosecco är skyddade namn för viner från bestämda områden, och de används inte på alkoholfritt vin. Det du hittar är alkoholfritt mousserande vin. Vill du ha något som liknar torr champagne, leta efter ”blanc de blancs” eller ”brut” på etiketten. Vill du ha något fruktigare, välj en riesling eller en rosé."),
+            ("Hur görs alkoholfritt mousserande vin?", "Det görs först som vanligt vin. Sedan tas alkoholen bort, ofta genom destillation under lågt tryck, så att vinet inte behöver höga temperaturer och mer av doften bevaras. Till sist tillsätts kolsyra. Resultatet innehåller högst 0,5 volymprocent alkohol. Kontrollera etiketten för exakt innehåll."),
+            ("Är alkoholfritt bubbel sött?", "Ofta lite sötare än vanligt torrt mousserande vin, eftersom lite sötma ger fyllighet när alkoholen är borta. Hur sött vinet är varierar. Systembolagets sida för varje vin anger sockerhalten i gram per liter. Tryck på vinet i listan för att se den."),
+            ("Hur kallt ska alkoholfritt bubbel vara?", "Väl kylt, runt 6 till 8 grader. Lägg flaskan i kylen i minst tre timmar, eller en halvtimme i isvatten. Använd samma glas som till vanligt mousserande vin."),
+            ("Vad passar alkoholfritt bubbel till?", "Som aperitif och till skålen, och till lätt mat som skaldjur, fisk, sallader och smårätter. De lite sötare passar också till dessert och kryddig mat."),
+            ("Hur många flaskor behöver jag till skålen?", "En flaska på 75 cl räcker till sex små glas. Flera av vinerna finns i småflaskor på 20 eller 25 cl, som passar när bara en eller två vid bordet vill ha alkoholfritt."),
+            ("Varför är betygen lägre än för vanligt mousserande vin?", "Många jämför med vanligt vin när de betygsätter, och utan alkohol tappar vinet en del av fylligheten och längden. Se hela det alkoholfria utbudet i [[alkoholfritt-vin|Bästa alkoholfria vin på Systembolaget]], och bubbel med alkohol i [[nyar|Bästa bubbel till nyår på Systembolaget]]."),
             ("Hur vet jag om min butik har vinet inne?", "I appen VinGPT väljer du din Systembolagsbutik och slår på Alkoholfritt i avancerad sökning. Då ser du vilka alkoholfria viner som finns i lager där, rankade efter betyg, även de som inte är med i den här listan.")]),
 ]
 
@@ -935,7 +976,8 @@ GUIDER_NO += [
 ]
 
 GUIDER_NO.insert(0, GUIDER_NO.pop(next(i for i, g in enumerate(GUIDER_NO) if g["slug"] == "vin-til-julemat")))   # oversikten først
-for _liste, _etter, _slug in ((GUIDER_NO, "cremant-cava-prosecco", "alkoholfri-vin"), (GUIDER_SV, "champagne", "alkoholfritt-vin")):
+for _liste, _etter, _slug in ((GUIDER_NO, "cremant-cava-prosecco", "alkoholfri-vin"), (GUIDER_SV, "champagne", "alkoholfritt-vin"),
+                              (GUIDER_NO, "alkoholfri-vin", "alkoholfrie-bobler"), (GUIDER_SV, "alkoholfritt-vin", "alkoholfritt-bubbel")):
     _liste.insert(1 + next(i for i, g in enumerate(_liste) if g["slug"] == _etter), _liste.pop(next(i for i, g in enumerate(_liste) if g["slug"] == _slug)))
 for _liste, _slugs in ((GUIDER_NO, ("nytt-pa-vinmonopolet", "glogg")), (GUIDER_SV, ("nyheter-pa-systembolaget", "glogg"))):      # nye guider tidlig i listene (og dermed i «Flere guider»)
     for _i, _slug in enumerate(_slugs):
@@ -1205,7 +1247,7 @@ SLEKT_MAKS = 6
 GRUPPER = {
   "no": {"vin-til-julemat": ["jul", "fest"], "vin-til-ribbe": ["jul", "kjøtt"], "vin-til-pinnekjott": ["jul", "kjøtt"],
          "vin-til-lutefisk": ["jul", "fisk"], "bobler-til-nyttarsaften": ["fest", "jul", "nyttår"], "champagne": ["fest", "jul", "nyttår"],
-         "cremant-cava-prosecco": ["fest", "jul", "nyttår"], "alkoholfri-vin": ["nyttår", "fest"], "vin-til-lam": ["kjøtt"],
+         "cremant-cava-prosecco": ["fest", "jul", "nyttår"], "alkoholfri-vin": ["nyttår", "fest"], "alkoholfrie-bobler": ["nyttår", "fest"], "vin-til-lam": ["kjøtt"],
          "vin-til-elg-og-vilt": ["kjøtt"], "vin-til-biff-og-storfe": ["kjøtt"], "vin-til-svinekjott": ["kjøtt"],
          "vin-til-kylling-og-kalkun": ["kjøtt", "hverdag"], "vin-til-farikal": ["kjøtt"], "vin-til-grillmat": ["kjøtt", "fest"],
          "vin-til-torsk-og-fisk": ["fisk"], "vin-til-laks": ["fisk"], "vin-til-skalldyr-og-reker": ["fisk", "fest"],
@@ -1215,7 +1257,7 @@ GRUPPER = {
          "best-vurderte-rodvin-under-200": ["pris", "hverdag"], "best-vurderte-rodvin-under-500": ["pris", "fest"], "best-vurderte-hvitvin-under-200": ["pris", "hverdag"],
          "nytt-pa-vinmonopolet": ["fest", "nyttår", "pris"], "glogg": ["jul", "fest"],
          "beste-pappvin": ["pris", "hverdag"], "amarone-og-ripasso": ["kjøtt", "fest"], "barolo": ["kjøtt", "fest"]},
-  "sv": {"julbord": ["jul", "fest"], "nyar": ["fest", "jul", "nyttår"], "champagne": ["fest", "jul", "nyttår"], "alkoholfritt-vin": ["nyttår", "fest"], "vin-till-kraftskiva": ["fest", "fisk"], "vin-till-midsommar": ["fest", "fisk"],
+  "sv": {"julbord": ["jul", "fest"], "nyar": ["fest", "jul", "nyttår"], "champagne": ["fest", "jul", "nyttår"], "alkoholfritt-vin": ["nyttår", "fest"], "alkoholfritt-bubbel": ["nyttår", "fest"], "vin-till-kraftskiva": ["fest", "fisk"], "vin-till-midsommar": ["fest", "fisk"],
          "vin-till-lax": ["fisk"], "vin-till-skaldjur": ["fisk", "fest"], "vin-till-alg": ["kjøtt"], "vin-till-lamm": ["kjøtt"],
          "vin-till-kyckling": ["kjøtt", "hverdag"], "vin-till-grillat": ["kjøtt", "fest"], "vin-till-pasta": ["hverdag"],
          "vin-till-tacos": ["hverdag"], "vin-till-ost": ["fest"],

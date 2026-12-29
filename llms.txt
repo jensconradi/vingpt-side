@@ -52,6 +52,7 @@ Pages
 - Swedish guide, Nyheter på Systembolaget – december 2026: https://vingpt.no/sv/nyheter-pa-systembolaget/
 - Swedish guide, Glögg på Systembolaget – sortiment och rött vin till glögg: https://vingpt.no/sv/glogg/
 - Swedish guide, Bästa alkoholfria vin på Systembolaget – rankat efter betyg: https://vingpt.no/sv/alkoholfritt-vin/
+- Swedish guide, Bästa alkoholfria bubbel på Systembolaget – rankat efter betyg: https://vingpt.no/sv/alkoholfritt-bubbel/
 - Swedish guide, Vin till julbord och julskinka – bäst betyg på Systembolaget: https://vingpt.no/sv/julbord/
 - Swedish guide, Vin till lax och fisk – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-lax/
 - Swedish guide, Vin till älg och vilt – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-alg/
@@ -80,6 +81,7 @@ Pages
 - Norwegian guide, Beste champagne på Vinmonopolet 2026 – best vurdert: https://vingpt.no/champagne/
 - Norwegian guide, Crémant, cava eller prosecco? Beste bobler under 250 kr: https://vingpt.no/cremant-cava-prosecco/
 - Norwegian guide, Beste alkoholfrie vin på Vinmonopolet – best vurdert: https://vingpt.no/alkoholfri-vin/
+- Norwegian guide, Beste alkoholfrie bobler på Vinmonopolet – best vurdert: https://vingpt.no/alkoholfrie-bobler/
 - Norwegian guide, Best vurderte rødvin under 200 kr og opp til 500 kr: https://vingpt.no/best-vurderte-rodvin-under-200/
 - Norwegian guide, Best vurderte hvitvin under 200 kr og opp til 500 kr: https://vingpt.no/best-vurderte-hvitvin-under-200/
 - Norwegian guide, Beste rødvin under 500 kr på Vinmonopolet: https://vingpt.no/best-vurderte-rodvin-under-500/
@@ -116,6 +118,7 @@ Pages
 - English guide (Vinmonopolet, Norway), Best champagne at Vinmonopolet 2026 – top rated: https://vingpt.no/en/champagne/
 - English guide (Vinmonopolet, Norway), Crémant, cava or prosecco? Best bubbles under NOK 250: https://vingpt.no/en/cremant-cava-prosecco/
 - English guide (Vinmonopolet, Norway), Best alcohol-free wine at Vinmonopolet – top rated: https://vingpt.no/en/alcohol-free-wine/
+- English guide (Vinmonopolet, Norway), Best alcohol-free sparkling wine at Vinmonopolet – top rated: https://vingpt.no/en/alcohol-free-sparkling-wine-norway/
 - English guide (Vinmonopolet, Norway), Best red wine under 200 NOK and up to 500 NOK: https://vingpt.no/en/best-red-wine-under-200-nok/
 - English guide (Vinmonopolet, Norway), Best white wine under 200 NOK and up to 500 NOK: https://vingpt.no/en/best-white-wine-under-200-nok/
 - English guide (Vinmonopolet, Norway), Best red wine under 500 NOK at Vinmonopolet: https://vingpt.no/en/best-red-wine-under-500-nok/

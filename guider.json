@@ -31,6 +31,12 @@
  },
  {
   "marked": "sv",
+  "sti": "sv/alkoholfritt-bubbel/",
+  "kort": "Alkoholfritt bubbel",
+  "tittel": "Bästa alkoholfria bubbel på Systembolaget – rankat efter betyg"
+ },
+ {
+  "marked": "sv",
   "sti": "sv/julbord/",
   "kort": "Vin till julbordet",
   "tittel": "Vin till julbord och julskinka – bäst betyg på Systembolaget"
@@ -196,6 +202,12 @@
   "sti": "alkoholfri-vin/",
   "kort": "Alkoholfri vin",
   "tittel": "Beste alkoholfrie vin på Vinmonopolet – best vurdert"
+ },
+ {
+  "marked": "no",
+  "sti": "alkoholfrie-bobler/",
+  "kort": "Alkoholfrie bobler",
+  "tittel": "Beste alkoholfrie bobler på Vinmonopolet – best vurdert"
  },
  {
   "marked": "no",
@@ -423,6 +435,13 @@
   "kort": "Alcohol-free wine",
   "tittel": "Best alcohol-free wine at Vinmonopolet – top rated",
   "no_sti": "alkoholfri-vin/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/alcohol-free-sparkling-wine-norway/",
+  "kort": "Alcohol-free sparkling wine",
+  "tittel": "Best alcohol-free sparkling wine at Vinmonopolet – top rated",
+  "no_sti": "alkoholfrie-bobler/"
  },
  {
   "marked": "en",

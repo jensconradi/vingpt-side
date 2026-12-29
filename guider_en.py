@@ -113,7 +113,7 @@ EN["bobler-til-nyttarsaften"] = dict(
          ("Can I drink sparkling wine with the turkey?",
           "Yes. A dry champagne or crémant has enough acidity for the cream sauce and enough body for the white meat, so it can follow the whole meal. Choose brut rather than the sweeter styles for the main course, and keep a wine with some sweetness for the kransekake."),
          ("Is there alcohol-free sparkling wine?",
-          "Yes. We have a separate list of alcohol-free sparkling wines in the core range, ranked by rating: [[alkoholfri-vin|Best alcohol-free wine at Vinmonopolet]]. The bottle size is shown next to each wine, since some are small bottles."),
+          "Yes. We have a separate list of alcohol-free sparkling wines in the core range, ranked by rating: [[alkoholfrie-bobler|Best alcohol-free sparkling wine at Vinmonopolet]]. The bottle size is shown next to each wine, since some are small bottles."),
          BUTIKK])
 
 EN["champagne"] = dict(
@@ -181,6 +181,33 @@ EN["alkoholfri-vin"] = dict(
           "Serve sparkling and white wine well chilled, around 6 to 8 degrees Celsius for sparkling and 8 to 10 for white. Alcohol-free red wine often tastes best lightly chilled, around 14 to 16 degrees. Sparkling wine suits an aperitif, fish and shellfish. White wine such as riesling and muscat suits light dishes, fish, chicken and spicy food, where a little sweetness balances the spice. Alcohol-free red has less body and tannin than ordinary red and suits lighter dishes such as pasta, pizza and chicken."),
          ("How do I know if my store has the wine?",
           "In the VinGPT app you pick your own Vinmonopolet store and switch on Alcohol-free in Advanced search. You then see which alcohol-free wines are on the shelf there, ranked by rating, including those not in this list.")])
+
+EN["alkoholfrie-bobler"] = dict(
+    slug="alcohol-free-sparkling-wine-norway", kort="Alcohol-free sparkling wine",
+    tittel="Best alcohol-free sparkling wine at Vinmonopolet – top rated",
+    beskr="Alcohol-free sparkling wine at Vinmonopolet in Norway, ranked by ratings from wine lovers. For New Year's Eve, Dry January and anyone toasting without alcohol.",
+    h1="Best alcohol-free sparkling wine at Vinmonopolet",
+    ingress="Alcohol-free sparkling wine is sparkling wine with the alcohol removed, so it has at most 0.5 percent alcohol by volume. It is served like ordinary sparkling wine: cold, in tall glasses, for the toast at midnight or as an aperitif. Here are the alcohol-free sparkling wines in Vinmonopolet's core range (the state-owned wine shop's year-round selection), ranked by ratings from wine lovers. The selection is small and alcohol-free wines have few ratings, so this list includes wines from 25 ratings, against 300 in the ordinary guides. The numbers are also lower than for ordinary wine, so compare the wines here with each other. The same wine in several sizes is listed once, and the bottle size is shown next to each wine.",
+    krav="Last updated {dato}. At least {min} ratings per wine. The bottle size is shown next to each wine.",
+    sek=["Best rated alcohol-free sparkling wine", "Alcohol-free wine without bubbles"],
+    faq=[("Which alcohol-free sparkling wine is best?",
+          "The highest rated alcohol-free sparkling wine at Vinmonopolet right now is {topp:Best rated alcohol-free sparkling wine}. The list above is ranked by ratings from wine lovers and is updated every week."),
+         ("Is there alcohol-free champagne or prosecco?",
+          "Not under those names. Champagne and prosecco are protected names for wines from specific areas, and they are not used on alcohol-free wine. What you find is alcohol-free sparkling wine, often made from familiar grapes such as chardonnay and riesling. For something close to dry champagne, look for \"blanc de blancs\" or \"brut\" on the label. For something fruitier, pick a riesling or a rosé."),
+         ("How is alcohol-free sparkling wine made?",
+          "It is first made like ordinary wine. The alcohol is then removed, often by distillation under low pressure, so the wine does not need high temperatures and more of the aroma is kept. Finally carbon dioxide is added. The result has at most 0.5 percent alcohol by volume. Check the label for the exact content."),
+         ("Is alcohol-free sparkling wine sweet?",
+          "Often a little sweeter than ordinary dry sparkling wine, because some sweetness gives body when the alcohol is gone. How sweet varies. Vinmonopolet's page for each wine states the sugar content in grams per litre. Tap the wine in the list to see it."),
+         ("How cold should alcohol-free sparkling wine be?",
+          "Well chilled, around 6 to 8 degrees Celsius. Put the bottle in the fridge for at least three hours, or half an hour in ice water. Use the same glass as for ordinary sparkling wine."),
+         ("What does alcohol-free sparkling wine go with?",
+          "As an aperitif and for the toast, and with light food such as shellfish, fish, salads and small dishes. The slightly sweeter ones also suit dessert and spicy food."),
+         ("How many bottles do I need for the toast?",
+          "A 75 cl bottle gives six small glasses. Some of the wines also come in small 20 cl bottles, which suit a table where only one or two want alcohol-free."),
+         ("Why are the ratings lower than for ordinary sparkling wine?",
+          "Many people compare with ordinary wine when they rate, and without alcohol the wine loses some body and length. See the whole alcohol-free selection in [[alkoholfri-vin|Best alcohol-free wine at Vinmonopolet]], and sparkling wine with alcohol in [[bobler-til-nyttarsaften|Sparkling wine for New Year's Eve]]."),
+         ("How do I know if my store has the wine?",
+          "In the VinGPT app you pick your own Vinmonopolet store and switch on Alcohol-free in Advanced search. You then see which alcohol-free wines are in stock there, ranked by rating, including those not in this list.")])
 
 EN["best-vurderte-rodvin-under-200"] = dict(
     slug="best-red-wine-under-200-nok", kort="Red wine under NOK 200",

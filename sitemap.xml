@@ -38,15 +38,17 @@
 </url>
 <url><loc>https://vingpt.no/sv/systembolaget-lagersaldo/</loc><lastmod>2026-12-29</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/nyar/</loc><lastmod>2026-12-25</lastmod>
+<url><loc>https://vingpt.no/sv/nyar/</loc><lastmod>2026-12-29</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/champagne/</loc><lastmod>2026-12-25</lastmod>
+<url><loc>https://vingpt.no/sv/champagne/</loc><lastmod>2026-12-29</lastmod>
 </url>
 <url><loc>https://vingpt.no/sv/nyheter-pa-systembolaget/</loc><lastmod>2026-12-29</lastmod>
 </url>
 <url><loc>https://vingpt.no/sv/glogg/</loc><lastmod>2026-12-29</lastmod>
 </url>
-<url><loc>https://vingpt.no/sv/alkoholfritt-vin/</loc><lastmod>2026-12-25</lastmod>
+<url><loc>https://vingpt.no/sv/alkoholfritt-vin/</loc><lastmod>2026-12-29</lastmod>
+</url>
+<url><loc>https://vingpt.no/sv/alkoholfritt-bubbel/</loc><lastmod>2026-12-29</lastmod>
 </url>
 <url><loc>https://vingpt.no/sv/julbord/</loc><lastmod>2026-12-29</lastmod>
 </url>
@@ -92,7 +94,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/wine-with-ribbe/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/vin-til-ribbe/"/>
 </url>
-<url><loc>https://vingpt.no/nytt-pa-vinmonopolet/</loc><lastmod>2026-12-28</lastmod>
+<url><loc>https://vingpt.no/nytt-pa-vinmonopolet/</loc><lastmod>2026-12-29</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/nytt-pa-vinmonopolet/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/new-at-vinmonopolet/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/nytt-pa-vinmonopolet/"/>
@@ -117,7 +119,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/wine-with-cod-and-fish/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/vin-til-torsk-og-fisk/"/>
 </url>
-<url><loc>https://vingpt.no/bobler-til-nyttarsaften/</loc><lastmod>2026-12-25</lastmod>
+<url><loc>https://vingpt.no/bobler-til-nyttarsaften/</loc><lastmod>2026-12-29</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/bobler-til-nyttarsaften/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/new-years-eve-sparkling-wine/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/bobler-til-nyttarsaften/"/>
@@ -132,10 +134,15 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/cremant-cava-prosecco/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/cremant-cava-prosecco/"/>
 </url>
-<url><loc>https://vingpt.no/alkoholfri-vin/</loc><lastmod>2026-12-25</lastmod>
+<url><loc>https://vingpt.no/alkoholfri-vin/</loc><lastmod>2026-12-29</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/alkoholfri-vin/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/alcohol-free-wine/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/alkoholfri-vin/"/>
+</url>
+<url><loc>https://vingpt.no/alkoholfrie-bobler/</loc><lastmod>2026-12-29</lastmod>
+<xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/alkoholfrie-bobler/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/alcohol-free-sparkling-wine-norway/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/alkoholfrie-bobler/"/>
 </url>
 <url><loc>https://vingpt.no/best-vurderte-rodvin-under-200/</loc><lastmod>2026-12-29</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/best-vurderte-rodvin-under-200/"/>
@@ -269,7 +276,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/wine-with-ribbe/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/vin-til-ribbe/"/>
 </url>
-<url><loc>https://vingpt.no/en/new-at-vinmonopolet/</loc><lastmod>2026-12-28</lastmod>
+<url><loc>https://vingpt.no/en/new-at-vinmonopolet/</loc><lastmod>2026-12-29</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/nytt-pa-vinmonopolet/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/new-at-vinmonopolet/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/nytt-pa-vinmonopolet/"/>
@@ -294,7 +301,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/wine-with-cod-and-fish/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/vin-til-torsk-og-fisk/"/>
 </url>
-<url><loc>https://vingpt.no/en/new-years-eve-sparkling-wine/</loc><lastmod>2026-12-25</lastmod>
+<url><loc>https://vingpt.no/en/new-years-eve-sparkling-wine/</loc><lastmod>2026-12-29</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/bobler-til-nyttarsaften/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/new-years-eve-sparkling-wine/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/bobler-til-nyttarsaften/"/>
@@ -309,10 +316,15 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/cremant-cava-prosecco/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/cremant-cava-prosecco/"/>
 </url>
-<url><loc>https://vingpt.no/en/alcohol-free-wine/</loc><lastmod>2026-12-25</lastmod>
+<url><loc>https://vingpt.no/en/alcohol-free-wine/</loc><lastmod>2026-12-29</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/alkoholfri-vin/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/alcohol-free-wine/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/alkoholfri-vin/"/>
+</url>
+<url><loc>https://vingpt.no/en/alcohol-free-sparkling-wine-norway/</loc><lastmod>2026-12-29</lastmod>
+<xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/alkoholfrie-bobler/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://vingpt.no/en/alcohol-free-sparkling-wine-norway/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://vingpt.no/alkoholfrie-bobler/"/>
 </url>
 <url><loc>https://vingpt.no/en/best-red-wine-under-200-nok/</loc><lastmod>2026-12-29</lastmod>
 <xhtml:link rel="alternate" hreflang="nb" href="https://vingpt.no/best-vurderte-rodvin-under-200/"/>
