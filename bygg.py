@@ -807,9 +807,9 @@ SOK["sv-lager"] = dict(_SV_FELLES,
   sti="sv/systembolaget-lagersaldo/", ct="lagersaldo",
   app="https://apps.apple.com/se/app/id6821568888?pt=129246957&ct=lagersaldo&mt=8",
   play="https://play.google.com/store/apps/details?id=se.vingpt.app&referrer=utm_source%3Dlagersaldo",
-  tittel="Lagersaldo på Systembolaget: se vad din butik har i lager | VinGPT",
+  tittel="Lagersaldo på Systembolaget: finns vinet i lager i din butik? | VinGPT",
   beskr="Se om vinet finns i din butik innan du åker. VinGPT visar lagerstatus per butik och vilka viner med bra betyg din butik har just nu.",
-  h1="Lagersaldo på Systembolaget – se vad din butik har i lager innan du åker",
+  h1="Lagersaldo på Systembolaget – se om vinet finns i lager i din butik",
   ingress=("Har min butik det här vinet? Och om inte, vad har de som är lika bra? "
            "Här är hur du kollar lagersaldot, och vad en oberoende vinapp som VinGPT lägger till."),
   kilde=("VinGPT är en oberoende app och inte Systembolaget. Lagersaldo hittar du också på "
