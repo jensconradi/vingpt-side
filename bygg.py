@@ -343,7 +343,7 @@ def guider_html(kode):
         return ""
     if kode == "sv":
         lenker = "".join(f'<li><a href="../{g["sti"]}">{html.escape(g["tittel"])}</a></li>' for g in gl).replace('href="../sv/', 'href="')
-        return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Bäst betyg i Systembolagets fasta sortiment, per tillfälle och prisklass. Vill du söka själv? Se <a href="sok-i-systembolagets-sortiment/">så söker du i Systembolagets sortiment</a>.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
+        return f'<section id="guider">\n<h2 class="seksjon">Guider</h2>\n<p class="ingress">Bäst betyg i Systembolagets fasta sortiment, per tillfälle och prisklass. Vill du söka själv? Se <a href="sok-i-systembolagets-sortiment/">så söker du i Systembolagets sortiment</a>, <a href="systembolaget-lagersaldo/">lagersaldo i din butik</a> och <a href="vinapp/">vinapp för Systembolaget</a>.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
     if kode == "en":    # forsiden ligger i en/, guidene i en/<slug>/
         lenker = "".join(f'<li><a href="{g["sti"][3:]}">{html.escape(g["tittel"])}</a></li>' for g in gl)
         return f'<section id="guider">\n<h2 class="seksjon">Guides</h2>\n<p class="ingress">The top-rated wines in Vinmonopolet\'s core range (the Norwegian state-owned wine shop), by dish and occasion. The same guides exist in Norwegian.</p>\n<ul>{lenker}</ul>\n</section>\n\n'
@@ -746,6 +746,112 @@ SOK["lager"] = dict(_NO_FELLES,
 )
 
 
+# Svenske tvillinger av de to sidene over (29.12.2026, Jens: «what about the swedish pages?»).
+_SV = SOK["sv"]
+_SV_FELLES = dict(
+  lang="sv", locale="sv_SE", appid="6821568888", hjem="sv/", og_bilde="/bilder/sv/kort.jpg", marked="sv",
+  knapp_app=_SV["knapp_app"], knapp_play=_SV["knapp_play"], om_appen=_SV["om_appen"], alle_guider=_SV["alle_guider"], flere_guider=_SV["flere_guider"],
+  h_pris=_SV["h_pris"], h_faq=_SV["h_faq"], pris=_SV["pris"], bunn=_SV["bunn"],
+)
+_SV_FAQ_ER = ("Är VinGPT Systembolagets app?",
+     "Nej. VinGPT är en oberoende app från Siphon AS, utan koppling till Systembolaget. Systembolaget har en egen app och systembolaget.se, och det är där du beställer vin. VinGPT säljer inte alkohol, och du kan inte köpa vin i appen.")
+SOK["sv-vinapp"] = dict(_SV_FELLES,
+  sti="sv/vinapp/", ct="vinapp",
+  app="https://apps.apple.com/se/app/id6821568888?pt=129246957&ct=vinapp&mt=8",
+  play="https://play.google.com/store/apps/details?id=se.vingpt.app&referrer=utm_source%3Dvinapp",
+  tittel="Vinapp för Systembolaget: se vad som är bäst i din butik | VinGPT",
+  beskr="VinGPT är en vinapp på svenska för iPhone och Android. Välj din butik och se vinerna med bäst betyg bland dem som finns i lager. Mycket är gratis.",
+  h1="Vinapp för Systembolaget – se vad som är bäst i din butik",
+  ingress=("Letar du efter en vinapp som fungerar i Sverige? De flesta vinappar visar betyg på vin från hela världen, oavsett om du kan köpa det här. "
+           "VinGPT utgår från din butik: vad som finns i lager där du handlar, och vilka av de vinerna som har bäst betyg."),
+  kilde=("VinGPT är en oberoende app och inte Systembolagets egen app. Systembolaget har en egen app och "
+         "<a href=\"https://www.systembolaget.se/\">systembolaget.se</a>, och det är där du beställer vin. "
+         "VinGPT säljer ingenting: appen visar Systembolagets vinsortiment med betyg, lagerstatus och en sommelier."),
+  brodsmule="Vinapp för Systembolaget",
+  legger_til=[
+    ("Din butik först", "Välj butiken du handlar i, så visar appen vinerna som finns i lager där, med de bäst betygsatta först."),
+    ("Betyg från vinälskare", "Varje vin har ett snittbetyg från tusentals vanliga vinälskare, och hur många som ligger bakom. Ingen kan betala för att bli rekommenderad."),
+    ("Sommelier på vanlig svenska", "Fråga som du skulle fråga i butiken: ”rött vin till lamm under 150 kr”. Du får vin som din butik har, med motivering."),
+    ("Fota vinlistan", "På restaurang tar du en bild av vinlistan, så hittar appen vinerna och visar betygen bredvid priset."),
+    ("Besked när vinet är tillbaka", "Tryck ”Meddela mig” på ett vin som är slut, så får du besked när det finns i din butik igen. Aviseringarna slår du på själv."),
+    ("Sök och filter", "Namn, druva, distrikt, mat eller pris. Du kan också filtrera på vintyp, land och alkoholhalt."),
+  ],
+  steg=[
+    ("Hämta appen", "VinGPT finns för iPhone och Android. Du behöver inte skapa något konto."),
+    ("Välj din butik", "Välj Systembolagsbutiken du handlar i, eller den närmaste."),
+    ("Se de bäst betygsatta", "Listan visar vinerna din butik har, med de bäst betygsatta först. Filtrera på pris, vintyp eller mat."),
+    ("Fråga sommeliern", "Skriv vad du ska äta eller vad du gillar, så får du ett förslag från det din butik har i lager."),
+  ],
+  eksempler=[
+    ("I butiken", "Se vad som är bäst bland det som står framför dig."),
+    ("Före middagen", "Fråga vad som passar till maten, till det pris du vill betala."),
+    ("På restaurang", "Fota vinlistan och se betygen."),
+    ("När vinet är slut", "Få besked när det är tillbaka i din butik."),
+  ],
+  faq=[
+    ("Finns det en vinapp för Systembolaget?",
+     "Ja. VinGPT är en oberoende vinapp på svenska för iPhone och Android. Du väljer din butik och ser vinerna som finns i lager där, rankade efter betyg från tusentals vinälskare."),
+    ("Är vinappen gratis?", _SV["faq"][3][1]),
+    _SV_FAQ_ER,
+    ("Vad är skillnaden mellan VinGPT och andra vinappar?",
+     "De flesta vinappar visar betyg på vin från hela världen, oavsett om du kan köpa det här. VinGPT visar bara vin från Systembolagets sortiment och utgår från vad din butik har i lager. Appen visar vin: rött, vitt, rosé, mousserande, starkvin och alkoholfritt vin. Öl och sprit är inte med."),
+    _SV["faq"][4],
+    ("Kan ett vin betala för att bli rekommenderat?",
+     "Nej. Vinerna rankas efter betyg från tusentals vinälskare, och ingen kan betala för placering. VinGPT tar inte emot pengar från producenter eller importörer."),
+  ],
+  andre=[("sv/sok-i-systembolagets-sortiment", "Sök i Systembolagets sortiment"), ("sv/systembolaget-lagersaldo", "Lagersaldo i din butik")] + _SV["andre"][3:],
+  h_legger_til="Vad du får i VinGPT", h_steg="Så kommer du igång", h_eksempler="Vad den används till",
+  band_lofte="Nästa gång du står på Systembolaget", band_tekst="Öppna appen, välj din butik, se vad som är bäst bland det som finns i lager.",
+)
+SOK["sv-lager"] = dict(_SV_FELLES,
+  sti="sv/systembolaget-lagersaldo/", ct="lagersaldo",
+  app="https://apps.apple.com/se/app/id6821568888?pt=129246957&ct=lagersaldo&mt=8",
+  play="https://play.google.com/store/apps/details?id=se.vingpt.app&referrer=utm_source%3Dlagersaldo",
+  tittel="Lagersaldo på Systembolaget: se vad din butik har i lager | VinGPT",
+  beskr="Se om vinet finns i din butik innan du åker. VinGPT visar lagerstatus per butik och vilka viner med bra betyg din butik har just nu.",
+  h1="Lagersaldo på Systembolaget – se vad din butik har i lager innan du åker",
+  ingress=("Har min butik det här vinet? Och om inte, vad har de som är lika bra? "
+           "Här är hur du kollar lagersaldot, och vad en oberoende vinapp som VinGPT lägger till."),
+  kilde=("VinGPT är en oberoende app och inte Systembolaget. Lagersaldo hittar du också på "
+         "<a href=\"https://www.systembolaget.se/\">systembolaget.se</a> och i Systembolagets egen app, och det är där du beställer vin. "
+         "VinGPT säljer ingenting: appen visar vad din butik har i lager, med betyg bredvid."),
+  brodsmule="Lagersaldo på Systembolaget",
+  legger_til=[
+    ("Hela butiken i en lista", "Välj butiken, så ser du vinerna som finns i lager där, med de bäst betygsatta först. Du behöver inte slå upp ett vin i taget."),
+    ("Lagerstatus på vinkortet", "Vinkortet visar om vinet finns i din butik, och när uppgiften senast kontrollerades. Den kan vara upp till ett dygn gammal."),
+    ("Antal flaskor", "Med VinGPT+ ser du också hur många flaskor butiken har."),
+    ("Närmaste butik som har vinet", "Är vinet slut hos dig visar VinGPT+ de närmaste butikerna som har det."),
+    ("Besked när vinet är tillbaka", "Tryck ”Meddela mig” på ett vin du inte hittade, så får du besked när det finns i hyllan igen. Aviseringarna slår du på själv."),
+    ("Bara det som finns i lager", "Ett reglage döljer allt som din butik inte har."),
+  ],
+  steg=[
+    ("Välj din butik", "Öppna VinGPT och välj Systembolagsbutiken du handlar i, eller den närmaste."),
+    ("Sök upp vinet", "Skriv namnet, eller filtrera på pris, vintyp, land och mat."),
+    ("Se lagerstatus", "Vinkortet visar om vinet finns i din butik. Slå på ”bara i lager” för att dölja allt butiken inte har."),
+    ("Hitta ett alternativ", "Är vinet slut? Fråga sommeliern efter något liknande som din butik har i lager."),
+  ],
+  eksempler=[
+    ("”Barolo”", "Se vilka Barolo-viner din butik har i lager, de bäst betygsatta först."),
+    ("”bara i lager”", "Reglaget som döljer allt din butik inte har."),
+    ("”något liknande som ni har i lager”", "Sommeliern föreslår ett alternativ från det din butik har."),
+    ("”Meddela mig”", "Besked när ett vin som är slut är tillbaka."),
+  ],
+  faq=[
+    ("Hur ser jag lagersaldo på Systembolaget?",
+     "På <a href=\"https://www.systembolaget.se/\">systembolaget.se</a> och i Systembolagets egen app kan du slå upp en vara och se vilka butiker som har den. "
+     "I VinGPT, som är en oberoende vinapp, väljer du din butik och ser alla viner som finns i lager där i en lista, med betyg."),
+    _SV["faq"][1],
+    ("Hur aktuell är lagerstatusen?",
+     "Listan över vad din butik har kan vara upp till ett dygn gammal, och är märkt med när den senast kontrollerades."),
+    _SV_FAQ_ER,
+    _SV["faq"][3],
+  ],
+  andre=[("sv/sok-i-systembolagets-sortiment", "Sök i Systembolagets sortiment"), ("sv/vinapp", "Vinapp för Systembolaget")] + _SV["andre"][3:],
+  h_legger_til="Vad VinGPT lägger till", h_steg="Så kollar du lagersaldot", h_eksempler="Exempel",
+  band_lofte="Innan du åker till Systembolaget", band_tekst="Öppna appen, välj din butik, se vad som finns i lager.",
+)
+
+
 def sok_side(kode="no"):
     v = SOK[kode]
     d = dict(SIDER[v.get("marked", kode)], sti=v["sti"], app=v["app"], beskrivelse=v["beskr"], faq=v["faq"])
@@ -865,7 +971,7 @@ def sok_side(kode="no"):
 
 
 def sitemap():
-    sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None), (SOK_STI, None), (SOK["sv"]["sti"], None), (SOK["vinapp"]["sti"], None), (SOK["lager"]["sti"], None)] + [(g["sti"], None) for g in GUIDER]
+    sider = [("", "nb"), ("sv/", "sv"), ("en/", "en"), ("personvern/", None), ("sv/integritet/", None), ("vilkar/", None), ("sv/villkor/", None), (SOK_STI, None), (SOK["sv"]["sti"], None), (SOK["vinapp"]["sti"], None), (SOK["lager"]["sti"], None), (SOK["sv-vinapp"]["sti"], None), (SOK["sv-lager"]["sti"], None)] + [(g["sti"], None) for g in GUIDER]
     endret = _endret.oppdater([sti for sti, _ in sider])      # reell endring, ikke bare ny dato (verktoy/endret.py)
     _endret.skriv(endret)
     par = {g["no_sti"]: g["sti"] for g in GUIDER if g.get("no_sti")}                  # norsk guide -> engelsk tvilling (hreflang)
@@ -941,6 +1047,8 @@ Pages
 - Swedish page, how to search Systembolaget's wine range and see what is in stock in your store: {DOM}/{SOK['sv']['sti']}
 - Norwegian page, a wine app for Vinmonopolet and what it does: {DOM}/{SOK['vinapp']['sti']}
 - Norwegian page, how to check stock at your Vinmonopolet store: {DOM}/{SOK['lager']['sti']}
+- Swedish page, a wine app for Systembolaget and what it does: {DOM}/{SOK['sv-vinapp']['sti']}
+- Swedish page, how to check stock at your Systembolaget store: {DOM}/{SOK['sv-lager']['sti']}
 {GUIDER_LLMS}
 - App Store Norway: https://apps.apple.com/no/app/id6796675360
 - App Store Sweden: https://apps.apple.com/se/app/id6821568888

@@ -45,6 +45,8 @@ Pages
 - Swedish page, how to search Systembolaget's wine range and see what is in stock in your store: https://vingpt.no/sv/sok-i-systembolagets-sortiment/
 - Norwegian page, a wine app for Vinmonopolet and what it does: https://vingpt.no/vinapp/
 - Norwegian page, how to check stock at your Vinmonopolet store: https://vingpt.no/vinmonopolet-lagerstatus/
+- Swedish page, a wine app for Systembolaget and what it does: https://vingpt.no/sv/vinapp/
+- Swedish page, how to check stock at your Systembolaget store: https://vingpt.no/sv/systembolaget-lagersaldo/
 - Swedish guide, Bästa bubbel till nyår på Systembolaget – rankat efter betyg: https://vingpt.no/sv/nyar/
 - Swedish guide, Bästa champagne på Systembolaget – rankat efter betyg: https://vingpt.no/sv/champagne/
 - Swedish guide, Nyheter på Systembolaget – december 2026: https://vingpt.no/sv/nyheter-pa-systembolaget/

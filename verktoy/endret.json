@@ -180,7 +180,7 @@
 "2026-12-25"
 ],
 "sv/": [
-"ff2b83916f01aa16",
+"e6c544320076428c",
 "2026-12-29"
 ],
 "sv/alkoholfritt-vin/": [
@@ -221,6 +221,10 @@
 ],
 "sv/sok-i-systembolagets-sortiment/": [
 "dea388b1e6a65480",
+"2026-12-29"
+],
+"sv/systembolaget-lagersaldo/": [
+"4d13a20a2510f4e4",
 "2026-12-29"
 ],
 "sv/villkor/": [
@@ -269,6 +273,10 @@
 ],
 "sv/vin-till-tacos/": [
 "745dd1f1bf5d43d0",
+"2026-12-29"
+],
+"sv/vinapp/": [
+"19de5dfa2bb5ef6c",
 "2026-12-29"
 ],
 "systembolaget-ved-grensen/": [
