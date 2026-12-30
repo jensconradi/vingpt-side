@@ -72,9 +72,9 @@ MARKED = {
     dato="{d}. {m} {y}", vurd="vurderinger", krone="no", urlpre="https://www.vinmonopolet.no",
     kilde="Alle vinene på siden er fra Vinmonopolets basisutvalg – vinene polet fører fast, og som du kan kjøpe i butikk eller bestille til din butikk.",
     om="Om appen", krav="Sist oppdatert {dato}. Minst {min} vurderinger per vin. Alle viner i 75 cl.",
-    tilapp="Se hva som står på hylla i din butikk i VinGPT →",
+    tilapp="Se hva ditt pol har på lager i VinGPT →",
     midt="Har ditt pol den? Se hva som er på lager der du handler – gratis i appen.",
-    boks_h="Se hva som står på hylla i din butikk",
+    boks_h="Se hva ditt pol har på lager",
     boks_p="Listene gjelder hele Vinmonopolets basisutvalg. I appen VinGPT velger du din egen Vinmonopol-butikk og ser vinene som står på hylla akkurat der, rangert på samme måte. Du kan også spørre sommelieren, for eksempel «rødvin til lam under 300 kr».",
     appknapp="Hent i App Store", playknapp="Hent på Google Play", faq_h="Vanlige spørsmål", fler="Flere guider", alle_guider="Alle guider →",
     bunn_rot="VinGPT for Norge", best="Best vurdert", skjerm="/bilder/guide/no-hylla.webp",
@@ -98,7 +98,7 @@ MARKED = {
     utvalgsnavn={"Basisutvalget": "Core range", "Bestillingsutvalget": "Order range", "Tilleggsutvalget": "Extended range", "Spesialutvalg": "Special selection"},
     kilde="All wines on this page are from Vinmonopolet's core range (basisutvalget): the wines the state-owned wine shop stocks all year, which you can buy in store or order in to your store. Vinmonopolet, often just called «polet», is the only place in Norway where you can buy wine to take home.",
     om="About the app", se_hele="See the full guide", krav="Last updated {dato}. At least {min} ratings per wine. All wines in 75 cl.",
-    tilapp="See what is on the shelf in your store in VinGPT →",
+    tilapp="See what your Vinmonopolet has in stock in VinGPT →",
     midt="Is it at your Vinmonopolet? See what is in stock where you shop – free in the app.",
     boks_h="Check what's on the shelf in your store",
     boks_p="The lists cover Vinmonopolet's whole core range. In the VinGPT app you pick your own Vinmonopolet store and see the wines on the shelf there, ranked the same way. You can also ask the sommelier, for example «red wine for lamb under NOK 300». The app's interface is in Norwegian.",
@@ -1537,6 +1537,14 @@ def side(g, data, dato, m, alle, kode, og=None):
         return f"{v[0][0]} ({kr(v[0][2], m)})" if v else "–"
     faq = [(q, re.sub(r"\{topp:([^}]*)\}", lambda mm: topp(mm.group(1)), a)) for q, a in g["faq"]]
     ingress = re.sub(r"\{topp:([^}]*)\}", lambda mm: topp(mm.group(1)), g["ingress"])      # svaret først (25.12.2026)
+    setn = re.split(r'(?<=[.!?])\s+(?=[A-ZÆØÅÄÖ«"])', ingress)      # mobil: første vin skal komme raskt
+    fork = re.compile(r"(?:^|[\s(.])(?:Dr|St|Ste|Ch|Mr|Mme|Dom|Mt|No|Nr|ca|kl|eks|a|ex|g|e|[A-ZÆØÅÄÖ])\.$")      # «Dr. L Riesling» er ikke to setninger
+    hel = []
+    for x in setn:
+        if hel and fork.search(hel[-1]): hel[-1] += " " + x
+        else: hel.append(x)
+    setn = hel
+    ingress_topp, ingress_rest = (" ".join(setn[:2]), " ".join(setn[2:])) if len(setn) > 3 else (ingress, "")
     lenke_re = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")      # [[slug|tekst]] i FAQ: lenke på siden, ren tekst i JSON-LD
     en = m.get("ktall") == "en"
     def volum(v):
@@ -1578,7 +1586,7 @@ def side(g, data, dato, m, alle, kode, og=None):
         # knappene bare sto nederst. Én gang per side, i første liste med minst fem viner; nummerne står i .nr.
         if not midt_satt and len(rader) >= 5 and not g.get("fore") and g.get("midt", m.get("midt")):
             midt_satt = True
-            stripe = (f'</ol>\n<div class="midtapp"><p>{e(g.get("midt", m["midt"]))}</p>'
+            stripe = (f'</ol>\n<div class="midtapp" id="hent"><p>{e(g.get("midt", m["midt"]))}</p>'
                       f'<div class="knapper"><a class="appstore" href="{e(app)}">{APPIKON}{m["appknapp"]}</a>'
                       f'<a class="appstore play" href="{e(play)}"{androidlenke(g, slug, kode, play)}>{PLAYIKON}{m["playknapp"]}</a></div></div>\n'
                       f'<ol class="vinlista">')
@@ -1683,6 +1691,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 }}
 @media (max-width:360px) {{ .stolpe {{ width:22px; }} .vinlista .sc {{ gap:6px; }} }}
 .guide .tilapp {{ margin:0 0 1.6em; }}
+.guide .midtapp a.skjult {{ display:none; }}
 .guide .midtapp {{ margin:14px 0 18px; padding:14px 16px; border:1px solid rgba(226,189,109,.35); border-radius:12px; background:rgba(226,189,109,.06); }}
 .guide .midtapp p {{ margin:0 0 10px; font-weight:600; color:#fff; }}
 .guide .midtapp .knapper {{ margin:0; }}
@@ -1700,12 +1709,12 @@ def side(g, data, dato, m, alle, kode, og=None):
 </div>
 
 <h1>{e(g['h1'])}</h1>
-<p class="kilde">{e(g.get('kilde', m['kilde']))}</p>
-<p class="ingress">{e(ingress)}</p>
+<p class="ingress">{e(ingress_topp)}</p>
 <p class="krav">{krav}</p>
-<p class="tilapp"><a href="#app">{g.get('tilapp', m['tilapp'])}</a></p>
+<p class="tilapp"><a href="#{"hent" if midt_satt else "app"}">{g.get('tilapp', m['tilapp'])}</a></p>
 
 {g.get("fore", "")}{chr(10).join(deler)}
+{f'<p class="ingress">{e(ingress_rest)}</p>' + chr(10) if ingress_rest else ""}<p class="kilde">{e(g.get('kilde', m['kilde']))}</p>
 {oppskrift}
 <div class="ruta" id="app">
 <div class="ruta-tekst">

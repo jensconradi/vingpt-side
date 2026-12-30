@@ -62,6 +62,7 @@
 }
 @media (max-width:360px) { .stolpe { width:22px; } .vinlista .sc { gap:6px; } }
 .guide .tilapp { margin:0 0 1.6em; }
+.guide .midtapp a.skjult { display:none; }
 .guide .midtapp { margin:14px 0 18px; padding:14px 16px; border:1px solid rgba(226,189,109,.35); border-radius:12px; background:rgba(226,189,109,.06); }
 .guide .midtapp p { margin:0 0 10px; font-weight:600; color:#fff; }
 .guide .midtapp .knapper { margin:0; }
@@ -84,10 +85,9 @@
 </div>
 
 <h1>Gløgg fra Vinmonopolet</h1>
-<p class="kilde">Gløggen på siden er fra Vinmonopolets vareutvalg. Rødvinene å lage gløgg av er fra basisutvalget, vinene polet fører fast, og som du kan kjøpe i butikk eller bestille til din butikk.</p>
-<p class="ingress">Gløgg er varm, krydret vin, og desember er sesongen for den. Her er to ting: den ferdige gløggen Vinmonopolet har i utvalget, og rødvinene som passer til å lage gløgg selv. Vinmonopolet har 19 ferdige gløgger, 18 av dem i bestillingsutvalget, som du bestiller til din butikk. Ferdig gløgg har for få vurderinger til å rangeres, så den står sortert etter utvalg og deretter pris, og en vurdering vises bare når en gløgg har minst 300. Rødvinene til å lage gløgg selv er rangert etter vurderinger fra tusenvis av vinelskere.</p>
+<p class="ingress">Gløgg er varm, krydret vin, og desember er sesongen for den. Her er to ting: den ferdige gløggen Vinmonopolet har i utvalget, og rødvinene som passer til å lage gløgg selv.</p>
 <p class="krav">Sist oppdatert 28. desember 2026. Ferdig gløgg vises uten krav til vurderinger. Rødvinene har minst 300 vurderinger og er i 75 cl.</p>
-<p class="tilapp"><a href="#app">Se hva som står på hylla i din butikk i VinGPT →</a></p>
+<p class="tilapp"><a href="#hent">Se hva ditt pol har på lager i VinGPT →</a></p>
 
 <h2>Ferdig gløgg på vin</h2>
 <p class="notat">Ikke vurdert: de fleste har for få vurderinger. Sortert etter utvalg, deretter pris.</p>
@@ -96,7 +96,7 @@
 <li><span class="nr">·</span><div><i class="prikk x" role="img" aria-label="Aromatisert vin" title="Aromatisert vin"></i><a href="https://www.vinmonopolet.no/Land/Finland/Blomberg%27s-White-Gl%C3%B6gg/p/19992101" rel="nofollow">Blomberg&#x27;s White Glögg</a><small>hvitvin · 100 cl · 8 %</small></div><span class="tall"><span class="pris">kr 134,90</span></span></li>
 <li><span class="nr">·</span><div><i class="prikk x" role="img" aria-label="Aromatisert vin" title="Aromatisert vin"></i><a href="https://www.vinmonopolet.no/Land/Sverige/Blossa-Vingl%C3%B6gg/p/7972301" rel="nofollow">Blossa Vinglögg</a><small>75 cl · 10 % · 501 vurderinger</small></div><span class="tall"><span class="sc"><span class="stolpe" aria-hidden="true"><i style="width:40%"></i></span><b>3,9</b></span><span class="pris">kr 149,90</span></span></li>
 </ol>
-<div class="midtapp"><p>Har ditt pol den? Se hva som er på lager der du handler – gratis i appen.</p><div class="knapper"><a class="appstore" href="https://apps.apple.com/no/app/id6796675360?pt=129246957&amp;ct=guide-glogg&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4c.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.8zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.8-1.4z"/></svg>Hent i App Store</a><a class="appstore play" href="https://play.google.com/store/apps/details?id=no.vingpt.app&amp;referrer=utm_source%3Dguide-glogg" data-app="intent://vingpt.no/glogg/?kategori=aromatisert_vin#Intent;scheme=vingpt;package=no.vingpt.app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dno.vingpt.app%26referrer%3Dutm_source%253Dguide-glogg;end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.86l13.6-8.4a1 1 0 0 0 0-1.72L7.5 2.74A1 1 0 0 0 6 3.6z"/></svg>Hent på Google Play</a></div></div>
+<div class="midtapp" id="hent"><p>Har ditt pol den? Se hva som er på lager der du handler – gratis i appen.</p><div class="knapper"><a class="appstore" href="https://apps.apple.com/no/app/id6796675360?pt=129246957&amp;ct=guide-glogg&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4c.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.8zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.8-1.4z"/></svg>Hent i App Store</a><a class="appstore play" href="https://play.google.com/store/apps/details?id=no.vingpt.app&amp;referrer=utm_source%3Dguide-glogg" data-app="intent://vingpt.no/glogg/?kategori=aromatisert_vin#Intent;scheme=vingpt;package=no.vingpt.app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dno.vingpt.app%26referrer%3Dutm_source%253Dguide-glogg;end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.86l13.6-8.4a1 1 0 0 0 0-1.72L7.5 2.74A1 1 0 0 0 6 3.6z"/></svg>Hent på Google Play</a></div></div>
 <ol class="vinlista">
 <li><span class="nr">·</span><div><i class="prikk x" role="img" aria-label="Aromatisert vin" title="Aromatisert vin"></i><a href="https://www.vinmonopolet.no/Land/Sverige/Blossa-Vingl%C3%B6gg-Pumpkin-Spice/p/20978101" rel="nofollow">Blossa Vinglögg Pumpkin Spice</a><small>75 cl · 10 %</small></div><span class="tall"><span class="pris">kr 149,90</span></span></li>
 <li><span class="nr">·</span><div><i class="prikk x" role="img" aria-label="Aromatisert vin" title="Aromatisert vin"></i><a href="https://www.vinmonopolet.no/Land/Tyskland/Heisser-Hirsch-Gl%C3%BChwein-Weiss/p/7909301" rel="nofollow">Heisser Hirsch Glühwein Weiss</a><small>hvitvin · 75 cl · 9 %</small></div><span class="tall"><span class="pris">kr 149,90</span></span></li>
@@ -129,6 +129,8 @@
 <li><span class="nr">5</span><div><i class="prikk r" role="img" aria-label="Rødvin" title="Rødvin"></i><a href="https://www.vinmonopolet.no/Land/Italia/Veneto/Bardolino/Cavalchina-Bardolino/p/4583801" rel="nofollow">Cavalchina Bardolino</a> 2025<small>Italia, Veneto · 3 982 vurderinger</small></div><span class="tall"><span class="sc"><span class="stolpe" aria-hidden="true"><i style="width:20%"></i></span><b>3,7</b></span><span class="pris">kr 149,90</span></span></li>
 <li><span class="nr">6</span><div><i class="prikk r" role="img" aria-label="Rødvin" title="Rødvin"></i><a href="https://www.vinmonopolet.no/Land/Argentina/Mendoza/Trivento-Reserve-Malbec-2025/p/2076701" rel="nofollow">Trivento Reserve Malbec 2025</a><small>Argentina, Mendoza · 554 vurderinger</small></div><span class="tall"><span class="sc"><span class="stolpe" aria-hidden="true"><i style="width:20%"></i></span><b>3,7</b></span><span class="pris">kr 126,90</span></span></li>
 </ol>
+<p class="ingress">Vinmonopolet har 19 ferdige gløgger, 18 av dem i bestillingsutvalget, som du bestiller til din butikk. Ferdig gløgg har for få vurderinger til å rangeres, så den står sortert etter utvalg og deretter pris, og en vurdering vises bare når en gløgg har minst 300. Rødvinene til å lage gløgg selv er rangert etter vurderinger fra tusenvis av vinelskere.</p>
+<p class="kilde">Gløggen på siden er fra Vinmonopolets vareutvalg. Rødvinene å lage gløgg av er fra basisutvalget, vinene polet fører fast, og som du kan kjøpe i butikk eller bestille til din butikk.</p>
 
 <h2>Slik lager du gløgg selv</h2>
 <p>Til seks til åtte små kopper: varm opp en flaske (75 cl) fruktig rødvin langsomt i en kjele sammen med en kanelstang, fire til fem hele nellikspiker, noen kardemommekapsler, en skive frisk ingefær og et par strimler appelsinskall. Tilsett 50 til 100 gram sukker eller honning, etter smak og etter hvor søt vinen er fra før.</p>
@@ -136,7 +138,7 @@
 
 <div class="ruta" id="app">
 <div class="ruta-tekst">
-<h2>Se hva som står på hylla i din butikk</h2>
+<h2>Se hva ditt pol har på lager</h2>
 <p>Listene gjelder Vinmonopolets utvalg. I appen VinGPT velger du din egen Vinmonopol-butikk og ser vinene som står på hylla akkurat der, rangert etter vurdering. Du kan også spørre sommelieren, for eksempel «rødvin til lam under 300 kr».</p>
 <div class="knapper"><a class="appstore" href="https://apps.apple.com/no/app/id6796675360?pt=129246957&amp;ct=guide-glogg&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4c.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.8zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.8-1.4z"/></svg>Hent i App Store</a><a class="appstore play" href="https://play.google.com/store/apps/details?id=no.vingpt.app&amp;referrer=utm_source%3Dguide-glogg" data-app="intent://vingpt.no/glogg/?kategori=aromatisert_vin#Intent;scheme=vingpt;package=no.vingpt.app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dno.vingpt.app%26referrer%3Dutm_source%253Dguide-glogg;end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.86l13.6-8.4a1 1 0 0 0 0-1.72L7.5 2.74A1 1 0 0 0 6 3.6z"/></svg>Hent på Google Play</a></div>
 </div>

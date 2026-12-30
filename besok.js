@@ -13,6 +13,15 @@
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", åpne); else åpne();
     }
   } catch (e) {}
+  // Stripa midt i guidelista (30.12.2026): bare knappen for egen telefon, så stripa blir halvparten så høy
+  try {
+    var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), andr = /Android/.test(ua);
+    if (ios || andr) {
+      var skjul = function () { document.querySelectorAll(".midtapp a.appstore").forEach(function (a) {
+        if (a.classList.contains("play") === ios) a.classList.add("skjult"); }); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", skjul); else skjul();
+    }
+  } catch (e) {}
   try {
     if (location.hostname !== "vingpt.no" || navigator.doNotTrack === "1" || !navigator.sendBeacon) return;
     var s = location.pathname.replace(/index\.html$/, "");
