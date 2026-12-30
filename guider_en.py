@@ -211,10 +211,10 @@ EN["alkoholfrie-bobler"] = dict(
 
 EN["best-vurderte-rodvin-under-200"] = dict(
     slug="best-red-wine-under-200-nok", kort="Red wine under NOK 200",
-    tittel="Best red wine under 200 NOK and up to 500 NOK",
-    beskr="Red wine under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, ranked by ratings from wine lovers. Updated weekly.",
-    h1="Best red wine under 200 NOK and up to 500 NOK",
-    ingress="The red wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, the six highest rated in each price band, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
+    tittel="Best red wine under 200 NOK at Vinmonopolet",
+    beskr="The six highest-rated red wines under NOK 200 in Vinmonopolet's core range, ranked by ratings from wine lovers. Updated weekly.",
+    h1="Best red wine under 200 NOK",
+    ingress="The six highest-rated red wines under NOK 200 in Vinmonopolet's core range, ranked by ratings from thousands of ordinary wine lovers. Three from NOK 200 to 500 follow at the end, with a link to the full list. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
     sek=["Red wine under NOK 200", "Red wine from NOK 200 to 500"],
     faq=[("Which red wine under NOK 200 has the highest rating?",
           "In the core range, {topp:Red wine under NOK 200} has the highest rating right now. The list above shows more."),
