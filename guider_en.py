@@ -254,6 +254,19 @@ EN["best-vurderte-hvitvin-under-200"] = dict(
           "In the NOK 200 to 500 band, {topp:White wine from NOK 200 to 500} has the highest rating right now. The list above shows more."),
          BUTIKK])
 
+EN["best-vurderte-rosevin-under-200"] = dict(
+    slug="best-rose-wine-under-200-nok", kort="Rosé under NOK 200",
+    tittel="Best rosé wine under 200 NOK and up to 500 NOK",
+    beskr="Rosé wine under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, ranked by ratings from wine lovers. Updated weekly.",
+    h1="Best rosé wine under 200 NOK and up to 500 NOK",
+    ingress="Rosé is popular for Easter, spring and summer, and here are the rosé wines under NOK 200 and from NOK 200 to 500 in Vinmonopolet's core range, the six highest rated in each price band, ranked by ratings from thousands of ordinary wine lovers. Vinmonopolet is the state-owned wine shop and the only place in Norway where you can buy wine to take home. " + BASIS,
+    sek=["Rosé wine under NOK 200", "Rosé wine from NOK 200 to 500"],
+    faq=[("Which rosé wine under NOK 200 has the highest rating?",
+          "In the core range, {topp:Rosé wine under NOK 200} has the highest rating right now. The list above shows more."),
+         ("Which rosé wine from NOK 200 to 500 has the highest rating?",
+          "In the NOK 200 to 500 band, {topp:Rosé wine from NOK 200 to 500} has the highest rating right now. The list above shows more."),
+         BUTIKK])
+
 EN["vin-til-laks"] = dict(
     slug="wine-with-salmon", kort="Wine with salmon",
     tittel="Wine with salmon – best rated at Vinmonopolet",

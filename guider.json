@@ -67,6 +67,12 @@
  },
  {
   "marked": "sv",
+  "sti": "sv/basta-rosevinet-under-150/",
+  "kort": "Bästa rosé under 150 kr",
+  "tittel": "Bästa rosévinet under 150 kr och upp till 300 kr"
+ },
+ {
+  "marked": "sv",
   "sti": "sv/vin-till-kraftskiva/",
   "kort": "Vin till kräftskiva",
   "tittel": "Vin till kräftskiva – bäst betyg på Systembolaget"
@@ -220,6 +226,12 @@
   "sti": "best-vurderte-hvitvin-under-200/",
   "kort": "Hvitvin under 200 kr",
   "tittel": "Best vurderte hvitvin under 200 kr og opp til 500 kr"
+ },
+ {
+  "marked": "no",
+  "sti": "best-vurderte-rosevin-under-200/",
+  "kort": "Rosévin under 200 kr",
+  "tittel": "Best vurderte rosévin under 200 kr og opp til 500 kr"
  },
  {
   "marked": "no",
@@ -456,6 +468,13 @@
   "kort": "White wine under NOK 200",
   "tittel": "Best white wine under 200 NOK and up to 500 NOK",
   "no_sti": "best-vurderte-hvitvin-under-200/"
+ },
+ {
+  "marked": "en",
+  "sti": "en/best-rose-wine-under-200-nok/",
+  "kort": "Rosé under NOK 200",
+  "tittel": "Best rosé wine under 200 NOK and up to 500 NOK",
+  "no_sti": "best-vurderte-rosevin-under-200/"
  },
  {
   "marked": "en",

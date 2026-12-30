@@ -58,6 +58,7 @@ Pages
 - Swedish guide, Vin till älg och vilt – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-alg/
 - Swedish guide, Bästa röda vinet under 150 kr och upp till 300 kr: https://vingpt.no/sv/basta-roda-vinet-under-150/
 - Swedish guide, Bästa vita vinet under 150 kr och upp till 300 kr: https://vingpt.no/sv/basta-vita-vinet-under-150/
+- Swedish guide, Bästa rosévinet under 150 kr och upp till 300 kr: https://vingpt.no/sv/basta-rosevinet-under-150/
 - Swedish guide, Vin till kräftskiva – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-kraftskiva/
 - Swedish guide, Vin till midsommar – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-midsommar/
 - Swedish guide, Vin till pasta – bäst betyg på Systembolaget: https://vingpt.no/sv/vin-till-pasta/
@@ -84,6 +85,7 @@ Pages
 - Norwegian guide, Beste alkoholfrie bobler på Vinmonopolet – best vurdert: https://vingpt.no/alkoholfrie-bobler/
 - Norwegian guide, Best vurderte rødvin under 200 kr og opp til 500 kr: https://vingpt.no/best-vurderte-rodvin-under-200/
 - Norwegian guide, Best vurderte hvitvin under 200 kr og opp til 500 kr: https://vingpt.no/best-vurderte-hvitvin-under-200/
+- Norwegian guide, Best vurderte rosévin under 200 kr og opp til 500 kr: https://vingpt.no/best-vurderte-rosevin-under-200/
 - Norwegian guide, Beste rødvin under 500 kr på Vinmonopolet: https://vingpt.no/best-vurderte-rodvin-under-500/
 - Norwegian guide, Vin til laks – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-laks/
 - Norwegian guide, Vin til elg og vilt – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-elg-og-vilt/
@@ -121,6 +123,7 @@ Pages
 - English guide (Vinmonopolet, Norway), Best alcohol-free sparkling wine at Vinmonopolet – top rated: https://vingpt.no/en/alcohol-free-sparkling-wine-norway/
 - English guide (Vinmonopolet, Norway), Best red wine under 200 NOK and up to 500 NOK: https://vingpt.no/en/best-red-wine-under-200-nok/
 - English guide (Vinmonopolet, Norway), Best white wine under 200 NOK and up to 500 NOK: https://vingpt.no/en/best-white-wine-under-200-nok/
+- English guide (Vinmonopolet, Norway), Best rosé wine under 200 NOK and up to 500 NOK: https://vingpt.no/en/best-rose-wine-under-200-nok/
 - English guide (Vinmonopolet, Norway), Best red wine under 500 NOK at Vinmonopolet: https://vingpt.no/en/best-red-wine-under-500-nok/
 - English guide (Vinmonopolet, Norway), Wine with salmon – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-salmon/
 - English guide (Vinmonopolet, Norway), Wine with moose and game – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-moose-and-game/

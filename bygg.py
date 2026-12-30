@@ -563,7 +563,8 @@ SOK_FAQ = [
      "Fra tusenvis av vanlige vinelskere som har gitt vinen en karakter, ikke fra én anmelder. Appen viser snittet og hvor mange som står bak, og viser aldri et tall den ikke har."),
 ]
 SOK_ANDRE = [("vin-til-julemat", "Vin til julemat"), ("vin-til-lam", "Vin til lam"), ("vin-til-taco", "Vin til taco"),
-             ("best-vurderte-rodvin-under-200", "Rødvin under 200 kr"), ("best-vurderte-rodvin-under-500", "Rødvin under 500 kr"), ("best-vurderte-hvitvin-under-200", "Hvitvin under 200 kr")]
+             ("best-vurderte-rodvin-under-200", "Rødvin under 200 kr"), ("best-vurderte-rodvin-under-500", "Rødvin under 500 kr"), ("best-vurderte-hvitvin-under-200", "Hvitvin under 200 kr"),
+             ("best-vurderte-rosevin-under-200", "Rosévin under 200 kr")]
 
 
 SOK = {
@@ -627,7 +628,7 @@ SOK = {
      "Från tusentals vanliga vinälskare som har gett vinet ett betyg, inte från en enskild recensent. Appen visar snittet och hur många som ligger bakom, och visar aldrig en siffra den inte har."),
   ],
   andre=[("sv/julbord", "Vin till julbordet"), ("sv/vin-till-lamm", "Vin till lamm"), ("sv/vin-till-tacos", "Vin till tacos"),
-         ("sv/basta-roda-vinet-under-150", "Rött vin under 150 kr"), ("sv/basta-vita-vinet-under-150", "Vitt vin under 150 kr"), ("sv/nyheter-pa-systembolaget", "Nyheter på Systembolaget")],
+         ("sv/basta-roda-vinet-under-150", "Rött vin under 150 kr"), ("sv/basta-vita-vinet-under-150", "Vitt vin under 150 kr"), ("sv/basta-rosevinet-under-150", "Rosévin under 150 kr"), ("sv/nyheter-pa-systembolaget", "Nyheter på Systembolaget")],
   knapp_app="Hämta i App Store", knapp_play="Hämta på Google Play", om_appen="Om appen", alle_guider="Alla guider →", flere_guider="Fler guider:",
   h_legger_til="Vad VinGPT lägger till", h_steg="Så söker du och ser vad som finns i lager", h_eksempler="Exempel på sökningar",
   h_pris="Gratis och VinGPT+", h_faq="Vanliga frågor",
