@@ -29,6 +29,9 @@ from pathlib import Path
 ROT = Path(__file__).parent
 DOM = "https://vingpt.no"
 MERKE = json.loads((ROT / "ikoner.json").read_text())["merke"]
+# Logoene på butikkknappene, de samme som på forsidene (30.12.2026, Jens)
+APPIKON = json.loads((ROT / "ikoner.json").read_text())["appstore"]
+PLAYIKON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.86l13.6-8.4a1 1 0 0 0 0-1.72L7.5 2.74A1 1 0 0 0 6 3.6z"/></svg>'
 
 MIN_ANTALL = 300
 AAR = dt.date.today().year      # året i champagnetittelen: folk søker «beste champagne på polet 2026»
@@ -1576,8 +1579,8 @@ def side(g, data, dato, m, alle, kode, og=None):
         if not midt_satt and len(rader) >= 5 and not g.get("fore") and g.get("midt", m.get("midt")):
             midt_satt = True
             stripe = (f'</ol>\n<div class="midtapp"><p>{e(g.get("midt", m["midt"]))}</p>'
-                      f'<div class="knapper"><a class="appstore" href="{e(app)}">{m["appknapp"]}</a>'
-                      f'<a class="appstore play" href="{e(play)}"{androidlenke(g, slug, kode, play)}>{m["playknapp"]}</a></div></div>\n'
+                      f'<div class="knapper"><a class="appstore" href="{e(app)}">{APPIKON}{m["appknapp"]}</a>'
+                      f'<a class="appstore play" href="{e(play)}"{androidlenke(g, slug, kode, play)}>{PLAYIKON}{m["playknapp"]}</a></div></div>\n'
                       f'<ol class="vinlista">')
             rader = rader[:3] + [stripe] + rader[3:]
         deler.append(f'<h2>{e(navn)}</h2>{notat}\n<ol class="vinlista">\n' + "\n".join(rader) + "\n</ol>" + mer)
@@ -1708,7 +1711,7 @@ def side(g, data, dato, m, alle, kode, og=None):
 <div class="ruta-tekst">
 <h2>{g.get('boks_h', m['boks_h'])}</h2>
 <p>{g.get('boks_p', m['boks_p'])}</p>
-<div class="knapper"><a class="appstore" href="{e(app)}">{m['appknapp']}</a><a class="appstore play" href="{e(play)}"{androidlenke(g, slug, kode, play)}>{m['playknapp']}</a></div>
+<div class="knapper"><a class="appstore" href="{e(app)}">{APPIKON}{m['appknapp']}</a><a class="appstore play" href="{e(play)}"{androidlenke(g, slug, kode, play)}>{PLAYIKON}{m['playknapp']}</a></div>
 </div>
 <figure class="ruta-bilde"><img src="{m['skjerm']}" width="440" height="956" alt="{e(m['skjerm_alt'])}" loading="lazy" decoding="async"></figure>
 </div>
