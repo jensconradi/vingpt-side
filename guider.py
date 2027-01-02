@@ -963,7 +963,7 @@ GUIDER_SV += [
 GRENSE_NESTE = False
 _GS = "*" if GRENSE_NESTE else ""
 _GNOTAT = " * Kommer i neste versjon av iPhone-appen." if GRENSE_NESTE else ""
-_GFRA = "fra neste versjon av iPhone-appen" if GRENSE_NESTE else "i iPhone-appen"
+_GFRA = "fra neste versjon av iPhone-appen" if GRENSE_NESTE else "i appen"
 GRENSEBUTIKKER = [   # (navn, sted, adresse, breddegrad) fra appens liste (VinGPT/App/Marked/Marked+data.swift), sør til nord
     ("Grebbestad", "Grebbestad", "Sältevägen 3", 58.692307), ("Ed", "Ed", "Delesgatan 7", 58.912167),
     ("Strömstad City", "Strömstad", "Oslovägen 7", 58.939976), ("Strömstad Köpcenter", "Strömstad", "Oslovägen 56", 58.947312),
@@ -996,9 +996,9 @@ GUIDER_NO += [
        seksjoner=[("Rødvin", "category='rødvin'", 6), ("Hvitvin", "category='hvitvin'", 6),
                   ("Musserende vin", "category='musserende_vin'", 6), ("Rosévin", "category='rosévin'", 6)],
        oppskrift=("Slik hjelper VinGPT+ deg ved grensen" + _GS,
-                  ["I iPhone-appen velger du butikk under «Systembolaget ved grensen» i butikkvelgeren. Der ser du de best vurderte vinene i den butikken, med svenske priser i SEK, rangert på samme måte som listene her. Med ett trykk er du tilbake i din norske Vinmonopol-butikk. Funksjonen er en del av VinGPT+." + _GNOTAT]),
+                  ["I appen velger du butikk under «Systembolaget ved grensen» i butikkvelgeren. Der ser du de best vurderte vinene i den butikken, med svenske priser i SEK, rangert på samme måte som listene her. Med ett trykk er du tilbake i din norske Vinmonopol-butikk. Funksjonen er en del av VinGPT+." + _GNOTAT]),
        boks_h="Se vinene i grensebutikken før du kjører" + _GS,
-       boks_p="Listene her gjelder Systembolagets hele faste sortiment. Med VinGPT+ på iPhone velger du en av de 14 butikkene ved grensen og ser de best vurderte vinene der, med priser i SEK, og bytter tilbake til din norske butikk med ett trykk." + _GNOTAT,
+       boks_p="Listene her gjelder Systembolagets hele faste sortiment. Med VinGPT+ velger du en av de 14 butikkene ved grensen og ser de best vurderte vinene der, med priser i SEK, og bytter tilbake til din norske butikk med ett trykk." + _GNOTAT,
        faq=[("Hvilke Systembolaget-butikker ligger nær grensen?", "VinGPT har 14 butikker langs grensen mot Norge, fra sør til nord: " + _GNAVN + ". Strömstad har to butikker, Strömstad City og Strömstad Köpcenter. Adressene står i listen over."),
             ("Kan jeg se hva som står på hylla før jeg kjører?", "Ja, " + _GFRA + ", med VinGPT+. Under «Systembolaget ved grensen» i butikkvelgeren velger du en av de 14 butikkene og ser de best vurderte vinene der. Listene på denne siden gjelder Systembolagets faste sortiment og viser ikke hva en bestemt butikk har inne."),
             ("Er prisene i SEK?", "Ja. Systembolaget priser i svenske kroner, og prisene på denne siden og i appen er i SEK, slik de sto i katalogen den dagen siden ble oppdatert. Prisene kan endre seg, så se prisen på hylla eller i butikken."),
