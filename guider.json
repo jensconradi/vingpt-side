@@ -195,7 +195,7 @@
   "marked": "no",
   "sti": "champagne/",
   "kort": "Beste champagne",
-  "tittel": "Beste champagne på Vinmonopolet 2026 – best vurdert"
+  "tittel": "Beste champagne på Vinmonopolet 2027 – best vurdert"
  },
  {
   "marked": "no",
@@ -357,19 +357,19 @@
   "marked": "no",
   "sti": "beste-pappvin/",
   "kort": "Beste pappvin",
-  "tittel": "Beste pappvin på Vinmonopolet 2026 – best vurdert"
+  "tittel": "Beste pappvin på Vinmonopolet 2027 – best vurdert"
  },
  {
   "marked": "no",
   "sti": "amarone-og-ripasso/",
   "kort": "Amarone og ripasso",
-  "tittel": "Beste amarone og ripasso på Vinmonopolet 2026 – best vurdert"
+  "tittel": "Beste amarone og ripasso på Vinmonopolet 2027 – best vurdert"
  },
  {
   "marked": "no",
   "sti": "barolo/",
   "kort": "Barolo og nebbiolo",
-  "tittel": "Beste barolo på Vinmonopolet 2026 – best vurdert"
+  "tittel": "Beste barolo på Vinmonopolet 2027 – best vurdert"
  },
  {
   "marked": "en",
@@ -431,7 +431,7 @@
   "marked": "en",
   "sti": "en/champagne/",
   "kort": "Best champagne",
-  "tittel": "Best champagne at Vinmonopolet 2026 – top rated",
+  "tittel": "Best champagne at Vinmonopolet 2027 – top rated",
   "no_sti": "champagne/"
  },
  {
@@ -613,21 +613,21 @@
   "marked": "en",
   "sti": "en/best-box-wine-norway/",
   "kort": "Best box wine",
-  "tittel": "Best box wine at Vinmonopolet 2026 – top rated",
+  "tittel": "Best box wine at Vinmonopolet 2027 – top rated",
   "no_sti": "beste-pappvin/"
  },
  {
   "marked": "en",
   "sti": "en/amarone-and-ripasso/",
   "kort": "Amarone and ripasso",
-  "tittel": "Best amarone and ripasso at Vinmonopolet 2026 – top rated",
+  "tittel": "Best amarone and ripasso at Vinmonopolet 2027 – top rated",
   "no_sti": "amarone-og-ripasso/"
  },
  {
   "marked": "en",
   "sti": "en/barolo/",
   "kort": "Barolo and nebbiolo",
-  "tittel": "Best barolo at Vinmonopolet 2026 – top rated",
+  "tittel": "Best barolo at Vinmonopolet 2027 – top rated",
   "no_sti": "barolo/"
  }
 ]

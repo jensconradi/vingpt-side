@@ -79,7 +79,7 @@ Pages
 - Norwegian guide, Vin til lam – best vurderte i Vinmonopolets basisutvalg: https://vingpt.no/vin-til-lam/
 - Norwegian guide, Vin til torsk og fisk – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-torsk-og-fisk/
 - Norwegian guide, Bobler til nyttårsaften – best vurderte på Vinmonopolet: https://vingpt.no/bobler-til-nyttarsaften/
-- Norwegian guide, Beste champagne på Vinmonopolet 2026 – best vurdert: https://vingpt.no/champagne/
+- Norwegian guide, Beste champagne på Vinmonopolet 2027 – best vurdert: https://vingpt.no/champagne/
 - Norwegian guide, Crémant, cava eller prosecco? Beste bobler under 250 kr: https://vingpt.no/cremant-cava-prosecco/
 - Norwegian guide, Beste alkoholfrie vin på Vinmonopolet – best vurdert: https://vingpt.no/alkoholfri-vin/
 - Norwegian guide, Beste alkoholfrie bobler på Vinmonopolet – best vurdert: https://vingpt.no/alkoholfrie-bobler/
@@ -106,9 +106,9 @@ Pages
 - Norwegian guide, Vin til lutefisk – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-lutefisk/
 - Norwegian guide, Vin til vegetarmat – best vurderte på Vinmonopolet: https://vingpt.no/vin-til-vegetar/
 - Norwegian guide, Handle vin på Systembolaget ved grensen – best vurdert: https://vingpt.no/systembolaget-ved-grensen/
-- Norwegian guide, Beste pappvin på Vinmonopolet 2026 – best vurdert: https://vingpt.no/beste-pappvin/
-- Norwegian guide, Beste amarone og ripasso på Vinmonopolet 2026 – best vurdert: https://vingpt.no/amarone-og-ripasso/
-- Norwegian guide, Beste barolo på Vinmonopolet 2026 – best vurdert: https://vingpt.no/barolo/
+- Norwegian guide, Beste pappvin på Vinmonopolet 2027 – best vurdert: https://vingpt.no/beste-pappvin/
+- Norwegian guide, Beste amarone og ripasso på Vinmonopolet 2027 – best vurdert: https://vingpt.no/amarone-og-ripasso/
+- Norwegian guide, Beste barolo på Vinmonopolet 2027 – best vurdert: https://vingpt.no/barolo/
 - English guide (Vinmonopolet, Norway), Christmas wine in Norway: ribbe, pinnekjøtt, cod, turkey: https://vingpt.no/en/christmas-wine-norway/
 - English guide (Vinmonopolet, Norway), Wine with ribbe – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-ribbe/
 - English guide (Vinmonopolet, Norway), New at Vinmonopolet – December 2026: https://vingpt.no/en/new-at-vinmonopolet/
@@ -117,7 +117,7 @@ Pages
 - English guide (Vinmonopolet, Norway), Wine with lamb – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-lamb/
 - English guide (Vinmonopolet, Norway), Wine with cod and fish – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-cod-and-fish/
 - English guide (Vinmonopolet, Norway), New Year's Eve sparkling wine – best rated at Vinmonopolet: https://vingpt.no/en/new-years-eve-sparkling-wine/
-- English guide (Vinmonopolet, Norway), Best champagne at Vinmonopolet 2026 – top rated: https://vingpt.no/en/champagne/
+- English guide (Vinmonopolet, Norway), Best champagne at Vinmonopolet 2027 – top rated: https://vingpt.no/en/champagne/
 - English guide (Vinmonopolet, Norway), Crémant, cava or prosecco? Best bubbles under NOK 250: https://vingpt.no/en/cremant-cava-prosecco/
 - English guide (Vinmonopolet, Norway), Best alcohol-free wine at Vinmonopolet – top rated: https://vingpt.no/en/alcohol-free-wine/
 - English guide (Vinmonopolet, Norway), Best alcohol-free sparkling wine at Vinmonopolet – top rated: https://vingpt.no/en/alcohol-free-sparkling-wine-norway/
@@ -143,9 +143,9 @@ Pages
 - English guide (Vinmonopolet, Norway), Wine with pork – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-pork/
 - English guide (Vinmonopolet, Norway), Wine with lutefisk – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-lutefisk/
 - English guide (Vinmonopolet, Norway), Wine with vegetarian food – best rated at Vinmonopolet: https://vingpt.no/en/wine-with-vegetarian-food/
-- English guide (Vinmonopolet, Norway), Best box wine at Vinmonopolet 2026 – top rated: https://vingpt.no/en/best-box-wine-norway/
-- English guide (Vinmonopolet, Norway), Best amarone and ripasso at Vinmonopolet 2026 – top rated: https://vingpt.no/en/amarone-and-ripasso/
-- English guide (Vinmonopolet, Norway), Best barolo at Vinmonopolet 2026 – top rated: https://vingpt.no/en/barolo/
+- English guide (Vinmonopolet, Norway), Best box wine at Vinmonopolet 2027 – top rated: https://vingpt.no/en/best-box-wine-norway/
+- English guide (Vinmonopolet, Norway), Best amarone and ripasso at Vinmonopolet 2027 – top rated: https://vingpt.no/en/amarone-and-ripasso/
+- English guide (Vinmonopolet, Norway), Best barolo at Vinmonopolet 2027 – top rated: https://vingpt.no/en/barolo/
 - App Store Norway: https://apps.apple.com/no/app/id6796675360
 - App Store Sweden: https://apps.apple.com/se/app/id6821568888
 - Google Play Sweden: https://play.google.com/store/apps/details?id=se.vingpt.app
